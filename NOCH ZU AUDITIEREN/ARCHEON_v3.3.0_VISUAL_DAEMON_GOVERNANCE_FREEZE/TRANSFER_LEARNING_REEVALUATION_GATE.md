@@ -1,0 +1,44 @@
+# ARCHEON Transfer Learning Re-evaluation Gate — v3.2.0
+
+```text
+MODULE_ID = ARCHEON-TRANSFER-GATE-001
+CROSS_CONTEXT_TRANSFER = SUPPORTED
+DIRECT_CROSS_CONTEXT_PROMOTION = FORBIDDEN
+```
+
+## Purpose
+
+A pattern that worked in one runtime context may become a transfer-learning
+candidate, but it must be re-evaluated before reuse elsewhere.
+
+## Gate
+
+```text
+SOURCE_PATTERN
+-> SOURCE_EVIDENCE
+-> GENERICITY_CHECK
+-> TARGET_CONTEXT_DIFFERENCE
+-> RELATIONSHIP_REEVALUATION
+-> CAUSAL_REEVALUATION
+-> COUNTEREVIDENCE
+-> RISK
+-> TRANSFER_DECISION
+```
+
+Decision states:
+
+```text
+TRANSFER_ALLOWED
+TRANSFER_TRIAL
+TRANSFER_HOLD
+TRANSFER_CONFLICT
+TRANSFER_REJECT
+```
+
+## Hardlocks
+
+```text
+REPEATED_RELATION_NE_CAUSAL_PROOF = TRUE
+ONE_CONTEXT_NE_GLOBAL_RULE = TRUE
+TARGET_SPECIFIC_NE_GENERIC = TRUE
+```

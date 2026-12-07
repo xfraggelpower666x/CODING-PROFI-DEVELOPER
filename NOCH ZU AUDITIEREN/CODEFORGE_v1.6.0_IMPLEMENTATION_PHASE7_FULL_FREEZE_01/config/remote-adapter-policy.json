@@ -1,0 +1,13 @@
+{
+  "schema": "codeforge-remote-adapter-policy-v1",
+  "version": "1.0.0",
+  "real_remote_execution": false,
+  "mock_remote_execution_default": false,
+  "isolated_branch_prefixes": ["codeforge/"],
+  "protected_branches": ["main", "master", "production", "WebRadio-666SOUNDsDESIGn"],
+  "providers": {
+    "mock_github": {"contract": true, "execute": true, "network": false},
+    "github": {"contract": true, "execute": false, "network": false},
+    "cloudflare": {"contract": true, "execute": false, "network": false}
+  }
+}

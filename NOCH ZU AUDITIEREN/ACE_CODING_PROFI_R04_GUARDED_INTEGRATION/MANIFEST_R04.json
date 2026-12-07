@@ -1,0 +1,26 @@
+{
+  "baseline_plugin_version": "0.87.5",
+  "baseline_release_id": "pluginrel_6b0268d75ee48191ad8db59c3f7a0d57",
+  "status": "WRITE_BLOCKED_PRECHANGE_BACKUP_UNAVAILABLE",
+  "host_execution": "NOT_VERIFIED",
+  "paths": {
+    "AUDIT_R03.md": "625dd4019db98701aab602329a254cf57358e49fb3516f64150f4cbf202c60cb",
+    "README.md": "6646212283d6201d03fc75a6940e332becc9a5f03234f9559f4d73c3148233da",
+    "REGRESSION_R04.txt": "0df9a169c2e0f0bb4b144ed2ab4e559fbb3feb59d1df6da90a56d86a71648276",
+    "adapter/__init__.py": "87c3b70a12d40ad56c09b35e466d17fc33ade2926bdc2c12bcc89e4bf2cb195c",
+    "adapter/__pycache__/__init__.cpython-313.pyc": "e95a95e090f589e9289ee9d7d638ebef5ac22d2bc6b64459055dc37ec463f042",
+    "adapter/__pycache__/ace_import_v1.cpython-313.pyc": "b6dd073cb7105ea99030927d39f960ff119f72a3c8cbc9a308d084c186e72c07",
+    "adapter/__pycache__/contract_bridge.cpython-313.pyc": "4c488fda7f868fe22939c3523d757caf46034ecb9efdbda3d70308430df8c58c",
+    "adapter/__pycache__/test_ace_import_v1.cpython-313.pyc": "d571ad035ee53b4539d36bde0a8c93862d3b8cb83f5998fce775e3503c917157",
+    "adapter/ace_import_v1.py": "b1d2db900623b91953799ed2fd3b41902835ee20034ede3ec76a28de70eabb98",
+    "adapter/contract_bridge.py": "6596611c9784f5291f623fc54dfcd1b1da5ae535d21abad540f1e5507ee3ef7d",
+    "adapter/test_ace_import_v1.py": "6598cd86c9a43b7fe0957eca3e1187a5989b9bbd3237ee6d27646909d43587db",
+    "overlay/references/ace-external-chat-import-r03.md": "82e146f60ae9a85ffacdb19e492d16d26cea6005da69ea14f6dcca35003bbe56",
+    "plugin_overlay/references/ace-external-chat-import-r04.md": "bb21cacd14e78ec91b5e41e40351e9c67b9bfeb18d2a9f0aa598f287a1dfaacb",
+    "plugin_overlay/skills/sceeri-ace-external-chat-import/SKILL.md": "c062579ed28d8e673d8dd3ea7b71f22a461d6efe11f3766001424c9950dff0a3",
+    "tests/__pycache__/test_bridge.cpython-313.pyc": "26abe278a97559b0385b83b5d06bd991559331f18bc355de5ce4c2926584171b",
+    "tests/__pycache__/test_r04_security.cpython-313.pyc": "52fb0926398474d5329ea859d9863222b2c93a22ac7ea3e347caacc2d6d7b16e",
+    "tests/test_bridge.py": "9d28711c531f732e6414dd030c7e999eac977bc28d3e375f54a5bb30702fa3e1",
+    "tests/test_r04_security.py": "1b6d190277118f80703fdd735770c7ee1c726d1439fadf88d4f82660a09eeb76"
+  }
+}

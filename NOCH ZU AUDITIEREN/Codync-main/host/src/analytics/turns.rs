@@ -1,0 +1,467 @@
+//! `turn_finished`: how each agent turn ended, never its text or the error's.
+
+use super::{Event, capture};
+use crate::hub::Hub;
+use crate::store::BotConfig;
+use codync_agent::models_chain::Family;
+use serde::Serialize;
+use serde_json::{Value, json};
+use std::time::Duration;
+
+/// How an agent's turn ended (`turn_finished`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TurnOutcome {
+    /// `end_turn`: the agent finished.
+    Done,
+    /// The user stopped it.
+    Stopped,
+    /// The agent process or connection failed.
+    Failed,
+    /// It ended short of `end_turn` (output or step limit, refusal).
+    Incomplete,
+}
+
+/// What started the turn.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TurnSource {
+    User,
+    Routine,
+    Group,
+    Bot,
+    /// The host's own turn, with no message of the user's: the lead opening a call, the reports of the bot's tasks.
+    Host,
+    /// A follow-up the bot set for itself came due.
+    FollowUp,
+    /// The watchdog's look at one of the bot's tasks that seems stuck.
+    Watchdog,
+}
+
+/// A turn that ended, as its actor knows it (`turn_finished`).
+#[derive(Clone, Copy)]
+pub struct TurnEnd<'a> {
+    pub outcome: TurnOutcome,
+    pub stop_reason: &'a str,
+    pub failure: Option<&'a anyhow::Error>,
+    pub source: TurnSource,
+    /// Where the task a thread works came from (`chat::work::Source::kind`), as the turn began: the task may have
+    /// ended since (a Stop, a run past its limit). Told only of a thread's turn.
+    pub work: &'static str,
+    pub ms: i64,
+    /// What the host added to the prompt around the message, in bytes (its profile, notices, reminders).
+    pub context_bytes: usize,
+    /// How many paragraphs its instructions predate the prompt told (`chat::context::Missing`): told again
+    /// after a turn that went through is the bug fixed in 2.57.1, where they came with every message.
+    pub reminders: usize,
+}
+
+/// `turn_finished`: the bot's agent, how the turn ended, why it failed, how long it ran, the ceiling a network
+/// rule held it to and, for a thread's turn, where its task came from; never its text or the error's.
+pub fn turn_finished(hub: &Hub, bot: &BotConfig, turn: TurnEnd<'_>) {
+    let TurnEnd { outcome, stop_reason, failure, source, work, ms, context_bytes, reminders } = turn;
+    let failure = failure.map(failure_kind);
+    let outcome = outcome_name(outcome, failure.map(|(kind, _)| kind));
+    // ACP's stop reasons plus ours; anything else an adapter invents is just `other`.
+    let stop_reason = match stop_reason {
+        "end_turn" | "cancelled" | "max_tokens" | "max_turn_requests" | "refusal" | "error" | "start_failed" => {
+            stop_reason
+        }
+        _ => "other",
+    };
+    let source = match source {
+        TurnSource::User => "user",
+        TurnSource::Routine => "routine",
+        TurnSource::Group => "group",
+        TurnSource::Bot => "bot",
+        TurnSource::Host => "host",
+        TurnSource::FollowUp => "follow_up",
+        TurnSource::Watchdog => "watchdog",
+    };
+    let mut p = json!({"agent": bot.backend, "outcome": outcome, "stop_reason": stop_reason, "source": source, "seconds": ms.max(0) / 1000, "context_bytes": context_bytes, "reminders": reminders});
+    let access = hub.ceilings.access(&bot.id);
+    if access.is_ceiling() {
+        p["ceiling"] = access.word().into();
+    }
+    // A thread's turn: where the task it works came from, so the work a bot gave away is told from its chat.
+    if bot.in_box() {
+        p["work"] = work.into();
+    }
+    if let Some((kind, rpc)) = failure {
+        p["error"] = kind.into();
+        if let Some(rpc) = rpc {
+            p["rpc_code"] = rpc.code.into();
+            p["agent_reason"] = rpc.kind.as_deref().unwrap_or_else(|| reason_of(&rpc.message)).into();
+        }
+    }
+    capture(hub, Event::TurnFinished, p.as_object().cloned().unwrap_or_default());
+}
+
+/// A turn that failed only because the agent isn't installed or signed in on this computer is
+/// `needs_setup`, not `failed`: the user has a step to take, nothing broke.
+fn outcome_name(outcome: TurnOutcome, error: Option<&str>) -> &'static str {
+    match outcome {
+        TurnOutcome::Done => "done",
+        TurnOutcome::Stopped => "stopped",
+        TurnOutcome::Failed if matches!(error, Some("sign_in" | "not_installed")) => "needs_setup",
+        TurnOutcome::Failed => "failed",
+        TurnOutcome::Incomplete => "incomplete",
+    }
+}
+
+/// `agent_fell_back`: a turn moved on from `agent` to the bot's next one, and why (never the error's text).
+/// `login_profile`: the step it left or the one taking over runs on a login profile (never which).
+pub fn agent_fell_back(hub: &Hub, agent: &str, login_profile: bool, reason: crate::agent::fallback::Reason) {
+    let p = on_login_profile(json!({"agent": agent, "reason": reason}), login_profile);
+    capture(hub, Event::AgentFellBack, p.as_object().cloned().unwrap_or_default());
+}
+
+/// `chat_model_picked`: the user picked `agent` in a bot chat's message box, while on a fallback or not.
+pub fn chat_model_picked(hub: &Hub, agent: &str, on_fallback: bool) {
+    capture(hub, Event::ChatModelPicked, obj(json!({"agent": agent, "onFallback": on_fallback})));
+}
+
+/// How a conversation went back to the agent heading its chain.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Returned {
+    /// At a turn's start, its rest over.
+    Auto,
+    /// Switch back, or a pick of it.
+    Manual,
+}
+
+/// `agent_returned`: a conversation left a fallback for `agent`, the head of its chain.
+pub fn agent_returned(hub: &Hub, agent: &str, trigger: Returned) {
+    let trigger = match trigger {
+        Returned::Auto => "auto",
+        Returned::Manual => "manual",
+    };
+    capture(hub, Event::AgentReturned, obj(json!({"agent": agent, "trigger": trigger})));
+}
+
+/// `fallback_flapped`: `agent` failed again soon after a conversation went back to it; its rest doubled.
+pub fn fallback_flapped(hub: &Hub, agent: &str, reason: crate::agent::fallback::Reason) {
+    capture(hub, Event::FallbackFlapped, obj(json!({"agent": agent, "reason": reason})));
+}
+
+/// `model_fell_back`: model family `from`'s own limit moved a turn to `to` on the same login of `agent`.
+pub fn model_fell_back(hub: &Hub, agent: &str, from: Family, to: Family) {
+    capture(hub, Event::ModelFellBack, obj(json!({"agent": agent, "from": from, "to": to})));
+}
+
+/// `resend`: a turn every agent of the chain rested for, as it waits for the first to recover: `scheduled` (it
+/// waits), `sent` or `cancelled`.
+pub fn resend(hub: &Hub, state: crate::agent::fallback::resend::State) {
+    use crate::agent::fallback::resend::State;
+    let outcome = match state {
+        State::Pending => "scheduled",
+        State::Sent => "sent",
+        State::Cancelled => "cancelled",
+    };
+    capture(hub, Event::Resend, obj(json!({"outcome": outcome})));
+}
+
+fn obj(v: Value) -> serde_json::Map<String, Value> {
+    match v {
+        Value::Object(map) => map,
+        _ => serde_json::Map::new(),
+    }
+}
+
+/// `agent_switched_by_user`: the user moved a bot's chat or a thread (also in `thread_model_switched`) with a
+/// conversation to `agent` (`login_profile`: on a login profile, never which), and its next message carries a recap.
+pub fn agent_switched_by_user(hub: &Hub, agent: &str, login_profile: bool) {
+    let p = on_login_profile(json!({"agent": agent}), login_profile);
+    capture(hub, Event::AgentSwitchedByUser, p.as_object().cloned().unwrap_or_default());
+}
+
+/// `memory_notice`: what a session's next message said of a memory change (`chat::memory::Notice`).
+pub fn memory_notice(hub: &Hub, outcome: crate::chat::memory::Notice) {
+    capture(hub, Event::MemoryNotice, serde_json::Map::from_iter([("outcome".into(), json!(outcome))]));
+}
+
+/// `p` with `loginProfile: true` when a login profile is involved, as the sign-in events mark it (`observe`).
+fn on_login_profile(mut p: Value, login_profile: bool) -> Value {
+    if login_profile {
+        p["loginProfile"] = true.into();
+    }
+    p
+}
+
+/// What an agent taking over the main chat was told first (`handoff_carried`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Carried {
+    /// A new session: the conversation so far.
+    Recap,
+    /// A new session after the user moved the bot to another folder: the conversation so far, told as its own.
+    Move,
+    /// A new session after the user switched the bot's model: the conversation so far, told as its own.
+    Model,
+    /// A session it had before: what happened since it left.
+    CatchUp,
+    /// A new session after the user rewound the chat: the conversation up to that point, told as its own.
+    Rewind,
+}
+
+/// `handoff_carried`: `agent` took over a bot's chat and was told `bytes` of it first (never the text).
+/// `login_profile`: it runs on a login profile (never which). `window_known`: a recap sized to the agent's window;
+/// a catch-up never is.
+pub fn handoff_carried(hub: &Hub, agent: &str, login_profile: bool, kind: Carried, bytes: usize, window_known: bool) {
+    let p = json!({"agent": agent, "kind": kind, "bytes": bytes, "window_known": window_known});
+    let p = on_login_profile(p, login_profile);
+    capture(hub, Event::HandoffCarried, p.as_object().cloned().unwrap_or_default());
+}
+
+/// Why a bot's agent stopped between turns (`agent_retired`); the next message starts it again.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Retired {
+    /// Every session sat unused for its [`IdleStop`].
+    Idle,
+    /// A routine run ended with no other session open.
+    RoutineFinished,
+    /// A routine run ended and the agent couldn't close its session, which holds MCP servers (Cursor can't close one).
+    SessionNotClosed,
+    /// The agent dropped Codync's MCP servers from a live session (OpenCode 2.x after an idle while, #508), so it
+    /// started again and reopened the session with them.
+    ServersLost,
+}
+
+/// What set how long an unused agent waits before it stops (`agent_retired`'s `timer`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum IdleTimer {
+    /// Its reopened session reads the provider's still-warm cache, so a short wait costs only a relaunch.
+    ResumeWarm,
+    /// Just past how long the provider keeps the bot's prompts cached.
+    CacheLife,
+    /// 30 minutes: a thread's agent, or one whose cache life isn't known.
+    Fixed,
+}
+
+/// How long an unused agent waits before it stops, counted from its last turn's end, and what set that.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct IdleStop {
+    pub timer: IdleTimer,
+    pub after: Duration,
+}
+
+/// `agent_retired`: a bot's `agent` stopped to give back its processes, and why; an idle stop also says how long it
+/// waited and what set that.
+pub fn agent_retired(hub: &Hub, agent: &str, reason: Retired, idle: Option<IdleStop>) {
+    let mut p = json!({"agent": agent, "reason": reason});
+    if let Some(stop) = idle {
+        p["timer"] = json!(stop.timer);
+        p["idle_minutes"] = json!(stop.after.as_secs() / 60);
+    }
+    capture(hub, Event::AgentRetired, p.as_object().cloned().unwrap_or_default());
+}
+
+/// `context_compacted`: Codync started summarizing a bot's chat, at the end of a turn or while it rested, and at
+/// which of the user's thresholds.
+pub fn context_compacted(hub: &Hub, agent: &str, idle: bool, threshold: codync_mem::compaction::Threshold) {
+    let when = if idle { "idle" } else { "turn_end" };
+    let p = json!({"agent": agent, "when": when, "threshold": threshold.kind()});
+    capture(hub, Event::ContextCompacted, p.as_object().cloned().unwrap_or_default());
+}
+
+/// What became of a queued message the user had handled now (`message_steered`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Steer {
+    /// The agent took it into its running turn.
+    Joined,
+    /// The turn ended first: it is the next one.
+    Next,
+    /// The agent can't steer: the user's turn stopped for it.
+    Interrupted,
+    /// Other work runs (a routine, a room, another bot): it is next in line.
+    MovedUp,
+    /// The agent refused it or didn't answer: it waits for its turn.
+    Failed,
+}
+
+/// `message_steered`: the agent and what became of the message.
+pub fn message_steered(hub: &Hub, agent: &str, how: Steer) {
+    let p = json!({"agent": agent, "how": how});
+    capture(hub, Event::MessageSteered, p.as_object().cloned().unwrap_or_default());
+}
+
+/// `skill_command_sent`: the user's message asked for skills by `/<id>`, at its start or later in the text (a
+/// composer chip), and how many. Never which skills: a custom one's name can be the user's own.
+pub fn skill_command_sent(hub: &Hub, place: crate::market::SkillPlace, skills: usize) {
+    let p = json!({"place": place, "skills": skills});
+    capture(hub, Event::SkillCommandSent, p.as_object().cloned().unwrap_or_default());
+}
+
+/// `agent_command_sent`: the user sent one of the agent's own `/` commands, which went to it as typed. Only which
+/// agent: a command's name can be the user's own.
+pub fn agent_command_sent(hub: &Hub, agent: &str) {
+    let p = json!({"agent": agent});
+    capture(hub, Event::AgentCommandSent, p.as_object().cloned().unwrap_or_default());
+}
+
+/// Why a turn failed, as a category (plus the agent's JSON-RPC error, for its code and own
+/// category): never the error's text, which can hold paths and agent output.
+fn failure_kind(e: &anyhow::Error) -> (&'static str, Option<&codync_agent::acp::RpcError>) {
+    use crate::agent::fallback::{Reason, reason};
+    use codync_agent::acp::{Failure, FailureKind, RpcError};
+    // `downcast_ref` rather than the chain: it finds a `Failure` added as context too (`FailureKind::StartRace`).
+    if let Some(f) = e.downcast_ref::<Failure>() {
+        let kind = match f.kind {
+            FailureKind::NotSetUp => "not_installed",
+            FailureKind::Timeout => "timeout",
+            FailureKind::Exited => "exited",
+            FailureKind::NoModel => "no_model",
+            FailureKind::ModeMissing => "mode_missing",
+            FailureKind::StartRace => "start_race",
+        };
+        return (kind, None);
+    }
+    // The same two tests that put a sign-in card in the chat (`invite_sign_in`, `fall_back`).
+    if codync_agent::acp::needs_sign_in(e) || reason::of(e) == Some(Reason::SignedOut) {
+        return ("sign_in", None);
+    }
+    for cause in e.chain() {
+        if let Some(r) = cause.downcast_ref::<RpcError>() {
+            return ("agent_error", Some(r));
+        }
+        // Never `not_installed`: agents start through the shell, so a missing one exits instead,
+        // and a NotFound here is the host's own (a bot's missing folder).
+        if cause.downcast_ref::<std::io::Error>().is_some() {
+            return ("io", None);
+        }
+    }
+    ("other", None)
+}
+
+/// What an agent error without the adapter's own category is about, read from its message, which
+/// itself never leaves the computer. Checked in order: the first match wins. A status code counts
+/// only as a word of its own, not inside a token count or an id.
+fn reason_of(message: &str) -> &'static str {
+    const REASONS: &[(&str, &[&str])] = &[
+        ("session_ended", &["session has ended", "session not found", "no session"]),
+        ("rate_limit", &["rate limit", "rate_limit", "too many requests", "429"]),
+        ("quota", &["quota", "usage limit", "credit balance", "billing", "insufficient", "402"]),
+        ("overloaded", &["overloaded", "529", "503", "unavailable", "capacity"]),
+        ("context", &["context length", "context window", "maximum context", "too long", "token limit"]),
+        // Before `network`: an agent whose own connection went to the user's proxy ("connecting through a SOCKS
+        // proxy requires python-socks").
+        ("proxy", &["proxy"]),
+        (
+            "network",
+            &[
+                "econn",
+                "enotfound",
+                "etimedout",
+                "fetch failed",
+                "network",
+                "socket",
+                "getaddrinfo",
+                "connection error",
+                "timed out",
+                "timeout",
+            ],
+        ),
+        ("provider", &["provider", "api key", "api_key", "base url"]),
+        // Last: many messages name a model in passing.
+        ("model", &["model"]),
+    ];
+    let message = message.to_lowercase();
+    let words: Vec<&str> = message.split(|c: char| !c.is_ascii_alphanumeric()).collect();
+    let says = |w: &str| if w.bytes().all(|b| b.is_ascii_digit()) { words.contains(&w) } else { message.contains(w) };
+    REASONS.iter().find(|(_, patterns)| patterns.iter().any(|w| says(w))).map_or("unknown", |(reason, _)| reason)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_failed_turn_names_its_kind_not_its_text() {
+        use anyhow::Context as _;
+        use codync_agent::acp::{Failure, FailureKind, RpcError};
+        let code = |e: &anyhow::Error| {
+            let (kind, rpc) = failure_kind(e);
+            (kind, rpc.map(|r| r.code))
+        };
+        let setup = Failure::error(FailureKind::NotSetUp, "Codex isn't set up on this computer.");
+        assert_eq!(code(&setup), ("not_installed", None));
+        let hung = Err::<(), _>(Failure::error(FailureKind::Timeout, "no answer")).context("starting");
+        assert_eq!(code(&hung.expect_err("failed")), ("timeout", None));
+        let raced = Err::<(), _>(Failure::error(FailureKind::Exited, "agent process exited"))
+            .context(Failure::new(FailureKind::StartRace, "table settings already exists"))
+            .context("starting");
+        assert_eq!(code(&raced.expect_err("failed")), ("start_race", None));
+        let missing = std::io::Error::new(std::io::ErrorKind::NotFound, "/Users/me/bin/agent");
+        let spawn = Err::<(), _>(missing).context("starting `/Users/me/bin/agent`");
+        assert_eq!(code(&spawn.expect_err("failed")), ("io", None));
+        let rpc_error = |code, message: &str, kind: Option<&str>| {
+            anyhow::Error::new(RpcError { code, message: message.into(), kind: kind.map(Into::into) })
+        };
+        assert_eq!(code(&rpc_error(-32000, "Authentication required", None)), ("sign_in", None));
+        assert_eq!(code(&rpc_error(-32603, "Internal error", Some("authentication_failed"))), ("sign_in", None));
+        assert_eq!(code(&rpc_error(-32603, "OAuth token has expired", None)), ("sign_in", None));
+        assert_eq!(code(&rpc_error(-32603, "Internal error: /Users/me", None)), ("agent_error", Some(-32603)));
+        let limited = rpc_error(-32603, "x", Some("rate_limit"));
+        assert_eq!(failure_kind(&limited).1.and_then(|r| r.kind.as_deref()), Some("rate_limit"));
+        assert_eq!(code(&anyhow::anyhow!("something else")), ("other", None));
+    }
+
+    #[test]
+    fn a_threads_turn_says_where_its_task_came_from() {
+        use crate::LockExt as _;
+        use crate::chat::calls::context::tests::{bot, hub};
+        let hub = hub();
+        let own = bot("b1", "Ada", "/tmp");
+        let thread = BotConfig { id: "thread-1".into(), thread_of: Some("b1".into()), ..own.clone() };
+        // Its box holds no task at work any more: a run the user stopped has ended by the time its turn does.
+        let turn = TurnEnd {
+            outcome: TurnOutcome::Stopped,
+            stop_reason: "cancelled",
+            failure: None,
+            source: TurnSource::Routine,
+            work: "routine",
+            ms: 0,
+            context_bytes: 0,
+            reminders: 0,
+        };
+        for cfg in [&own, &thread] {
+            turn_finished(&hub, cfg, turn);
+        }
+        let mut rx = hub.analytics.rx.locked().take().expect("nothing read it yet");
+        let mut work = Vec::new();
+        while let Ok(super::super::Msg::Event(event)) = rx.try_recv() {
+            work.push(event["properties"]["work"].clone());
+        }
+        assert_eq!(work, [Value::Null, json!("routine")], "the bot's own turn in its chat has none");
+    }
+
+    #[test]
+    fn a_turn_the_user_must_set_up_is_not_a_failure() {
+        use codync_agent::acp::{AUTH_REQUIRED, Failure, FailureKind, RpcError};
+        let failed = |e: anyhow::Error| outcome_name(TurnOutcome::Failed, Some(failure_kind(&e).0));
+        assert_eq!(failed(Failure::error(FailureKind::NotSetUp, "Codex isn't set up")), "needs_setup");
+        assert_eq!(failed(RpcError { code: AUTH_REQUIRED, message: "x".into(), kind: None }.into()), "needs_setup");
+        assert_eq!(failed(RpcError { code: -32603, message: "x".into(), kind: None }.into()), "failed");
+        assert_eq!(outcome_name(TurnOutcome::Done, None), "done");
+    }
+
+    #[test]
+    fn an_uncategorized_agent_error_gets_a_reason_from_its_message() {
+        assert_eq!(reason_of("The Claude Agent session has ended"), "session_ended");
+        assert_eq!(reason_of("429 Too Many Requests: rate limit reached for model x"), "rate_limit");
+        assert_eq!(reason_of("Your credit balance is too low"), "quota");
+        assert_eq!(reason_of("Overloaded"), "overloaded");
+        assert_eq!(reason_of("Internal error (connecting through a SOCKS proxy requires python-socks)"), "proxy");
+        assert_eq!(reason_of("prompt is too long: 210000 tokens"), "context");
+        assert_eq!(reason_of("prompt is too long: 205290 tokens > 200000 maximum"), "context", "529 inside a count");
+        assert_eq!(reason_of("Error 503 Service Unavailable"), "overloaded");
+        assert_eq!(reason_of("Model not found: openai/gpt-x"), "model");
+        assert_eq!(reason_of("fetch failed (ECONNRESET)"), "network");
+        assert_eq!(reason_of("API Error: Connection error."), "network");
+        assert_eq!(reason_of("Request timed out"), "network");
+        assert_eq!(reason_of("fetch failed while loading the model list"), "network");
+        assert_eq!(reason_of("No provider configured"), "provider");
+        assert_eq!(reason_of("Internal error: /Users/me/project"), "unknown");
+    }
+}

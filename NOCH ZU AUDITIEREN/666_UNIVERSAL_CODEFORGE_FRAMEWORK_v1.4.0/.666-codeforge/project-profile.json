@@ -1,0 +1,96 @@
+{
+  "schema": "666-universal-codeforge-project-profile-v1",
+  "projectId": "MY-PROJECT-001",
+  "projectName": "My Project",
+  "repository": "owner/repository",
+  "defaultBranch": "main",
+  "productionBranches": [
+    "main"
+  ],
+  "productionRoots": [
+    "src",
+    "public",
+    "app"
+  ],
+  "testRoots": [
+    "tests",
+    "test",
+    "spec"
+  ],
+  "deploymentRoots": [
+    ".github/workflows",
+    "deploy",
+    "infra"
+  ],
+  "protectedRoots": [
+    "migrations",
+    "infra/production"
+  ],
+  "frameworkRuntimeForbiddenRoots": [
+    "src",
+    "public",
+    "app",
+    "server",
+    "worker"
+  ],
+  "forbiddenRuntimeReferencePatterns": [
+    ".666-codeforge/",
+    "force-daemon.mjs"
+  ],
+  "mirrors": [],
+  "domains": {
+    "frontend": [
+      "src/ui/",
+      "public/"
+    ],
+    "backend": [
+      "src/server/",
+      "api/"
+    ],
+    "deployment": [
+      ".github/workflows/",
+      "deploy/",
+      "infra/"
+    ],
+    "tests": [
+      "tests/",
+      "test/",
+      "spec/"
+    ],
+    "configuration": [
+      "package.json",
+      "pyproject.toml",
+      "Cargo.toml",
+      "go.mod"
+    ]
+  },
+  "requiredFiles": [],
+  "requiredPackageScripts": [],
+  "validationCommands": [
+    {
+      "name": "tests",
+      "command": "npm test",
+      "required": false
+    }
+  ],
+  "promotion": {
+    "requireForceDaemonPass": true,
+    "requireProjectTests": true,
+    "requireDeploymentReadbackWhenDeploymentTouched": true
+  },
+  "publicRouting": {
+    "mode": "SHARED_DOMAIN_PATH",
+    "canonicalDomain": "webradio.666soundsdesign-broadcaster.com",
+    "publicRoute": "/my-project/",
+    "routingAuthority": "666-domain-router",
+    "repositoryRemainsIndependent": true,
+    "runtimeRemainsIndependent": true,
+    "deploymentRemainsIndependent": true,
+    "directCopyIntoWebRadioRepo": false
+  },
+  "continuity": {
+    "enabled": true,
+    "stateFile": ".666-codeforge/current-state.json",
+    "handoffFile": ".666-codeforge/handoff.json"
+  }
+}

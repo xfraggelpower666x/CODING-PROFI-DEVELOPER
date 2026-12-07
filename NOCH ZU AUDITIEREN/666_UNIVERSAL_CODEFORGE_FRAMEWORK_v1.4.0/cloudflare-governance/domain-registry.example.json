@@ -1,0 +1,31 @@
+{
+  "schema": "666-cloudflare-domain-registry-v1",
+  "canonicalParentDomain": "webradio.666soundsdesign-broadcaster.com",
+  "rules": {
+    "oneRepositoryOnePrimaryHostname": true,
+    "automaticDelete": false,
+    "automaticReassign": false,
+    "rootDomainMutation": false,
+    "existingHostnameMutationByDefault": false,
+    "wildcardHostnameCreation": false,
+    "radioInfrastructureHardlock": true,
+    "registryCommitRequiresVerifiedReadback": true
+  },
+  "protectedHostnames": {
+    "webradio.666soundsdesign-broadcaster.com": {
+      "repository": "xfraggelpower666x/WebRadio-666SOUNDsDESIGn",
+      "class": "WEBRADIO_ROOT",
+      "hardlock": true
+    }
+  },
+  "projects": {
+    "example-project": {
+      "repository": "owner/repository",
+      "hostname": "example-project.webradio.666soundsdesign-broadcaster.com",
+      "deploymentOwner": "example-project-worker",
+      "bindingMode": "WORKER_CUSTOM_DOMAIN",
+      "state": "PLANNED",
+      "protected": false
+    }
+  }
+}

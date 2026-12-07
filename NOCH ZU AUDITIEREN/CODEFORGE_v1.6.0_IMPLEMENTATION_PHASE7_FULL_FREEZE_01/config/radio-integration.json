@@ -1,0 +1,19 @@
+{
+  "framework_identity": "CODEFORGE-UNIVERSAL-CODING-AGENT",
+  "plugin": "codeforge.plugins.radio_intelligence:RadioIntelligencePlugin",
+  "plugin_version": "1.1.0",
+  "production_branch_write_enabled": false,
+  "protected_paths": [
+    "worker.js",
+    "public/**",
+    "workers/**",
+    "js/**",
+    "css/**",
+    ".github/workflows/**"
+  ],
+  "radio_runtime_write_enabled": false,
+  "reference_project": true,
+  "repository": "xfraggelpower666x/WebRadio-666SOUNDsDESIGn",
+  "repository_root": "engineering/codeforge",
+  "schema": "codeforge-radio-integration-v1"
+}

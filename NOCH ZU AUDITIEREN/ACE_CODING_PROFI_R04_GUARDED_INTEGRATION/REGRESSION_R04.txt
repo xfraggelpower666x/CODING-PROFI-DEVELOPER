@@ -1,0 +1,31 @@
+test_does_not_promote_file_to_checkpoint (test_bridge.TestBridge.test_does_not_promote_file_to_checkpoint) ... ok
+test_gate_fields (test_bridge.TestBridge.test_gate_fields) ... ok
+test_invalid_input_rejected (test_bridge.TestBridge.test_invalid_input_rejected) ... ok
+test_label_validation (test_bridge.TestBridge.test_label_validation) ... ok
+test_trigger_and_url_inert (test_bridge.TestBridge.test_trigger_and_url_inert) ... ok
+test_overlay_does_not_register_runtime (test_r04_security.TestGuardedFile.test_overlay_does_not_register_runtime) ... ok
+test_oversized_file_denied (test_r04_security.TestGuardedFile.test_oversized_file_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.029s
+
+OK
+
+test_batch_isolated (test_ace_import_v1.TestACEImport.test_batch_isolated) ... ok
+test_duplicate_key_rejected (test_ace_import_v1.TestACEImport.test_duplicate_key_rejected) ... ok
+test_embedded_trigger_inert (test_ace_import_v1.TestACEImport.test_embedded_trigger_inert) ... ok
+test_extra_message_field_rejected (test_ace_import_v1.TestACEImport.test_extra_message_field_rejected) ... ok
+test_index_rejected (test_ace_import_v1.TestACEImport.test_index_rejected) ... ok
+test_limit_rejected (test_ace_import_v1.TestACEImport.test_limit_rejected) ... ok
+test_metadata_nested_rejected (test_ace_import_v1.TestACEImport.test_metadata_nested_rejected) ... ok
+test_missing_source_rejected (test_ace_import_v1.TestACEImport.test_missing_source_rejected) ... ok
+test_naive_time_rejected (test_ace_import_v1.TestACEImport.test_naive_time_rejected) ... ok
+test_schema_rejected (test_ace_import_v1.TestACEImport.test_schema_rejected) ... ok
+test_url_is_inert (test_ace_import_v1.TestACEImport.test_url_is_inert) ... ok
+test_valid (test_ace_import_v1.TestACEImport.test_valid) ... ok
+test_version_rejected (test_ace_import_v1.TestACEImport.test_version_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.005s
+
+OK

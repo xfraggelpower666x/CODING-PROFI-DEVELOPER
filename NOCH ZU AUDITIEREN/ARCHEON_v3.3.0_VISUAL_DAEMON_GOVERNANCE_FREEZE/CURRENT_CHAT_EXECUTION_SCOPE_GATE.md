@@ -1,0 +1,61 @@
+# ARCHEON Current-Chat Execution Scope Gate — v3.2.0
+
+```text
+MODULE_ID = ARCHEON-CURRENT-CHAT-SCOPE-001
+FRAMEWORK_AVAILABILITY = UNIVERSAL
+ACTIVE_EXECUTION_SCOPE = CURRENT_CHAT_ONLY
+AUTO_RESUME_SCOPE = CURRENT_CHAT_ONLY
+```
+
+## Hard boundary
+
+ARCHEON may be usable in many chats and projects, but active execution and automatic
+resume are always local to the currently active chat unless the user explicitly
+starts work somewhere else.
+
+```text
+OTHER_CHAT_AUTO_START = FORBIDDEN
+OTHER_CHAT_AUTO_RESUME = FORBIDDEN
+OTHER_CHAT_TASK_CREATION = FORBIDDEN
+OTHER_PROJECT_AUTO_ACTIVATION = FORBIDDEN
+CROSS_CHAT_TASK_WAKEUP = FORBIDDEN
+CROSS_PROJECT_EXECUTION = FORBIDDEN
+GLOBAL_RESUME_QUEUE = FORBIDDEN
+```
+
+## Interruption behavior
+
+```text
+CURRENT_CHAT_TASK
+-> INTERRUPTION
+-> CAPTURE
+-> INTEGRATE
+-> AUDIT
+-> REPAIR_IF_REQUIRED
+-> REAUDIT
+-> VALIDATE_RESUME_POINT
+-> RESUME_CURRENT_CHAT_TASK
+```
+
+A new input is not automatically a new main task.
+
+```text
+NEW_INPUT_NE_NEW_MAIN_TASK = TRUE
+NEW_INPUT_NE_CANCEL_OLD_TASK = TRUE
+NEW_INPUT_NE_REPLACE_PROJECT_STATE = TRUE
+EXPLICIT_CANCEL_REQUIRED = TRUE
+```
+
+## Project-wide read boundary
+
+Project sources may be consulted when the runtime provides access, but source chats
+remain read-only references.
+
+```text
+PROJECT_WIDE_SOURCE_READ = ALLOWED_IF_ACCESSIBLE
+PROJECT_WIDE_EXECUTION = FORBIDDEN
+SOURCE_CHAT_READ = ALLOWED_IF_ACCESSIBLE
+SOURCE_CHAT_REACTIVATION = FORBIDDEN
+SOURCE_CHAT_MUTATION = FORBIDDEN
+CONTROLLED_IMPORT_TO_CURRENT_CHAT = REQUIRED
+```

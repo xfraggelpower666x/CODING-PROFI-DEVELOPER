@@ -1,0 +1,513 @@
+//! The screen's state: panes, overlays and their forms, and where clicks land.
+
+use ratatui::layout::Rect;
+use std::collections::BTreeMap;
+use std::time::Instant;
+
+use super::super::manage::{
+    AgentSetup, AllWork, AnalyticsSheet, BotChatSheet, CutIn, DetailsPage, DevServersSheet, Fields, Gear, KeyImport,
+    Library, Market, MemorySheet, NetworkSheet, RoutineForm, SkillSheet, ThreadSheet, WorkflowSheet,
+};
+use super::{Editor, KofiSheet, Mark, ProjectFilesSheet, WhatsNew};
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Focus {
+    Roster,
+    Chat,
+    Trace,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum TraceMode {
+    Off,
+    Pane,
+    Full,
+}
+
+/// Width class, set by the last draw.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Width {
+    /// < 80 columns: roster and chat are separate pages.
+    Narrow,
+    /// 80–99: compact roster.
+    Mid,
+    /// 100–149.
+    Wide,
+    /// ≥ 150.
+    Huge,
+}
+
+pub const FILTERS: [(&str, Option<Mark>); 5] = [
+    ("all", None),
+    ("needs you", Some(Mark::Need)),
+    ("working", Some(Mark::Work)),
+    ("unread", Some(Mark::Unread)),
+    ("error", Some(Mark::Error)),
+];
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Action {
+    NewBot,
+    NewGroup,
+    Market,
+    Memory,
+    Details,
+    Library,
+    NewSession,
+    RefreshAgents,
+    Pair,
+    Network,
+    Usage,
+    CheckUpdate,
+    Analytics,
+    AboutAnalytics,
+    AutoOrder,
+    /// "Resend when the limit resets" (`setAutoResend`).
+    AutoResend,
+    /// "Delete old threads" set to these days (0: keep forever).
+    ThreadKeep(u32),
+    ComputerName,
+    ResetCredentials,
+    Language,
+    ThinkingDetails,
+    Keys,
+    McpAccess,
+    Appearance(super::super::appearance::Appearance),
+}
+
+pub const ACTIONS: [(&str, &str, Action); 29] = [
+    ("New bot…", "n", Action::NewBot),
+    ("New group chat…", "m", Action::NewGroup),
+    ("Extensions: agents, connectors, skills…", "A", Action::Market),
+    ("Memory of this bot…", "M", Action::Memory),
+    ("Details of this bot…", "R", Action::Details),
+    ("Library of this bot: artifacts and files…", "L", Action::Library),
+    ("New session for this bot…", "", Action::NewSession),
+    ("Refresh agents", "", Action::RefreshAgents),
+    ("Move active bots to the top", "", Action::AutoOrder),
+    ("Resend when the limit resets", "", Action::AutoResend),
+    // Each choice its own row, as the apps' menus offer them: nothing changes on the way to another.
+    ("Delete old threads: Keep forever", "", Action::ThreadKeep(0)),
+    ("Delete old threads: After 7 days", "", Action::ThreadKeep(7)),
+    ("Delete old threads: After 30 days", "", Action::ThreadKeep(30)),
+    ("Delete old threads: After 90 days", "", Action::ThreadKeep(90)),
+    ("Computer name", "", Action::ComputerName),
+    ("Pair phone…", "P", Action::Pair),
+    ("Network: your other computers…", "N", Action::Network),
+    ("MCP access: apps that drive this computer…", "", Action::McpAccess),
+    ("Usage", "U", Action::Usage),
+    ("Check for updates", "", Action::CheckUpdate),
+    ("Share usage analytics", "", Action::Analytics),
+    ("About usage analytics…", "", Action::AboutAnalytics),
+    ("Reset saved credentials…", "", Action::ResetCredentials),
+    ("Appearance: System", "", Action::Appearance(super::super::appearance::Appearance::System)),
+    ("Appearance: Light", "", Action::Appearance(super::super::appearance::Appearance::Light)),
+    ("Appearance: Dark", "", Action::Appearance(super::super::appearance::Appearance::Dark)),
+    ("App language…", "", Action::Language),
+    ("Show thinking details", "", Action::ThinkingDetails),
+    ("Keys", "?", Action::Keys),
+];
+
+pub enum GotoItem {
+    Bot(String),
+    Action(Action),
+    /// Shows a hidden bot in the roster again.
+    Unhide(String),
+}
+
+pub struct Goto {
+    pub query: Editor,
+    pub filter: usize,
+    pub cursor: usize,
+}
+
+pub enum ConfirmAct {
+    Delete(String),
+    NewSession(String),
+    /// Keeps a bot's harness's own memory on beside Codync's.
+    KeepHarnessMemory(String),
+    DeleteRoutine(String, String),
+    RotateRoutineKey(String, String),
+    RemoveConnector(String),
+    RemoveSkill(String),
+    /// Asks again before deleting every credential saved on this computer: it's dangerous and final.
+    ResetCredentials,
+    /// Deletes them (`resetCredentials`).
+    DeleteCredentials,
+    /// Stops one task of a bot's box.
+    StopWork {
+        bot: String,
+        task: String,
+    },
+    DeleteWorkflow(String),
+    RejectWorkflowStep(String),
+    /// Takes `bot`'s chat back to the user's message `entry` (`rewind`).
+    Rewind {
+        bot: String,
+        entry: String,
+    },
+}
+
+pub struct Confirm {
+    pub title: String,
+    pub detail: String,
+    pub note: String,
+    pub button: &'static str,
+    pub act: ConfirmAct,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum NewBotField {
+    Name,
+    Color,
+    Shape,
+}
+
+/// A new bot: a name (optional: the host names it after its first conversations) and its looks.
+/// Everything else takes the defaults and is changed afterwards in Settings.
+pub struct NewBot {
+    pub name: Editor,
+    pub color: usize,
+    pub shape: usize,
+    pub field: NewBotField,
+    pub error: Option<String>,
+    pub saving: bool,
+}
+
+#[derive(Clone)]
+pub struct Dir {
+    pub name: String,
+    pub path: String,
+    pub git: bool,
+}
+
+#[derive(PartialEq, Eq)]
+pub enum FolderMode {
+    Recent,
+    Browse,
+    Path,
+}
+
+pub struct FolderPicker {
+    pub request_id: String,
+    pub mode: FolderMode,
+    pub recent: Vec<Dir>,
+    pub remembers: bool,
+    pub busy: bool,
+    pub path: String,
+    pub parent: Option<String>,
+    pub dirs: Vec<Dir>,
+    pub query: Editor,
+    pub cursor: usize,
+    pub error: Option<String>,
+}
+
+pub use crate::store::{AVATAR_COLORS as COLORS, AVATAR_SHAPES as SHAPES};
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Field {
+    Name,
+    Instructions,
+    Agent,
+    /// Which of the agent's logins the bot runs on; only for an agent that can have login profiles.
+    LoginProfile,
+    Model,
+    ModelOptions,
+    Fast,
+    Fallbacks,
+    SelfFallbacks,
+    /// Thread settings: the bot's threads run on an agent of their own; only on a host that has it.
+    ThreadSettings,
+    /// With Thread settings on, the agent its threads run on.
+    ThreadAgent,
+    /// With Thread settings on, the threads' fallbacks.
+    ThreadFallbacks,
+    /// The folders its threads work in, the first its default; only on a host with projects (`hello.projects`).
+    Projects,
+    /// Whether the chat uses its default project's agent config, and how each file reaches it; only for a bot whose
+    /// `projectSettings` isn't null. Answers at once (`setProjectSettings`), not on save.
+    ProjectSettings,
+    /// The picked git project's shared folders; only on a host that fills worktrees (`hello.worktreeFill`).
+    SharedFolders,
+    /// When a thread gets a worktree; only on a host with projects, for a bot with a project in a git repository.
+    WorktreeMode,
+    /// Its project folder or its own (an older host); on a host with projects, its home, read only.
+    Folder,
+    /// The most threads it runs at once; only on a host that sends `maxThreads`.
+    MaxThreads,
+    /// A worktree per thread; only for a bot in a git repository, on a host that sends `threadWorktrees`.
+    ThreadWorktrees,
+    /// One thread at a time near the usage limit; only on a host that sends `slowNearLimit`.
+    SlowNearLimit,
+    /// The agent's mode, which alone says how the bot is approved; in the agent's section, after Fast mode.
+    Permissions,
+    Compaction,
+    Notify,
+    Computer,
+    Team,
+    Network,
+    Assistants,
+    Color,
+    Shape,
+    Connectors,
+    Skills,
+}
+
+pub const FIELDS: [Field; 31] = [
+    Field::Name,
+    Field::Instructions,
+    Field::Agent,
+    Field::LoginProfile,
+    Field::Model,
+    Field::ModelOptions,
+    Field::Fast,
+    // Between Fast mode and Permissions, as in the middle of the apps' model panel footer: Claude Code and Codex
+    // compact there too.
+    Field::Compaction,
+    Field::Permissions,
+    Field::Fallbacks,
+    Field::SelfFallbacks,
+    Field::ThreadSettings,
+    Field::ThreadAgent,
+    Field::ThreadFallbacks,
+    Field::Projects,
+    Field::ProjectSettings,
+    Field::SharedFolders,
+    Field::WorktreeMode,
+    Field::Folder,
+    Field::MaxThreads,
+    Field::SlowNearLimit,
+    Field::ThreadWorktrees,
+    Field::Notify,
+    Field::Computer,
+    Field::Team,
+    Field::Network,
+    Field::Assistants,
+    Field::Color,
+    Field::Shape,
+    Field::Connectors,
+    Field::Skills,
+];
+
+pub struct Toggle {
+    pub id: String,
+    pub name: String,
+    pub on: bool,
+}
+
+pub struct Form {
+    pub bot_id: String,
+    pub name: Editor,
+    pub instructions: Editor,
+    pub backend: String,
+    /// The login profile it runs on; `None`: the computer's own sign-in.
+    pub login_profile: Option<String>,
+    pub model: Editor,
+    /// Model settings (effort, fast…) and the model they were picked for.
+    pub model_options: (String, BTreeMap<String, String>),
+    pub fast: bool,
+    /// Agents that carry on, in order, when the bot's own can't answer.
+    pub fallbacks: Vec<crate::store::Fallback>,
+    pub self_fallbacks: bool,
+    /// The host has Thread settings.
+    pub has_thread_settings: bool,
+    /// With Thread settings on, the agent the threads run on; `None`: off.
+    pub thread_agent: Option<crate::store::Fallback>,
+    pub thread_fallbacks: Vec<crate::store::Fallback>,
+    pub cwd: String,
+    /// The most threads it runs at once; `None`: the host has no event box.
+    pub max_threads: Option<super::Threads>,
+    /// A worktree per thread; `None`: the host has no worktrees, or the bot's folder is in no git repository, or the
+    /// host has projects (`worktree_mode` then).
+    pub thread_worktrees: Option<bool>,
+    /// One thread at a time near the agent's usage limit; `None`: the host doesn't have the setting.
+    pub slow_near_limit: Option<bool>,
+    /// Its projects, the first its default; `None`: the host has no projects.
+    pub projects: Option<Vec<String>>,
+    pub worktree_mode: crate::store::WorktreeMode,
+    /// Per git project, the folders linked into its new worktrees; `None`: the host doesn't fill worktrees.
+    pub shared_folders: Option<BTreeMap<String, Vec<String>>>,
+    /// The project picked on the Projects field, whose shared folders the next field edits.
+    pub project: usize,
+    /// A shared folder's name being typed.
+    pub shared_name: Editor,
+    /// Permissions: the agent's mode (`codync_agent::modes`).
+    pub mode: Option<String>,
+    pub notify: bool,
+    pub computer: bool,
+    /// `None`: the host has no Manage the team.
+    pub manage_team: Option<bool>,
+    /// `None`: the host has no per-bot network switches.
+    pub offered_to_network: Option<bool>,
+    pub reachable_by_assistants: Option<bool>,
+    /// `None`: Codync doesn't summarize this agent's chats.
+    pub compaction: Option<codync_mem::compaction::Threshold>,
+    /// `None` until the agent has told its window.
+    pub compaction_sizes: Option<codync_mem::compaction::Sizes>,
+    /// Where the agent compacts on its own by the user's settings, shown beside Auto.
+    pub agent_compact_size: Option<u64>,
+    /// The digits of a size being typed, in thousands of tokens.
+    pub compaction_typed: String,
+    pub color: usize,
+    pub shape: usize,
+    pub connectors: Vec<Toggle>,
+    pub skills: Vec<Toggle>,
+    pub field: usize,
+    /// Cursor inside the connector / skill toggles, the model options or the fallbacks.
+    pub sub: usize,
+    pub error: Option<String>,
+    pub saving: bool,
+    /// The settings as opened, to tell edits apart.
+    pub opened: serde_json::Value,
+}
+
+impl Form {
+    pub fn current(&self) -> Field {
+        FIELDS[self.field]
+    }
+
+    /// The settings picked for the model now in the field; another model has none yet.
+    pub fn model_options(&self) -> Option<&BTreeMap<String, String>> {
+        (self.model_options.0 == self.model.text.trim()).then_some(&self.model_options.1)
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum GroupField {
+    Name,
+    About,
+    Bots,
+}
+
+impl GroupField {
+    /// The field after this one; a new group has no About (it is written afterwards, in the editor).
+    pub(super) fn next(self, about: bool) -> Self {
+        match self {
+            Self::Name if about => Self::About,
+            Self::Name | Self::About => Self::Bots,
+            Self::Bots => Self::Name,
+        }
+    }
+
+    pub(super) fn prev(self, about: bool) -> Self {
+        match self {
+            Self::Name => Self::Bots,
+            Self::Bots if about => Self::About,
+            Self::About | Self::Bots => Self::Name,
+        }
+    }
+}
+
+/// Create a group chat, or rename one and change who's in it.
+pub struct GroupForm {
+    /// The group being edited; `None` creates one.
+    pub group_id: Option<String>,
+    pub name: Editor,
+    /// What the group is for; sent as `description`, shown to its members. Edited only:
+    /// a new group starts without one.
+    pub about: Editor,
+    /// Picked bot ids, in the order they were picked.
+    pub members: Vec<String>,
+    pub field: GroupField,
+    pub cursor: usize,
+    pub error: Option<String>,
+    pub saving: bool,
+}
+
+/// The pair-a-phone sheet's code: on its way, shown (its pairing link, and the short code to type when the
+/// Codync cloud holds one), or why none came.
+pub enum PairCode {
+    /// Opened for a phone asking: only the question shows, and no code is issued, which would wake the relay.
+    QuestionOnly,
+    Loading,
+    Ready {
+        url: String,
+        short_code: Option<String>,
+    },
+    Failed(String),
+}
+
+pub enum Overlay {
+    Goto(Goto),
+    Help(Editor),
+    LeadAgent(usize),
+    Confirm(Confirm),
+    NewBot(NewBot),
+    Folder(FolderPicker),
+    Form(Box<Form>),
+    /// The files of a bot's Project agent settings, over its form.
+    ProjectFiles(ProjectFilesSheet),
+    Group(GroupForm),
+    /// How far its list is scrolled.
+    Usage(usize),
+    /// Which agents' limits show: the row under the cursor, and whether a move is on its way to the host (the next waits
+    /// for its answer).
+    UsageChooser {
+        row: usize,
+        moving: bool,
+    },
+    Pair(PairCode),
+    Memory(MemorySheet),
+    /// A read-only conversation between two bots.
+    BotChat(BotChatSheet),
+    /// The transcript of the thread working a task, read-only.
+    Thread(ThreadSheet),
+    /// Which working task gives way to the one that cuts in.
+    CutIn(CutIn),
+    /// Every bot's work on one page.
+    AllWork(AllWork),
+    /// A bot's dev servers.
+    DevServers(DevServersSheet),
+    Details(DetailsPage),
+    Routine(Box<RoutineForm>),
+    /// A bot's Computer page, by the bot's id.
+    Computer(String),
+    Library(Library),
+    Gear(Gear),
+    Market(Box<Market>),
+    Agent(AgentSetup),
+    Fields(Box<Fields>),
+    /// The login shell's variables an API key login profile can import, over its key form.
+    KeyImport(KeyImport),
+    Skill(SkillSheet),
+    Analytics(AnalyticsSheet),
+    Network(Box<NetworkSheet>),
+    Mcp(Box<super::super::manage::McpSheet>),
+    WhatsNew(WhatsNew),
+    Workflows(Box<WorkflowSheet>),
+    Kofi(KofiSheet),
+}
+
+pub struct Toast {
+    pub text: String,
+    pub need: bool,
+    pub until: Instant,
+}
+
+#[derive(Clone)]
+pub enum Click {
+    LeadAgent,
+    Bot(String),
+    Option {
+        entry: String,
+        option: String,
+    },
+    Filter(usize),
+    Composer,
+    /// The working line: unfolds or folds the turn's steps.
+    Steps,
+    /// A bot-message row (entry id): opens the conversation.
+    BotChat(String),
+    /// The port in the chat's header: opens the bot's dev servers.
+    DevServers,
+    /// A section's label (its name): folds or unfolds it, like `z`.
+    Section(String),
+}
+
+#[derive(Default)]
+pub struct Hits {
+    pub roster: Rect,
+    pub chat: Rect,
+    pub trace: Rect,
+    pub clicks: Vec<(Rect, Click)>,
+}

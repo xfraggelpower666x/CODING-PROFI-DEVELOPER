@@ -1,0 +1,975 @@
+//! `track`: the app-level events the desktop app and terminal UI report. Only the catalog's
+//! events and values get through (docs/reference/analytics-events.md): the host reads the body
+//! into these types and builds the properties from them, so no client text can slip in.
+
+use super::{Event, capture};
+use crate::hub::Hub;
+use anyhow::{Context as _, Result};
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
+
+/// A `track` body: which app reports, and what.
+#[derive(Debug, PartialEq, Serialize, Deserialize)]
+pub struct Track {
+    /// Older desktop builds don't say.
+    #[serde(default)]
+    pub app: App,
+    #[serde(flatten)]
+    pub event: Reported,
+}
+
+/// The computer's app that reports.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum App {
+    #[default]
+    Desktop,
+    Tui,
+    /// A `codync-host` command at a terminal (`network setup`).
+    Cli,
+    #[serde(other)]
+    Other,
+}
+
+/// What `track` accepts, each with exactly its catalog properties; other keys are dropped.
+#[derive(Debug, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "event", rename_all = "snake_case")]
+pub enum Reported {
+    DevServerAction {
+        action: DevServerAction,
+    },
+    AppOpened {
+        /// Opened by the login item (desktop).
+        #[serde(skip_serializing_if = "Option::is_none")]
+        at_login: Option<bool>,
+    },
+    WindowOpened,
+    /// A `PageUp` in the desktop message box found `.chat-view` keyboard-scrollable.
+    ComposerPageupScrolledChat,
+    OnboardingCompleted {
+        #[serde(skip_serializing_if = "Option::is_none")]
+        signed_in: Option<bool>,
+    },
+    ComputerAccessFinished {
+        /// Screen recording and control granted.
+        ready: bool,
+        onboarding: bool,
+    },
+    ComputerAccessResumed {
+        page: AccessPage,
+        /// Its permission was granted meanwhile, so setup moved on to the next page.
+        advanced: bool,
+    },
+    SignInStarted {
+        provider: Provider,
+    },
+    SignInFailed {
+        provider: Provider,
+        reason: SignInFailure,
+    },
+    SignedIn {
+        #[serde(skip_serializing_if = "Option::is_none")]
+        provider: Option<Provider>,
+    },
+    SignedOut,
+    ContinuedWithoutAccount,
+    StarPromptAnswered {
+        ask: Ask,
+        starred: bool,
+    },
+    LinkOpened {
+        link: Link,
+    },
+    ScreenViewed {
+        screen: Screen,
+    },
+    /// A computer's screen stopped streaming after a while with nobody touching the app (desktop): the bot details'
+    /// picture (`bot_computer`) or the full viewer (`remote_screen`).
+    RemoteScreenPaused {
+        screen: Screen,
+    },
+    /// A picture opened full size (desktop).
+    ImagePreviewOpened,
+    ImagePreviewAction {
+        action: ImageAction,
+        from: ImageFrom,
+        outcome: ImageOutcome,
+        /// Why a copy or download failed.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        error: Option<ImageFailure>,
+    },
+    /// A connector's detail sheet opened; nothing connects until Connect.
+    ConnectorDetailOpened {
+        from: ConnectorFrom,
+        state: ConnectorState,
+    },
+    /// Connect tapped on a connector's detail sheet: `step` says what the tap did.
+    ConnectorConnectTapped {
+        from: ConnectorFrom,
+        step: ConnectStep,
+    },
+    /// How a Connect ended; `error` only when it failed.
+    ConnectorConnectFinished {
+        from: ConnectorFrom,
+        outcome: ConnectOutcome,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        error: Option<ConnectFailure>,
+    },
+    /// Find in a conversation opened (desktop ⌘F, terminal `/` or ^f).
+    ConversationFindOpened,
+    ConversationFindSearched {
+        /// Whether the search found anything; never the text searched for.
+        found: bool,
+    },
+    /// A quote in a bubble was opened (desktop click, terminal `q`).
+    QuoteOpened {
+        /// Whether the quoted message was among the loaded ones and came into view.
+        found: bool,
+    },
+    VoiceCallStarted {
+        engine: Engine,
+    },
+    VoiceCallQuality {
+        engine: Engine,
+        /// Milliseconds until the engine was ready; left out when it never was.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        ready_ms: Option<u64>,
+        reconnects: u32,
+        stuck: VoiceStuck,
+        failure: VoiceFailure,
+        /// Gemini's Google Search was on for this engine (the computer confirmed it); left out when it wasn't.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        google_search: bool,
+        /// Answers that came with Google's search suggestions; sent only with `google_search`. Never the query.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        searches: Option<u32>,
+    },
+    WindowRecovery {
+        outcome: WindowRecoveryOutcome,
+    },
+    SshStepAfterDisconnect,
+    ReachAccountAnswered {
+        outcome: ReachOutcome,
+        /// Why adding the computer failed.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        error: Option<ClaimFailure>,
+    },
+    JoinOfferAnswered {
+        outcome: JoinOutcome,
+    },
+    CloudKeySaved {
+        outcome: CloudKeyOutcome,
+        /// Older desktop builds don't say.
+        #[serde(default)]
+        provider: CloudProvider,
+    },
+    CloudComputerCreated {
+        outcome: CloudCreateOutcome,
+        provider: CloudProvider,
+    },
+    CloudOfferOpened {
+        provider: CloudProvider,
+    },
+    CloudComputerRenamed {
+        outcome: CloudRenameOutcome,
+    },
+    CloudComputerDeleted {
+        outcome: CloudDeleteOutcome,
+        provider: CloudProvider,
+    },
+    CloudKeyRemoved {
+        outcome: CloudKeyRemoveOutcome,
+        provider: CloudProvider,
+    },
+    CloudSnapshotsDeleted {
+        outcome: CloudDeleteOutcome,
+        provider: CloudProvider,
+    },
+    VoiceNotePlayed {
+        outcome: VoiceNoteOutcome,
+        /// Which step broke, when it failed.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        error: Option<VoiceNoteFailure>,
+    },
+    /// `ask`: which invitation (1 for the first); older clients don't say.
+    KofiInviteShown {
+        #[serde(skip_serializing_if = "Option::is_none")]
+        ask: Option<u8>,
+    },
+    KofiInviteAnswered {
+        #[serde(skip_serializing_if = "Option::is_none")]
+        ask: Option<u8>,
+        opened: bool,
+    },
+    WhatsNewShown,
+    /// `codync-host network setup` for one agent: what it did to that agent's config.
+    NetworkSetup {
+        agent: codync_network::AgentKind,
+        outcome: SetupOutcome,
+        /// What refused, when it failed.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        error: Option<SetupFailure>,
+    },
+    /// The desktop's details panel: split into two panes (`on`) or joined.
+    PanelSplit {
+        on: bool,
+    },
+    /// The desktop's details panel: over the conversation (`on`) or restored.
+    PanelMaximized {
+        on: bool,
+    },
+    /// A page opened in the details panel's Browser tab.
+    PreviewOpened {
+        from: PreviewFrom,
+    },
+    /// Group by computer or Group by status switched on a desktop list.
+    ListLayoutChanged {
+        list: ListName,
+        option: ListOption,
+        on: bool,
+    },
+    /// A folded Threads heading showed a coral mark (once per app session): whose thread gave it (`user` | `bot`)
+    /// and whether *Show bot threads' status* was on. `bot` with it off is the folded-heading bug fixed in 2.56.2 (always 0).
+    ThreadsHeadingMark {
+        source: ThreadSource,
+        bot_status: bool,
+    },
+    /// A bot dragged on the desktop's Bots list was dropped on another computer's row, which it can't join.
+    /// `grouped: false` is the merged-list bug fixed in 2.56.2 (Group by computer off kept computers apart): it stays at 0.
+    BotDragRefused {
+        grouped: bool,
+    },
+    DesktopNotificationsSet {
+        on: bool,
+    },
+    /// The message box took a picked skill out whole: its chip, or Backspace at the end of a skill's `/<id>` word.
+    /// Where it stood (`start` | `text`); never which skill.
+    SkillChipRemoved {
+        place: ChipPlace,
+    },
+    DesktopNotificationOpened {
+        kind: AlertKind,
+    },
+}
+
+// Value lists. A value a newer client adds arrives as `other` instead of being refused.
+
+/// Which alert a desktop notification showed (`remote::push::AlertKind`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AlertKind {
+    Done,
+    NeedsInput,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// Where a removed skill chip stood in the message box (`market::SkillPlace`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ChipPlace {
+    Start,
+    Text,
+    #[serde(other)]
+    Other,
+}
+
+/// What came of a desktop window whose page crashed: it loaded again, or crashed too often and stays down.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum WindowRecoveryOutcome {
+    Reloaded,
+    GaveUp,
+    #[serde(other)]
+    Other,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Provider {
+    Apple,
+    Google,
+    Github,
+    Hosted,
+    #[serde(other)]
+    Other,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SignInFailure {
+    Cancelled,
+    Timeout,
+    Verification,
+    Error,
+    #[serde(other)]
+    Other,
+}
+
+/// A page of the desktop's computer access setup.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AccessPage {
+    Helper,
+    Capture,
+    Input,
+    Portal,
+    Control,
+    Star,
+    #[serde(other)]
+    Other,
+}
+
+/// Which time the GitHub star sheet asked.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Ask {
+    First,
+    Second,
+    #[serde(other)]
+    Other,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Link {
+    Github,
+    Docs,
+    Issues,
+    Discord,
+    AppStore,
+    Demo,
+    Tailscale,
+    Privacy,
+    Support,
+    InstallCommand,
+    WhatsNewFilm,
+    /// A thread's pull request, from its header or its row's menu.
+    PullRequest,
+    #[serde(other)]
+    Other,
+}
+
+/// What was done in the full-size picture viewer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ImageAction {
+    Zoom,
+    CopyImage,
+    CopyName,
+    Download,
+    #[serde(other)]
+    Other,
+}
+
+/// Where it was done: inside the full-size viewer, or from a picture's menu in a chat or the Library.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ImageFrom {
+    Viewer,
+    Menu,
+    #[serde(other)]
+    Other,
+}
+
+/// Where a connector's detail sheet was opened: Extensions' catalog, or a connection request in a chat.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ConnectorFrom {
+    Extensions,
+    Chat,
+    #[serde(other)]
+    Other,
+}
+
+/// What a connector's detail sheet showed as it opened.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ConnectorState {
+    NotConnected,
+    Connected,
+    NeedsSignIn,
+    NeedsRuntime,
+    #[serde(other)]
+    Other,
+}
+
+/// What a Connect tap did: showed the way to run and keys to fill in, installed, or started the sign-in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ConnectStep {
+    Setup,
+    Install,
+    SignIn,
+    #[serde(other)]
+    Other,
+}
+
+/// How a Connect ended.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ConnectOutcome {
+    Connected,
+    /// The sign-in was cancelled; the sheet stays as it was.
+    Cancelled,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// Which step of a Connect failed.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ConnectFailure {
+    Install,
+    SignIn,
+    Verify,
+    #[serde(other)]
+    Other,
+}
+
+/// How a picture action ended.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ImageOutcome {
+    Done,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// Why a picture copy or download failed: its bytes weren't there, couldn't be converted, the clipboard refused them, or the transfer broke.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ImageFailure {
+    Unavailable,
+    Convert,
+    Clipboard,
+    Transfer,
+    #[serde(other)]
+    Other,
+}
+
+/// One screen, sheet or tab, named the same on every client that has it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+#[expect(clippy::enum_variant_names, reason = "the catalog names the remote screen `remote_screen`")]
+pub enum Screen {
+    Bots,
+    State,
+    Chat,
+    Trace,
+    BotDetails,
+    BotComputer,
+    /// The details panel's Browser tab (desktop).
+    BotBrowser,
+    Memory,
+    Routines,
+    Marketplace,
+    Settings,
+    Computers,
+    Usage,
+    Account,
+    Pairing,
+    VoiceSettings,
+    RemoteScreen,
+    ComputerAccess,
+    Help,
+    Library,
+    Artifact,
+    Network,
+    /// A background thread's details.
+    Thread,
+    /// Every bot's work on one page.
+    AllWork,
+    #[serde(other)]
+    Other,
+}
+
+/// Where the Browser tab's page came from: an address typed, or one of the bot's dev servers.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PreviewFrom {
+    Address,
+    DevServer,
+    #[serde(other)]
+    Other,
+}
+
+/// Who started the thread behind a folded heading's mark.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ThreadSource {
+    User,
+    Bot,
+    #[serde(other)]
+    Other,
+}
+
+/// The desktop list whose layout changed.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ListName {
+    Bots,
+    Threads,
+    #[serde(other)]
+    Other,
+}
+
+/// Which of a list's layout choices changed.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ListOption {
+    Bot,
+    Computer,
+    Status,
+    Activity,
+    #[serde(other)]
+    Other,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Engine {
+    OnDevice,
+    Openai,
+    Gemini,
+    Cloud,
+    #[serde(other)]
+    Other,
+}
+
+/// The first phase of a call's engine that lasted too long.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum VoiceStuck {
+    None,
+    Connecting,
+    Reconnecting,
+    Speaking,
+    #[serde(other)]
+    Other,
+}
+
+/// Why a call's engine gave up.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum VoiceFailure {
+    None,
+    Microphone,
+    Connection,
+    Provider,
+    #[serde(other)]
+    Other,
+}
+
+/// How the ask before Reach from anywhere turns on ended.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ReachOutcome {
+    Added,
+    OwnRelay,
+    Cancelled,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// How the ask to add this computer to the signed-in account ended.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum JoinOutcome {
+    Added,
+    KeptOut,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// How giving Codync Cloud a provider's key ended: kept, turned down (the user was told what to fix), or failed otherwise.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CloudKeyOutcome {
+    Saved,
+    Refused,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// How creating a Codync Cloud computer ended: created, turned down (over the limit, or the provider refused the key or
+/// the plan, and the user was told what to fix), or failed otherwise.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CloudCreateOutcome {
+    Created,
+    Refused,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// How renaming a Codync Cloud computer ended.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CloudRenameOutcome {
+    Renamed,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// How deleting a Codync Cloud computer, or its snapshots, ended: deleted, turned down by the cloud (`409`: its snapshots
+/// while it sleeps), or failed otherwise.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CloudDeleteOutcome {
+    Deleted,
+    Refused,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// How removing a cloud provider's key from Codync Cloud ended: removed, turned down by the cloud (`409`: a computer
+/// still runs on that provider), or failed otherwise.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CloudKeyRemoveOutcome {
+    Removed,
+    Refused,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// The cloud provider a Codync Cloud key or computer is for (the cloud's id for it).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CloudProvider {
+    Boat,
+    Instabox,
+    #[default]
+    #[serde(other)]
+    Other,
+}
+
+/// What `network setup` did for an agent: wrote its MCP server or hooks (`added`), found them as
+/// they should be (`current`), left a `codync` server that isn't this host's (`foreign`), took
+/// them out (`removed`), or couldn't (`failed`: the agent's CLI or file refused).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SetupOutcome {
+    Added,
+    Current,
+    Foreign,
+    Removed,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// Why `network setup` failed for an agent: a config file it can't read or edit (one with comments,
+/// say), the agent's CLI refusing or not starting, or a file it couldn't write.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SetupFailure {
+    UnreadableConfig,
+    CliRefused,
+    CliMissing,
+    Write,
+    #[serde(other)]
+    Other,
+}
+
+/// What the apps do with a dev server on their own (the host's methods report the rest).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DevServerAction {
+    Open,
+    Copy,
+    #[serde(other)]
+    Other,
+}
+
+/// Whether a voice note started from its beginning, or couldn't play.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum VoiceNoteOutcome {
+    Played,
+    Failed,
+    #[serde(other)]
+    Other,
+}
+
+/// Which step of a voice note's play failed: fetching or opening it, or starting it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum VoiceNoteFailure {
+    Load,
+    Playback,
+    #[serde(other)]
+    Other,
+}
+
+/// Why a computer couldn't be added to the account.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ClaimFailure {
+    Unreachable,
+    Refused,
+    Host,
+    #[serde(other)]
+    Other,
+}
+
+impl Track {
+    /// The body to send for `event`, as `app` (what the terminal UI posts).
+    pub fn body(app: App, event: Reported) -> Value {
+        serde_json::to_value(Self { app, event }).expect("plain enums and booleans always serialize")
+    }
+}
+
+/// `track`: an event the computer's own app reports (app opened, signed in, …).
+pub fn track(hub: &Hub, b: &Value) -> Result<()> {
+    let (event, properties) = read(b)?;
+    capture(hub, event, properties);
+    Ok(())
+}
+
+/// The event and its properties, rebuilt from the typed body.
+fn read(b: &Value) -> Result<(Event, Map<String, Value>)> {
+    let track = Track::deserialize(b).context("unknown event")?;
+    let Value::Object(mut p) = serde_json::to_value(&track)? else { anyhow::bail!("unknown event") };
+    let event = Event::deserialize(p.remove("event").unwrap_or_default()).context("unknown event")?;
+    Ok((event, p))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn read_json(b: &Value) -> Option<(Event, Value)> {
+        read(b).ok().map(|(e, p)| (e, Value::Object(p)))
+    }
+
+    #[test]
+    fn an_older_desktop_body_still_counts() {
+        assert_eq!(read_json(&json!({"event": "app_opened"})), Some((Event::AppOpened, json!({"app": "desktop"}))));
+        assert_eq!(read_json(&json!({"event": "signed_in"})), Some((Event::SignedIn, json!({"app": "desktop"}))));
+        assert_eq!(
+            read_json(&json!({"event": "onboarding_completed"})),
+            Some((Event::OnboardingCompleted, json!({"app": "desktop"})))
+        );
+        assert_eq!(read_json(&json!({"event": "signed_out"})), Some((Event::SignedOut, json!({"app": "desktop"}))));
+    }
+
+    #[test]
+    fn only_catalog_events_and_values_get_through() {
+        assert!(read(&json!({"event": "message_sent"})).is_err(), "the host reports that one itself");
+        assert!(read(&json!({"event": "anything_else"})).is_err());
+        assert!(read(&json!({})).is_err());
+        assert!(read(&json!({"event": "computer_access_finished", "ready": true})).is_err(), "missing `onboarding`");
+
+        let newer = json!({"event": "screen_viewed", "app": "tui", "screen": "hologram"});
+        assert_eq!(read_json(&newer), Some((Event::ScreenViewed, json!({"app": "tui", "screen": "other"}))));
+        let unknown_app = json!({"event": "window_opened", "app": "watch"});
+        assert_eq!(read_json(&unknown_app), Some((Event::WindowOpened, json!({"app": "other"}))));
+        let newer = json!({"event": "cloud_key_removed", "outcome": "expired", "provider": "fly"});
+        assert_eq!(
+            read_json(&newer),
+            Some((Event::CloudKeyRemoved, json!({"app": "desktop", "outcome": "other", "provider": "other"})))
+        );
+        assert!(read(&json!({"event": "cloud_computer_deleted", "outcome": "deleted"})).is_err(), "missing `provider`");
+
+        // Extra keys, content above all, never reach the event.
+        let noisy = json!({"event": "link_opened", "link": "discord", "url": "https://example.com/secret",
+            "text": "my prompt", "app": "desktop"});
+        let (_, p) = read_json(&noisy).unwrap();
+        assert_eq!(p, json!({"app": "desktop", "link": "discord"}));
+        let (_, p) = read_json(&json!({"event": "signed_out", "email": "me@example.com"})).unwrap();
+        assert_eq!(p, json!({"app": "desktop"}));
+    }
+
+    #[test]
+    fn every_reported_event_keeps_its_properties() {
+        let cases = [
+            (json!({"event": "app_opened", "app": "desktop", "at_login": true}), Event::AppOpened),
+            (json!({"event": "window_opened", "app": "desktop"}), Event::WindowOpened),
+            (json!({"event": "composer_pageup_scrolled_chat", "app": "desktop"}), Event::ComposerPageupScrolledChat),
+            (
+                json!({"event": "onboarding_completed", "app": "desktop", "signed_in": false}),
+                Event::OnboardingCompleted,
+            ),
+            (
+                json!({"event": "computer_access_finished", "app": "desktop", "ready": true, "onboarding": false}),
+                Event::ComputerAccessFinished,
+            ),
+            (
+                json!({"event": "computer_access_resumed", "app": "desktop", "page": "input", "advanced": true}),
+                Event::ComputerAccessResumed,
+            ),
+            (json!({"event": "sign_in_started", "app": "desktop", "provider": "apple"}), Event::SignInStarted),
+            (
+                json!({"event": "sign_in_failed", "app": "desktop", "provider": "hosted", "reason": "verification"}),
+                Event::SignInFailed,
+            ),
+            (json!({"event": "signed_in", "app": "desktop", "provider": "google"}), Event::SignedIn),
+            (json!({"event": "signed_in", "app": "desktop", "provider": "github"}), Event::SignedIn),
+            (json!({"event": "signed_out", "app": "desktop"}), Event::SignedOut),
+            (
+                json!({"event": "star_prompt_answered", "app": "desktop", "ask": "second", "starred": true}),
+                Event::StarPromptAnswered,
+            ),
+            (json!({"event": "link_opened", "app": "desktop", "link": "install_command"}), Event::LinkOpened),
+            (json!({"event": "dev_server_action", "app": "desktop", "action": "open"}), Event::DevServerAction),
+            (json!({"event": "voice_note_played", "app": "desktop", "outcome": "played"}), Event::VoiceNotePlayed),
+            (
+                json!({"event": "voice_note_played", "app": "desktop", "outcome": "failed", "error": "load"}),
+                Event::VoiceNotePlayed,
+            ),
+            (json!({"event": "screen_viewed", "app": "tui", "screen": "bot_details"}), Event::ScreenViewed),
+            (
+                json!({"event": "remote_screen_paused", "app": "desktop", "screen": "bot_computer"}),
+                Event::RemoteScreenPaused,
+            ),
+            (json!({"event": "image_preview_opened", "app": "desktop"}), Event::ImagePreviewOpened),
+            (
+                json!({"event": "image_preview_action", "app": "desktop", "action": "copy_image", "from": "menu", "outcome": "done"}),
+                Event::ImagePreviewAction,
+            ),
+            (
+                json!({"event": "image_preview_action", "app": "desktop", "action": "download", "from": "viewer",
+                    "outcome": "failed", "error": "transfer"}),
+                Event::ImagePreviewAction,
+            ),
+            (json!({"event": "conversation_find_opened", "app": "desktop"}), Event::ConversationFindOpened),
+            (
+                json!({"event": "conversation_find_searched", "app": "desktop", "found": true}),
+                Event::ConversationFindSearched,
+            ),
+            (json!({"event": "quote_opened", "app": "desktop", "found": false}), Event::QuoteOpened),
+            (json!({"event": "voice_call_started", "app": "desktop", "engine": "on_device"}), Event::VoiceCallStarted),
+            (
+                json!({"event": "voice_call_quality", "app": "desktop", "engine": "gemini", "ready_ms": 1200,
+                    "reconnects": 1, "stuck": "none", "failure": "none"}),
+                Event::VoiceCallQuality,
+            ),
+            (
+                json!({"event": "voice_call_quality", "app": "desktop", "engine": "gemini", "ready_ms": 900,
+                    "reconnects": 0, "stuck": "none", "failure": "none", "google_search": true, "searches": 2}),
+                Event::VoiceCallQuality,
+            ),
+            (json!({"event": "window_recovery", "app": "desktop", "outcome": "reloaded"}), Event::WindowRecovery),
+            (
+                json!({"event": "connector_detail_opened", "app": "desktop", "from": "chat", "state": "needs_runtime"}),
+                Event::ConnectorDetailOpened,
+            ),
+            (
+                json!({"event": "connector_connect_tapped", "app": "tui", "from": "extensions", "step": "setup"}),
+                Event::ConnectorConnectTapped,
+            ),
+            (
+                json!({"event": "connector_connect_finished", "app": "desktop", "from": "extensions", "outcome": "failed",
+                    "error": "sign_in"}),
+                Event::ConnectorConnectFinished,
+            ),
+            (json!({"event": "window_recovery", "app": "desktop", "outcome": "gave_up"}), Event::WindowRecovery),
+            (json!({"event": "ssh_step_after_disconnect", "app": "desktop"}), Event::SshStepAfterDisconnect),
+            (json!({"event": "continued_without_account", "app": "desktop"}), Event::ContinuedWithoutAccount),
+            (json!({"event": "kofi_invite_shown", "app": "tui"}), Event::KofiInviteShown),
+            (json!({"event": "kofi_invite_shown", "app": "tui", "ask": 2}), Event::KofiInviteShown),
+            (json!({"event": "kofi_invite_answered", "app": "desktop", "opened": true}), Event::KofiInviteAnswered),
+            (
+                json!({"event": "kofi_invite_answered", "app": "desktop", "ask": 1, "opened": false}),
+                Event::KofiInviteAnswered,
+            ),
+            (json!({"event": "whats_new_shown", "app": "tui"}), Event::WhatsNewShown),
+            (
+                json!({"event": "network_setup", "app": "cli", "agent": "codex", "outcome": "added"}),
+                Event::NetworkSetup,
+            ),
+            (
+                json!({"event": "network_setup", "app": "cli", "agent": "opencode", "outcome": "failed",
+                    "error": "unreadable_config"}),
+                Event::NetworkSetup,
+            ),
+            (json!({"event": "panel_split", "app": "desktop", "on": true}), Event::PanelSplit),
+            (json!({"event": "panel_maximized", "app": "desktop", "on": false}), Event::PanelMaximized),
+            (json!({"event": "preview_opened", "app": "desktop", "from": "dev_server"}), Event::PreviewOpened),
+            (
+                json!({"event": "list_layout_changed", "app": "desktop", "list": "threads", "option": "computer", "on": true}),
+                Event::ListLayoutChanged,
+            ),
+            (
+                json!({"event": "threads_heading_mark", "app": "desktop", "source": "bot", "bot_status": false}),
+                Event::ThreadsHeadingMark,
+            ),
+            (json!({"event": "bot_drag_refused", "app": "desktop", "grouped": false}), Event::BotDragRefused),
+            (json!({"event": "skill_chip_removed", "app": "tui", "place": "text"}), Event::SkillChipRemoved),
+            (
+                json!({"event": "desktop_notifications_set", "app": "desktop", "on": true}),
+                Event::DesktopNotificationsSet,
+            ),
+            (
+                json!({"event": "desktop_notification_opened", "app": "desktop", "kind": "needs_input"}),
+                Event::DesktopNotificationOpened,
+            ),
+            (
+                json!({"event": "join_offer_answered", "app": "desktop", "outcome": "kept_out"}),
+                Event::JoinOfferAnswered,
+            ),
+            (
+                json!({"event": "cloud_key_saved", "app": "desktop", "outcome": "refused", "provider": "instabox"}),
+                Event::CloudKeySaved,
+            ),
+            (
+                json!({"event": "cloud_computer_created", "app": "desktop", "outcome": "created", "provider": "boat"}),
+                Event::CloudComputerCreated,
+            ),
+            (json!({"event": "cloud_offer_opened", "app": "desktop", "provider": "instabox"}), Event::CloudOfferOpened),
+            (
+                json!({"event": "cloud_computer_renamed", "app": "desktop", "outcome": "failed"}),
+                Event::CloudComputerRenamed,
+            ),
+            (
+                json!({"event": "cloud_computer_deleted", "app": "desktop", "outcome": "deleted", "provider": "boat"}),
+                Event::CloudComputerDeleted,
+            ),
+            (
+                json!({"event": "cloud_key_removed", "app": "desktop", "outcome": "removed", "provider": "instabox"}),
+                Event::CloudKeyRemoved,
+            ),
+            (
+                json!({"event": "cloud_snapshots_deleted", "app": "desktop", "outcome": "refused", "provider": "boat"}),
+                Event::CloudSnapshotsDeleted,
+            ),
+            (
+                json!({"event": "reach_account_answered", "app": "desktop", "outcome": "own_relay"}),
+                Event::ReachAccountAnswered,
+            ),
+            (
+                json!({"event": "reach_account_answered", "app": "desktop", "outcome": "failed", "error": "refused"}),
+                Event::ReachAccountAnswered,
+            ),
+        ];
+        for (body, event) in cases {
+            let mut expected = body.clone();
+            let name = expected.as_object_mut().unwrap().remove("event").unwrap();
+            assert_eq!(name, event.name(), "the catalog name");
+            assert_eq!(read_json(&body), Some((event, expected)), "{body}");
+        }
+    }
+
+    #[test]
+    fn the_terminal_ui_body_reads_back() {
+        let body = Track::body(App::Tui, Reported::ScreenViewed { screen: Screen::Memory });
+        assert_eq!(body, json!({"event": "screen_viewed", "app": "tui", "screen": "memory"}));
+        assert_eq!(
+            Track::body(App::Tui, Reported::AppOpened { at_login: None }),
+            json!({"event": "app_opened", "app": "tui"})
+        );
+    }
+}

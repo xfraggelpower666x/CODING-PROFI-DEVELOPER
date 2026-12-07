@@ -1,0 +1,15 @@
+source,capability,original_file,verification,host_status,proposed_uca_module,adoption_status
+LYVRA,Triple verification,LYVRA_NATIVE_RUNTIME/CODEFORGE_STEWARDSHIP.md,SOURCE_READ,NOT_TESTED,triple_gate,PROPOSED
+LYVRA,Code graph and branch stewardship,LYVRA_NATIVE_RUNTIME/CODEFORGE_STEWARDSHIP.md,SOURCE_READ,NOT_TESTED,impact_auditor,PROPOSED
+LYVRA SuperCodeForge,Authorized read-only provider adapter,LYVRA_NATIVE_RUNTIME/facets/super_codeforge/host-entrypoint.mjs,SOURCE_READ,HOST_PENDING,peer_capability_adapter,PROPOSED
+LYVRA SuperCodeForge,Peer mediation and separate evidence gates,LYVRA_NATIVE_RUNTIME/facets/super_codeforge/FACET_CONTRACT.md,SOURCE_READ,HOST_PENDING,evidence_ledger,PROPOSED
+666CLIC,PDI event reducer,666CLIC_NATIVE_RUNTIME/facets/parallel_development_intelligence/parallel-development.mjs,SOURCE_READ,HOST_PENDING,strand_event_engine,PROPOSED
+666CLIC,Four-source stream continuity,666CLIC_NATIVE_RUNTIME/facets/parallel_development_intelligence/CURRENT_STATE.json,SOURCE_READ,HOST_PENDING,checkpoint,PROPOSED
+666MAIN BRAIN,Causal parallel scheduler,RUNTIME/PARALLEL_DEPLOYMENT.md,SOURCE_READ,NOT_TESTED,dependency_scheduler,PROPOSED
+666MAIN BRAIN,Interruption causal impact,RUNTIME/INTERRUPTION_PROTOCOL.md,SOURCE_READ,NOT_TESTED,interrupt_manager,PROPOSED
+666MAIN BRAIN,Peer techniques not identity,INTELLIGENCE/PEER_TECH_EXCHANGE.md,SOURCE_READ,NOT_TESTED,peer_registry,PROPOSED
+666STREAM,Source force daemon,radio-codeforge/force-daemon.mjs,SOURCE_READ,NOT_EXECUTED,verification_adapter,PROPOSED
+666STREAM,No production runtime infiltration,radio-codeforge/radio-codeforge.config.json,SOURCE_READ,NOT_TESTED,isolation_firewall,PROPOSED
+666STREAM,Universal artifact bridge,radio-codeforge/bridge/UNIVERSAL_ARTIFACT_BRIDGE_CONTRACT_v1.md,CONTRACT_READ,PREPARED_NOT_LIVE_TESTED,bridge_registry,PROPOSED
+Independent 666CODEFORGE,Independent native source,NOT_LOCATED,OPEN,UNKNOWN,peer_source_discovery,OPEN
+PFS CodeForge child,Independent native child,NOT_READ,OPEN,UNKNOWN,peer_source_discovery,OPEN

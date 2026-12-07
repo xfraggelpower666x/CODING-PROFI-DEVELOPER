@@ -1,0 +1,22 @@
+{
+  "status": "VERIFIED",
+  "classification": "HISTORICAL_EVIDENCE_ONLY",
+  "archives": [
+    {
+      "name": "GOVEE_FX_SCENE_SYNC_ADDON.zip",
+      "sha256": "2692989cf391c17fd2afb53065763289c2b622d272877c4b9cdc722bb3b26834",
+      "crc": "PASS"
+    },
+    {
+      "name": "WebRadio-666SOUNDsDESIGn-WebRadio-666SOUNDsDESIGn.zip",
+      "sha256": "eabee99acde598015dd00971283b5d21861c6e403de223495314302ef164312c",
+      "crc": "PASS",
+      "file_count": 41
+    },
+    {
+      "name": "WebRadio-666SOUNDsDESIGn_FULLPACK_v34.3_BOOST_RAMP_ONLY.zip",
+      "sha256": "1717a3ba6f305ebbdb13f3f15197bfbc2c338a9c3223f612668049141d465569",
+      "crc": "PASS"
+    }
+  ]
+}

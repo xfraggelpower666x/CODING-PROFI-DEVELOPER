@@ -1,0 +1,35 @@
+{
+  "$id": "codeforge-change-proposal-v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "execution_allowed": {
+      "const": false
+    },
+    "mutation_performed": {
+      "const": false
+    },
+    "operations": {
+      "type": "array"
+    },
+    "proposal_id": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "codeforge-change-proposal-v1"
+    }
+  },
+  "required": [
+    "schema",
+    "proposal_id",
+    "digest",
+    "target",
+    "operations",
+    "execution_allowed",
+    "mutation_performed"
+  ],
+  "type": "object"
+}

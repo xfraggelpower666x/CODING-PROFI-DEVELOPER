@@ -1,0 +1,14 @@
+version = 1
+id = "komplettes-code-audit-und-fehlerreparatur"
+kind = "cron"
+name = "Komplettes Code-Audit und Fehlerreparatur"
+prompt = "Führe ein vollständiges Audit des aktuellen Repositorys durch. Prüfe Codequalität, offensichtliche Bugs, fehlerhafte Konfigurationen, kaputte Tests, Sicherheitsrisiken, Typ-/Lint-Probleme und inkonsistente Projektstruktur. Repariere gefundene Fehler direkt im Code, halte Änderungen eng am Problem, führe passende Tests oder Checks aus, und berichte am Ende knapp, was geändert wurde und welche Prüfungen erfolgreich waren oder nicht ausgeführt werden konnten."
+status = "PAUSED"
+rrule = "FREQ=DAILY;BYHOUR=9;BYMINUTE=0;BYSECOND=0"
+model = "gpt-5.5"
+reasoning_effort = "high"
+execution_environment = "worktree"
+target = { type = "project", project_id = "46b35a97-cd30-443d-af68-c9d085e14f28" }
+cwds = ["F:\\GitHub Clone Repos\\666SOUNDsDESIGn - RadioBotAI - Discord\\666RadioBotAI"]
+created_at = 1781548555173
+updated_at = 1781548647469

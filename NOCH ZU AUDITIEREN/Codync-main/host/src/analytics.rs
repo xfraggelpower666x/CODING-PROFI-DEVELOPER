@@ -1,0 +1,552 @@
+//! Product analytics (`PostHog`), on unless the computer's owner turned it off
+//! (`setAnalytics`). Events name the feature that was used and never carry content:
+//! no message text, prompts, file names, paths or bot names.
+//! What is collected and why: docs/features/analytics.md.
+
+use crate::LockExt as _;
+use crate::chat::own_action::{Approved, OwnAction};
+use crate::hub::Hub;
+use crate::store::Store;
+use anyhow::Result;
+use serde_json::{Map, Value, json};
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, SystemTime};
+use tokio::sync::{mpsc, oneshot};
+
+pub mod errors;
+mod event;
+mod lifecycle;
+mod link_failure;
+mod observe;
+pub mod reported;
+mod session;
+mod side;
+mod turns;
+
+pub use event::Event;
+pub use lifecycle::{
+    DiscoveryStage, KV_STARTED, KeeperState, PairedAccount, PathStage, SleepOutcome, Via, cloud_keeper_checked,
+    cloud_sleep_asked, device_paired, discovery_failed, host_started, join_from_phone_answered, login_path_checked,
+    phone_connected, remote_screen_finished,
+};
+pub use link_failure::LinkFailure;
+pub use observe::{answered, failed, observe_call};
+pub use reported::track;
+pub use side::{SideOutcome, side_answered, side_asked};
+pub use turns::{
+    Carried, IdleStop, IdleTimer, Retired, Returned, Steer, TurnEnd, TurnOutcome, TurnSource, agent_command_sent,
+    agent_fell_back, agent_retired, agent_returned, agent_switched_by_user, chat_model_picked, context_compacted,
+    fallback_flapped, handoff_carried, memory_notice, message_steered, model_fell_back, resend, skill_command_sent,
+    turn_finished,
+};
+
+const KV_ENABLED: &str = "analytics_enabled";
+/// Set to `dev` on test machines (`CODYNC_ANALYTICS_ENV=dev`): their events say `env: dev`, outside every chart.
+const KV_ENV: &str = "analytics_env";
+/// The account the install id was merged into. An id merges into one account and a second is
+/// refused, so a later account on this computer starts its own profile.
+const KV_IDENTIFIED: &str = "analytics_identified";
+/// Write-only project token: safe to ship in public builds.
+const TOKEN: &str = "phc_rQHvxdSFKnMquPfMjmiMhXhM4tqJ5qCYsWuVEoFxCCWX";
+const BATCH_URL: &str = "https://us.i.posthog.com/batch/";
+const FLUSH_EVERY: Duration = Duration::from_secs(30);
+/// Unsent events kept while offline; the oldest go first.
+const MAX_PENDING: usize = 500;
+
+/// Where a network of the user's computers failed (`network_failed`'s `stage`); a failed
+/// `network*` call is `action` (`observe::failed`).
+#[derive(Clone, Copy, Debug)]
+pub enum NetworkStage {
+    /// A saved network's node didn't start with the host.
+    Start,
+    /// A bot's letter to another computer didn't go (refused, or no such computer).
+    Send,
+    /// The outcome of another computer's request didn't go back.
+    Reply,
+    /// A letter from another computer couldn't be taken in.
+    Receive,
+    /// A turn under a rule's ceiling (`auto`, `ask`) didn't start: the bot's agent has no mode careful enough.
+    Ceiling,
+    /// A network saved before the `auto` default couldn't keep the computers already in it at `allow`.
+    Migrate,
+}
+
+/// Reports a network step that failed; never the error's text, a name or an address.
+pub fn network_failed(hub: &Hub, stage: NetworkStage) {
+    let stage = match stage {
+        NetworkStage::Start => "start",
+        NetworkStage::Send => "send",
+        NetworkStage::Reply => "reply",
+        NetworkStage::Receive => "receive",
+        NetworkStage::Ceiling => "ceiling",
+        NetworkStage::Migrate => "migrate",
+    };
+    capture(hub, Event::NetworkFailed, Map::from_iter([("stage".into(), stage.into())]));
+}
+
+/// Where a bot's mode didn't reach one of its sessions (`approvals_sync_failed`'s `stage`).
+#[derive(Clone, Copy, Debug)]
+pub enum ApprovalsStage {
+    /// At host start a thread wasn't approved as its bot is (a change the last process didn't pass on); fixed then.
+    Stale,
+    /// A change of the bot's couldn't be saved to its threads.
+    Save,
+    /// A running turn's agent didn't switch to the new mode; it is switched again before its next turn.
+    Switch,
+}
+
+/// Reports a bot's mode that didn't reach one of its sessions; never a name or the error's text.
+pub fn approvals_sync_failed(hub: &Hub, stage: ApprovalsStage) {
+    let stage = match stage {
+        ApprovalsStage::Stale => "stale",
+        ApprovalsStage::Save => "save",
+        ApprovalsStage::Switch => "switch",
+    };
+    capture(hub, Event::ApprovalsSyncFailed, Map::from_iter([("stage".into(), stage.into())]));
+}
+
+/// Reports how one of Codync's own actions was approved, with whether the bot's mode asks nothing (`free`): a card
+/// with `free` and no ceiling would be the bug where Bypass permissions still asked for a dev server.
+pub fn own_action_approval(hub: &Hub, action: OwnAction, how: Approved) {
+    let free = how != Approved::Card;
+    let action = match action {
+        OwnAction::DevServer => "dev_server",
+        OwnAction::Team => "team",
+    };
+    let how = match how {
+        Approved::Mode => "mode",
+        Approved::Card => "card",
+        Approved::Ceiling => "ceiling",
+    };
+    let props = [("action".into(), action.into()), ("how".into(), how.into()), ("free".into(), free.into())];
+    capture(hub, Event::OwnActionApproval, Map::from_iter(props));
+}
+
+/// What a coding agent's session did with its Network mailbox.
+#[derive(Clone, Copy)]
+pub enum SessionAction {
+    /// It called for the first time and got an address.
+    Registered,
+    /// `set_name`.
+    Renamed,
+    /// A letter was left for it.
+    Posted,
+    /// `check_inbox` handed it letters.
+    Read,
+    /// It answered a request one of this computer's bots sent it.
+    Answered,
+    /// One of this computer's bots left it a request (also counted as `posted`).
+    Asked,
+    /// A bot's request couldn't be left: saving its notice or the letter failed.
+    AskFailed,
+    /// A bot's request to it waited a week unanswered and ended.
+    Expired,
+    /// Its full inbox dropped a bot's request unread.
+    Dropped,
+    /// Its agent ran our hook for the first time (it has the turn tier now).
+    Hooked,
+    /// A hook told it that letters wait.
+    Told,
+    /// Its MCP server waits to tell it of letters as they come (it has the push tier now).
+    Pushes,
+    /// Its MCP server told it that letters wait (waking it when idle).
+    Pushed,
+    /// A letter came but the session was woken too often this hour: it reads it itself.
+    WakeLimited,
+    /// Its MCP server couldn't write a notice to it (its inbox socket didn't take it).
+    PushFailed,
+    /// A read it was given was acknowledged (its MCP server wrote it, or the cloud passed the cursor back).
+    Acked,
+    /// Letters a read returned without an acknowledgment came back once more.
+    Redelivered,
+    /// A bot's reply to its request couldn't become a letter: its mailbox went meanwhile (`kind` `other`), or saving
+    /// the letter failed.
+    ReplyLost,
+}
+
+/// What happened to one of the account's cloud assistant apps (`remote::assistants`).
+#[derive(Clone, Copy)]
+pub enum AssistantAction {
+    /// This computer first saw it in the account.
+    Registered,
+    /// A device renamed it here.
+    Renamed,
+    /// A device forgot it here.
+    Forgotten,
+}
+
+/// The app's family, never its address or label; a rename or forget that failed (`error`) reports its category:
+/// `taken` (the name was refused: taken, retired or without letters), `no_account`, `refused` (another cloud refusal) or `other` (the cloud
+/// off or unreachable).
+pub fn assistant_client(
+    hub: &Hub,
+    action: AssistantAction,
+    family: crate::remote::assistants::AssistantFamily,
+    error: Option<&anyhow::Error>,
+) {
+    use crate::remote::assistants::AssistantFamily;
+    let action = match action {
+        AssistantAction::Registered => "registered",
+        AssistantAction::Renamed => "renamed",
+        AssistantAction::Forgotten => "forgotten",
+    };
+    let family = match family {
+        AssistantFamily::Chatgpt => "chatgpt",
+        AssistantFamily::Claude => "claude",
+        AssistantFamily::Grok => "grok",
+        AssistantFamily::Other => "other",
+    };
+    let mut p = Map::from_iter([("action".into(), action.into()), ("client".into(), family.into())]);
+    if let Some(error) = error {
+        let category = match error.downcast_ref::<crate::remote::cloud::CloudError>().map(|e| e.code.as_str()) {
+            Some("conflict") => "taken",
+            Some("forbidden") => "no_account",
+            Some(_) => "refused",
+            None => "other",
+        };
+        p.insert("outcome".into(), "failed".into());
+        p.insert("error".into(), category.into());
+    }
+    capture(hub, Event::AssistantClient, p);
+}
+
+/// Who called a Codync tool (`assistant_tool`).
+#[derive(Clone, Copy)]
+pub enum ToolCaller {
+    Cloud,
+    Session,
+}
+
+/// How a Codync tool call ended (`assistant_tool`'s `outcome`).
+#[derive(Clone, Copy)]
+pub enum ToolOutcome {
+    Ok,
+    Failed,
+    /// Refused because the Codync cloud didn't name the assistant app: the cloud runs older code than this host
+    /// (issue #741, a host release that reached computers before its cloud was deployed).
+    OldCloud,
+}
+
+/// A cloud assistant's or session's tool call: the tool when it is one of Codync's (`unknown` else), who called,
+/// and how it ended. Tracks `read_replies` against `check_inbox` for its removal.
+pub fn assistant_tool(hub: &Hub, caller: ToolCaller, tool: &str, outcome: ToolOutcome) {
+    let known =
+        crate::chat::team::assistant::tools().as_array().is_some_and(|tools| tools.iter().any(|t| t["name"] == tool));
+    let caller = match caller {
+        ToolCaller::Cloud => "cloud",
+        ToolCaller::Session => "session",
+    };
+    let p = Map::from_iter([
+        ("tool".into(), (if known { tool } else { "unknown" }).into()),
+        ("caller".into(), caller.into()),
+        (
+            "outcome".into(),
+            match outcome {
+                ToolOutcome::Ok => "ok",
+                ToolOutcome::Failed => "failed",
+                ToolOutcome::OldCloud => "old_cloud",
+            }
+            .into(),
+        ),
+    ]);
+    capture(hub, Event::AssistantTool, p);
+}
+
+pub fn network_session(hub: &Hub, action: SessionAction, kind: codync_network::AgentKind) {
+    let action = match action {
+        SessionAction::Registered => "registered",
+        SessionAction::Renamed => "renamed",
+        SessionAction::Posted => "posted",
+        SessionAction::Read => "read",
+        SessionAction::Answered => "answered",
+        SessionAction::Asked => "asked",
+        SessionAction::AskFailed => "ask_failed",
+        SessionAction::Expired => "expired",
+        SessionAction::Dropped => "dropped",
+        SessionAction::Hooked => "hooked",
+        SessionAction::Told => "told",
+        SessionAction::Pushes => "pushes",
+        SessionAction::Pushed => "pushed",
+        SessionAction::WakeLimited => "wake_limited",
+        SessionAction::PushFailed => "push_failed",
+        SessionAction::Acked => "acked",
+        SessionAction::Redelivered => "redelivered",
+        SessionAction::ReplyLost => "reply_lost",
+    };
+    capture(
+        hub,
+        Event::NetworkSession,
+        Map::from_iter([("action".into(), action.into()), ("kind".into(), kind.as_str().into())]),
+    );
+}
+
+pub struct Analytics {
+    enabled: Mutex<bool>,
+    /// Every event's `env`: the build's, or `dev` on a test machine.
+    env: &'static str,
+    tx: mpsc::UnboundedSender<Msg>,
+    rx: Mutex<Option<mpsc::UnboundedReceiver<Msg>>>,
+    session: Mutex<session::Session>,
+    /// The UTC day each phone last connected (`phone_connected`), in memory only.
+    phones: Mutex<HashMap<String, chrono::NaiveDate>>,
+}
+
+enum Msg {
+    Event(Value),
+    /// A panic, captured off the panicking thread (`errors::report_panics`).
+    Report(errors::Report),
+    /// Send what's queued now and answer when done.
+    Flush(oneshot::Sender<()>),
+}
+
+impl Analytics {
+    pub fn load(store: &Store) -> Self {
+        // Test machines (Dev and end-to-end cloud computers) mark their events instead of guessing them from
+        // location or version. Stored, so a release the machine updates to keeps the mark.
+        if std::env::var("CODYNC_ANALYTICS_ENV").as_deref() == Ok("dev")
+            && let Err(e) = store.kv_set(KV_ENV, "dev")
+        {
+            tracing::warn!(error = format!("{e:#}"), "couldn't mark this machine's analytics as dev");
+        }
+        let built = if option_env!("CODYNC_ENV") == Some("main") { "main" } else { "dev" };
+        let env = if store.kv_get(KV_ENV).as_deref() == Some("dev") { "dev" } else { built };
+        let enabled = store.kv_get(KV_ENABLED).as_deref() != Some("0");
+        let (tx, rx) = mpsc::unbounded_channel();
+        Self {
+            enabled: Mutex::new(enabled),
+            env,
+            tx,
+            rx: Mutex::new(Some(rx)),
+            session: Mutex::default(),
+            phones: Mutex::default(),
+        }
+    }
+
+    pub fn state(&self) -> bool {
+        *self.enabled.locked()
+    }
+
+    pub fn set_enabled(&self, store: &Store, on: bool) -> Result<()> {
+        save_choice(store, on)?;
+        *self.enabled.locked() = on;
+        Ok(())
+    }
+}
+
+/// Saves the owner's choice; a host that isn't running reads it when it starts (`Analytics::load`).
+pub fn save_choice(store: &Store, on: bool) -> Result<()> {
+    store.kv_set(KV_ENABLED, if on { "1" } else { "0" })
+}
+
+/// A phone's platform as the catalog names it.
+fn platform(p: &str) -> &'static str {
+    match p {
+        "ios" => "ios",
+        "android" => "android",
+        "macos" => "macos",
+        _ => "other",
+    }
+}
+
+/// The platform of the paired phone `key` (`other` for one this computer doesn't have).
+fn platform_of(hub: &Hub, key: &str) -> &'static str {
+    platform(hub.store.device(key).as_ref().map_or("", |d| d.platform.as_str()))
+}
+
+/// Queues one event unless the owner turned analytics off. Signed in to a Codync account,
+/// events are linked to that account; otherwise to this install's random id. Both get a
+/// person profile.
+pub fn capture(hub: &Hub, event: Event, mut properties: Map<String, Value>) {
+    if !hub.analytics.state() {
+        return;
+    }
+    let account = hub.cloud.status().owner.map(|o| o.user_id);
+    if let Some(user) = &account
+        && hub.store.kv_get(KV_IDENTIFIED).is_none()
+    {
+        // Merges this install's earlier, anonymous events into the account.
+        let identify = json!({"$anon_distinct_id": hub.host_id, "$process_person_profile": true});
+        queue(hub, "$identify", user, identify.as_object().cloned().unwrap_or_default());
+        if let Err(e) = hub.store.kv_set(KV_IDENTIFIED, user) {
+            tracing::warn!(error = format!("{e:#}"), "couldn't save the analytics identity");
+        }
+    }
+    properties.insert("$process_person_profile".into(), true.into());
+    queue(hub, event.name(), account.as_deref().unwrap_or(&hub.host_id), properties);
+}
+
+fn queue(hub: &Hub, event: &str, distinct_id: &str, mut properties: Map<String, Value>) {
+    properties.extend([
+        ("$lib".into(), "codync-host".into()),
+        ("app_version".into(), env!("CARGO_PKG_VERSION").into()),
+        ("env".into(), hub.analytics.env.into()),
+        ("$os".into(), std::env::consts::OS.into()),
+        ("arch".into(), std::env::consts::ARCH.into()),
+        // Joins this computer's events across accounts and with its phones' `computer_paired`.
+        ("computer".into(), computer_tag(&hub.identity.computer_id()).into()),
+        ("$session_id".into(), hub.analytics.session.locked().id(SystemTime::now()).to_string().into()),
+    ]);
+    let _ = hub.analytics.tx.send(Msg::Event(json!({
+        "event": event,
+        "distinct_id": distinct_id,
+        // When it happened, not when its batch left; the uuid makes a resent batch count once.
+        "timestamp": chrono::Utc::now().to_rfc3339(),
+        "uuid": uuid::Uuid::new_v4().to_string(),
+        "properties": properties,
+    })));
+}
+
+/// A computer's analytics key: a hash of its id, so a phone's `computer_paired` joins the
+/// computer's events without revealing the id the relay knows it by.
+pub fn computer_tag(computer_id: &str) -> String {
+    use sha2::{Digest as _, Sha256};
+    use std::fmt::Write as _;
+    let hash = Sha256::digest(format!("codync-analytics:{computer_id}"));
+    hash[..8].iter().fold(String::new(), |mut s, b| {
+        let _ = write!(s, "{b:02x}");
+        s
+    })
+}
+
+/// Sends queued events in batches every `FLUSH_EVERY`; turning analytics off drops them.
+pub fn start(hub: &Arc<Hub>) {
+    let Some(mut rx) = hub.analytics.rx.locked().take() else { return };
+    errors::report_panics(hub);
+    let hub = hub.clone();
+    tokio::spawn(async move {
+        let mut pending: Vec<Value> = Vec::new();
+        let mut tick = tokio::time::interval(FLUSH_EVERY);
+        loop {
+            tokio::select! {
+                msg = rx.recv() => match msg {
+                    Some(Msg::Event(e)) => pending.push(e),
+                    Some(Msg::Report(r)) => errors::capture_report(&hub, r),
+                    Some(Msg::Flush(done)) => {
+                        flush(&hub, &mut pending).await;
+                        let _ = done.send(());
+                    }
+                    None => return,
+                },
+                _ = tick.tick() => flush(&hub, &mut pending).await,
+            }
+            if pending.len() > MAX_PENDING {
+                pending.drain(..pending.len() - MAX_PENDING);
+            }
+        }
+    });
+}
+
+async fn flush(hub: &Hub, pending: &mut Vec<Value>) {
+    let on = hub.analytics.state();
+    let sent = on && !pending.is_empty() && send(pending).await;
+    if sent || !on {
+        pending.clear();
+    }
+}
+
+/// Sends what's queued now: before the host exits, so a restart or update loses nothing, and before a cloud computer's
+/// machine stops (`remote::managed`).
+pub async fn flush_now(hub: &Hub) {
+    let (tx, rx) = oneshot::channel();
+    if hub.analytics.tx.send(Msg::Flush(tx)).is_ok() {
+        let _ = tokio::time::timeout(Duration::from_secs(3), rx).await;
+    }
+}
+
+async fn send(batch: &[Value]) -> bool {
+    // Debug builds (`cargo test`, `cargo run`) are throwaway hosts: each e2e test's fresh
+    // home would count as a new user, and one built with `CODYNC_ENV=main` lands in production.
+    if cfg!(debug_assertions) {
+        return true;
+    }
+    let body = json!({"api_key": TOKEN, "batch": batch});
+    match crate::http().post(BATCH_URL).json(&body).timeout(Duration::from_secs(15)).send().await {
+        Ok(r) if r.status().is_success() => true,
+        Ok(r) => {
+            tracing::debug!(status = %r.status(), "analytics batch refused");
+            // Refused for good (bad payload): retrying would only repeat it.
+            r.status().is_client_error()
+        }
+        Err(e) => {
+            tracing::debug!(error = format!("{e:#}"), "analytics batch not sent");
+            false
+        }
+    }
+}
+
+#[cfg(test)]
+pub(crate) mod tests {
+    use super::*;
+
+    /// The events `report` queued on a throwaway host.
+    pub(crate) fn queued(report: impl FnOnce(&Hub)) -> Vec<Value> {
+        use crate::LockExt as _;
+        let dir = std::env::temp_dir().join(format!("codync-analytics-event-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let store = Store::open(std::path::Path::new(":memory:")).unwrap();
+        let identity = crate::remote::identity::Identity::load_or_create(&dir).unwrap();
+        let hub = Hub::new(store, "h".into(), identity, "t".into(), 0);
+        report(&hub);
+        let mut rx = hub.analytics.rx.locked().take().unwrap();
+        let mut sent = Vec::new();
+        while let Ok(Msg::Event(event)) = rx.try_recv() {
+            sent.push(event);
+        }
+        std::fs::remove_dir_all(&dir).unwrap();
+        sent
+    }
+
+    #[test]
+    fn on_until_the_owner_turns_it_off() {
+        let store = Store::open(std::path::Path::new(":memory:")).unwrap();
+        assert!(Analytics::load(&store).state());
+        Analytics::load(&store).set_enabled(&store, false).unwrap();
+        assert!(!Analytics::load(&store).state(), "an off stays off");
+        save_choice(&store, true).unwrap();
+        assert!(Analytics::load(&store).state(), "a choice saved before the host starts counts");
+    }
+
+    #[test]
+    fn a_test_machine_stays_marked_dev() {
+        let store = Store::open(std::path::Path::new(":memory:")).unwrap();
+        let built = if option_env!("CODYNC_ENV") == Some("main") { "main" } else { "dev" };
+        assert_eq!(Analytics::load(&store).env, built);
+        store.kv_set(KV_ENV, "dev").unwrap();
+        assert_eq!(Analytics::load(&store).env, "dev", "the stored mark wins over the build's environment");
+    }
+
+    #[test]
+    fn computer_tag_matches_the_iphone() {
+        // Same vector as the iPhone's AnalyticsTests.
+        assert_eq!(computer_tag("AAECAwQFBgcICQoLDA0ODw"), "2d6878bee20aba04");
+    }
+
+    #[test]
+    fn the_install_id_merges_into_the_first_account_only() {
+        use crate::remote::cloud::{Owner, update_status};
+        let dir = std::env::temp_dir().join(format!("codync-analytics-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let store = Store::open(std::path::Path::new(":memory:")).unwrap();
+        let identity = crate::remote::identity::Identity::load_or_create(&dir).unwrap();
+        let hub = Hub::new(store, "h".into(), identity, "t".into(), 0);
+
+        for user in ["user_1", "user_2"] {
+            update_status(&hub, |s| s.owner = Some(Owner { user_id: user.into(), email: None }));
+            capture(&hub, Event::AppOpened, Map::new());
+        }
+
+        let mut rx = hub.analytics.rx.locked().take().unwrap();
+        let mut sent = Vec::new();
+        while let Ok(Msg::Event(event)) = rx.try_recv() {
+            sent.push(event);
+        }
+        assert_eq!(
+            sent.iter().map(|e| (e["event"].as_str().unwrap(), e["distinct_id"].as_str().unwrap())).collect::<Vec<_>>(),
+            [("$identify", "user_1"), ("app_opened", "user_1"), ("app_opened", "user_2")]
+        );
+        assert_eq!(sent[0]["properties"]["$anon_distinct_id"], "h");
+        assert_eq!(hub.store.kv_get(KV_IDENTIFIED).as_deref(), Some("user_1"));
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+}

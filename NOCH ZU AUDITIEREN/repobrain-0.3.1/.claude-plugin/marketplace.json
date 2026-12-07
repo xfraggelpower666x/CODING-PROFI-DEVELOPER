@@ -1,0 +1,21 @@
+{
+  "name": "repobrain",
+  "owner": {
+    "name": "RepoBrain Team",
+    "email": "fanjingwen50@gmail.com",
+    "url": "https://github.com/study8677/repobrain"
+  },
+  "metadata": {
+    "description": "RepoBrain developer tools for project knowledge refresh and routed codebase Q&A."
+  },
+  "plugins": [
+    {
+      "name": "repobrain",
+      "source": "./",
+      "description": "Repository knowledge engine: CLI-backed slash commands (rb-setup / rb-init / rb-refresh / rb-ask) for both Claude Code and Codex CLI, agent-repo-init skill, and optional MCP server.",
+      "version": "0.3.1",
+      "category": "developer-tools",
+      "keywords": ["mcp", "knowledge-graph", "multi-agent", "scaffolding"]
+    }
+  ]
+}

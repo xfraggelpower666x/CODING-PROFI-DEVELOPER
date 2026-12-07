@@ -1,0 +1,24 @@
+{
+  "actions": [
+    "connector_readback",
+    "connector_hashchain_journal",
+    "connector_orchestrator",
+    "automatic_test_rollback",
+    "cloudflare_readback_only_provider"
+  ],
+  "block_from": 6701,
+  "block_to": 6900,
+  "evidence": [
+    "src/codeforge/connector_journal.py",
+    "src/codeforge/connector_orchestrator.py",
+    "src/codeforge/connector_readback.py",
+    "src/codeforge/providers/cloudflare_connector_candidate.py",
+    "tests/test_phase5_connector_orchestrator.py"
+  ],
+  "gate": "GATE_4_READBACK_JOURNAL_ROLLBACK_PROVIDERS",
+  "network_writes": 0,
+  "radio_writes": 0,
+  "real_connector_writes": 0,
+  "schema": "codeforge-phase5-gate-checkpoint-v1",
+  "status": "PASS"
+}

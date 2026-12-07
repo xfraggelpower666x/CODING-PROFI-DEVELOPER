@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "digest": {
+      "minLength": 64,
+      "type": "string"
+    },
+    "execution_mode": {
+      "enum": [
+        "CONTRACT_ONLY",
+        "MOCK_ONLY"
+      ]
+    },
+    "operations": {
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema": {
+      "const": "codeforge-remote-execution-contract-v1"
+    }
+  },
+  "required": [
+    "schema",
+    "provider",
+    "repository",
+    "base_branch",
+    "target_branch",
+    "expected_base_head_sha",
+    "operations",
+    "proposal_id",
+    "proposal_digest",
+    "capability_evidence_id",
+    "lock_id",
+    "execution_mode",
+    "contract_id",
+    "digest"
+  ],
+  "title": "CodeForge Remote Execution Contract",
+  "type": "object"
+}

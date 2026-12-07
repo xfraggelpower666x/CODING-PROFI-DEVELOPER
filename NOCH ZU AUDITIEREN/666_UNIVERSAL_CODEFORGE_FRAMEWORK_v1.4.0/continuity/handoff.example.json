@@ -1,0 +1,11 @@
+{
+  "schema": "666-codeforge-handoff-v1",
+  "projectId": "MY-PROJECT-001",
+  "repository": "owner/repository",
+  "continueFromVerifiedHead": "REPLACE_WITH_VERIFIED_SHA",
+  "openTask": null,
+  "lastKnownPullRequest": null,
+  "lastKnownCiState": "UNKNOWN",
+  "nextAction": "READBACK_BEFORE_MUTATION",
+  "newerVerifiedStateAlwaysWins": true
+}

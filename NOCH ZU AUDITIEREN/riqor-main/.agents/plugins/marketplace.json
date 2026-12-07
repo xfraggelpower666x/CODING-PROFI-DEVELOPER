@@ -1,0 +1,20 @@
+{
+  "name": "riqor",
+  "interface": {
+    "displayName": "Riqor"
+  },
+  "plugins": [
+    {
+      "name": "riqor",
+      "source": {
+        "source": "local",
+        "path": "./plugins/riqor"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

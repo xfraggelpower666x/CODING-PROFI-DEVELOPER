@@ -1,0 +1,21 @@
+{
+  "name": "omni-skill",
+  "version": "6.0.0",
+  "description": "Universal Agent Skill Engineering System & Poteto Mode with Claude Code marketplace support, AST portability validator, and multi-agent compilers.",
+  "author": {
+    "name": "Mamdouh Aboammar",
+    "url": "https://github.com/imMamdouhaboammar"
+  },
+  "homepage": "https://github.com/imMamdouhaboammar/omni-skill",
+  "repository": "https://github.com/imMamdouhaboammar/omni-skill",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "agent-skills",
+    "poteto-principles",
+    "skill-authoring",
+    "evals",
+    "portability",
+    "omni-skill"
+  ]
+}

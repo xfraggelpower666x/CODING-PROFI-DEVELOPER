@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodeForge Real Connector Execution Permit",
+  "type": "object",
+  "required": [
+    "schema",
+    "provider",
+    "repository",
+    "contract_id",
+    "plan_id",
+    "permit_id",
+    "digest",
+    "expires_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "codeforge-real-connector-execution-permit-v1"
+    },
+    "provider": {
+      "const": "github"
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 3
+    },
+    "permit_id": {
+      "type": "string"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": true
+}

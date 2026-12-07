@@ -1,0 +1,9 @@
+{
+  "digest": "9aaca7cb46c2ea1951f5b6f82fb779c4cb7250b7c69997e7035ceb9287f1acff",
+  "full_freeze": "CURRENT_SYSTEM_PLUS_PHASE1_TO_PHASE5_ARCHIVES_AND_RECEIPTS",
+  "runtime_freeze": "CURRENT_SYSTEM_WITHOUT_HISTORY_ZIPS",
+  "schema": "codeforge-freeze-classification-policy-receipt-v1",
+  "silent_replacement_forbidden": true,
+  "status": "PASS",
+  "version": "1.5.0"
+}

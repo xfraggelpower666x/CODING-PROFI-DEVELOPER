@@ -1,0 +1,11 @@
+{
+  "child_autoload": false,
+  "exact_666pfs_lifecycle_required": true,
+  "menu_write_allowed": false,
+  "pointer_write_allowed": false,
+  "radio_identity_forbidden": true,
+  "registry_write_allowed": false,
+  "schema": "codeforge-666pfs-child-candidate-policy-v1",
+  "status": "PREPARE_ONLY",
+  "universal_identity_required": true
+}

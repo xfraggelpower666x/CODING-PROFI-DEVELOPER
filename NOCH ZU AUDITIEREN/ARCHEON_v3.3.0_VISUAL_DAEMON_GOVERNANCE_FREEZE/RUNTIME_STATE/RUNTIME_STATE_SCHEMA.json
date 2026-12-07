@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARCHEON Runtime State Snapshot",
+  "type": "object",
+  "required": [
+    "runtime_state_format",
+    "archeon_system_id",
+    "archeon_version",
+    "snapshot_id",
+    "snapshot_status",
+    "evidence_policy",
+    "runtime_model"
+  ],
+  "properties": {
+    "runtime_state_format": {
+      "enum": [
+        "ARCHEON_RUNTIME_STATE_V1",
+        "ASMIF_RUNTIME_STATE_V1"
+      ]
+    },
+    "snapshot_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "snapshot_status": {
+      "enum": [
+        "VERIFIED",
+        "PARTIAL",
+        "HOLD",
+        "CONFLICT",
+        "DRAFT"
+      ]
+    },
+    "runtime_scope_label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "canonical_mutation_allowed": {
+      "const": false
+    },
+    "evidence_policy": {
+      "type": "object",
+      "required": [
+        "invented_relations_forbidden",
+        "invented_metrics_forbidden"
+      ],
+      "properties": {
+        "invented_relations_forbidden": {
+          "const": true
+        },
+        "invented_metrics_forbidden": {
+          "const": true
+        },
+        "unknown_preserved": {
+          "type": "boolean"
+        },
+        "conflicts_preserved": {
+          "type": "boolean"
+        }
+      }
+    },
+    "runtime_model": {
+      "type": "object",
+      "properties": {
+        "last_verified_checkpoint": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "entities": {
+          "type": "array"
+        },
+        "roles": {
+          "type": "array"
+        },
+        "rules": {
+          "type": "array"
+        },
+        "relationships": {
+          "type": "array"
+        },
+        "causal_relations": {
+          "type": "array"
+        },
+        "metrics": {
+          "type": "array"
+        },
+        "audit_history": {
+          "type": "array"
+        },
+        "development_history": {
+          "type": "array"
+        },
+        "work_items": {
+          "type": "array"
+        },
+        "open_conflicts": {
+          "type": "array"
+        },
+        "open_unknowns": {
+          "type": "array"
+        },
+        "runtime_modes": {
+          "type": "object"
+        },
+        "visual_runtime_labels": {
+          "type": "array"
+        },
+        "evidence_index": {
+          "type": "array"
+        },
+        "self_learning_history": {
+          "type": "array"
+        },
+        "self_development_candidates": {
+          "type": "array"
+        },
+        "self_todos": {
+          "type": "array"
+        },
+        "self_runtime_integrations": {
+          "type": "array"
+        },
+        "self_promotion_candidates": {
+          "type": "array"
+        },
+        "collection_mode": {
+          "type": "object",
+          "properties": {
+            "active": {
+              "type": "boolean"
+            },
+            "session_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "started_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "staged_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": true
+        },
+        "collection_buffer": {
+          "type": "array"
+        },
+        "todo_hierarchy": {
+          "type": "array"
+        },
+        "todo_lineage_index": {
+          "type": "array"
+        },
+        "todo_display_order": {
+          "type": "array"
+        },
+        "todo_execution_order": {
+          "type": "array"
+        },
+        "perspective_state": {
+          "type": "array"
+        },
+        "transfer_learning_candidates": {
+          "type": "array"
+        },
+        "interruption_delta_ledger": {
+          "type": "array"
+        },
+        "continuity_transaction": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "execution_receipts": {
+          "type": "array"
+        },
+        "task_ownership": {
+          "type": "array"
+        },
+        "reuse_candidates": {
+          "type": "array"
+        },
+        "source_authority_state": {
+          "type": "array"
+        },
+        "stale_state_findings": {
+          "type": "array"
+        },
+        "production_profile": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "write_idempotency_records": {
+          "type": "array"
+        },
+        "integration_mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "archeon_system_id": {
+      "const": "ARCHEON"
+    },
+    "archeon_version": {
+      "type": "string"
+    },
+    "legacy_source_identity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "ASMIF",
+        null
+      ]
+    },
+    "legacy_source_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

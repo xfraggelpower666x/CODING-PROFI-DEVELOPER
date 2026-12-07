@@ -1,0 +1,631 @@
+//! Opening the database: tables, pragmas and schema migrations.
+
+use super::Store;
+use anyhow::Result;
+use rusqlite::{Connection, OptionalExtension};
+use std::path::Path;
+use std::sync::Mutex;
+
+/// Current schema version (kv `schema`). `hello` carries it: a migration may rewrite or delete rows in place, so
+/// a client whose copy was synced under another schema fetches the conversation again.
+pub const SCHEMA: i64 = 16;
+
+/// 3: authorized devices (keys, not push tickets) with their push and Live Activity
+/// tickets. The old ticket-only `devices` table is dropped; phones re-register on connect.
+/// 4: threads (`entries.thread_id`); instruction snapshots are kept per session, so the
+/// per-bot ones go.
+/// 5: threads merge into their chats (quote replies took their place, see [`migrate_5`]).
+/// 6: the dividers that announced a fresh agent session go; the chat no longer shows session resets.
+/// 7: each device records the account it was let in for (`devices.account`), so a computer that changes
+/// accounts drops the old account's devices.
+/// 8: a phone that paired with no account is told apart from a device paired before 2.36.0 (`devices.no_account`).
+/// 9: what a thread put in its bot's chat names its thread and its task by their new names (see [`rename_threads`]).
+/// 10: workflows (a graph, its runs and its webhook secrets) live in their own tables.
+/// 11: a workflow is also a script. Runs remember which executor started them.
+/// 12: a workflow a bot creates records that bot. User-created workflows have no owner.
+/// 13: a saved version records whether it was a graph or a script.
+/// 14: a bot's `threadWorktrees` (a bool) becomes `worktreeMode` (see [`worktree_modes`]).
+/// 15: Slow down near usage limit goes off for every bot (see [`slow_near_limit_off`]).
+/// 16: a bot's Approvals (`permission`) give way to its agent's mode alone (see [`approvals_to_modes`]).
+fn migrate(c: &Connection) -> Result<()> {
+    let version: i64 =
+        c.query_row("SELECT CAST(v AS INTEGER) FROM kv WHERE k = 'schema'", [], |r| r.get(0)).optional()?.unwrap_or(0);
+    if version >= SCHEMA {
+        return Ok(());
+    }
+    if version < 3 {
+        migrate_3(c)?;
+    }
+    if version < 4 {
+        migrate_4(c)?;
+    }
+    if version < 5 {
+        migrate_5(c)?;
+    }
+    if version < 6 {
+        migrate_6(c)?;
+    }
+    if version < 7 {
+        migrate_7(c)?;
+    }
+    // A database built on the workflow branch used 8–12 for workflow tables, never added `no_account` and never
+    // renamed tasks to threads. Each step below checks for itself, so repeating one is cheap and safe.
+    ensure_no_account(c)?;
+    rename_threads(c)?;
+    if version < 10 {
+        migrate_10(c)?;
+    }
+    if version < 11 {
+        migrate_11(c)?;
+    }
+    if version < 12 {
+        migrate_12(c)?;
+    }
+    if version < 13 {
+        migrate_13(c)?;
+    }
+    if version < 14 {
+        worktree_modes(c)?;
+    }
+    if version < 15 {
+        slow_near_limit_off(c)?;
+    }
+    if version < 16 {
+        approvals_to_modes(c)?;
+    }
+    c.execute("INSERT INTO kv(k, v) VALUES('schema', ?1) ON CONFLICT(k) DO UPDATE SET v = ?1", [SCHEMA.to_string()])?;
+    Ok(())
+}
+
+fn migrate_3(c: &Connection) -> Result<()> {
+    c.execute_batch(
+        "BEGIN;
+         DROP TABLE IF EXISTS devices;
+         CREATE TABLE devices(
+            key TEXT PRIMARY KEY, name TEXT NOT NULL, platform TEXT NOT NULL,
+            source TEXT NOT NULL, grant_id TEXT, scopes TEXT NOT NULL,
+            lease_until INTEGER, created_at INTEGER NOT NULL, last_seen_at INTEGER);
+         CREATE TABLE IF NOT EXISTS push_tickets(
+            ticket TEXT PRIMARY KEY, device_key TEXT NOT NULL, push_key TEXT, ctx TEXT, name TEXT,
+            created_at INTEGER NOT NULL);
+         CREATE TABLE IF NOT EXISTS activity_tickets(
+            ticket TEXT PRIMARY KEY, bot_id TEXT NOT NULL, device_key TEXT NOT NULL, created_at INTEGER NOT NULL);
+         INSERT INTO kv(k, v) VALUES('schema', '3') ON CONFLICT(k) DO UPDATE SET v = '3';
+         COMMIT;",
+    )?;
+    Ok(())
+}
+
+fn migrate_4(c: &Connection) -> Result<()> {
+    c.execute_batch(
+        "BEGIN;
+         ALTER TABLE entries ADD COLUMN thread_id TEXT;
+         CREATE INDEX IF NOT EXISTS entries_thread ON entries(bot_id, thread_id, seq);
+         DELETE FROM kv WHERE k GLOB 'context.*';
+         INSERT INTO kv(k, v) VALUES('schema', '4') ON CONFLICT(k) DO UPDATE SET v = '4';
+         COMMIT;",
+    )?;
+    Ok(())
+}
+
+/// Thread replies join their chat in time order. Each thread's first user reply quotes the message the thread was
+/// on; a routine run's own reply stays in its trace, since its result is already in the chat, and the result shows
+/// the run's trace. Thread sessions and read marks go (a routine run's session stays for its recovery). Rows whose
+/// chat changes get new revs so synced clients pick them up, and keep their old one as `contentRev`. Thread trace
+/// (thoughts, tool calls) keeps its rev: only the dropped column changed, and resending every run's trace would
+/// flood each client's first catch-up.
+fn migrate_5(c: &Connection) -> Result<()> {
+    let tx = c.unchecked_transaction()?;
+    let changed: Vec<String> = tx
+        .prepare(
+            "SELECT id FROM entries
+             WHERE (thread_id IS NOT NULL AND (kind IN ('user', 'permission', 'notice')
+                                               OR (kind = 'agent' AND json_extract(data, '$.final') = 1)))
+               OR json_extract(data, '$.thread') IS NOT NULL OR id GLOB 'routine-result-*' ORDER BY seq",
+        )?
+        .query_map([], |r| r.get(0))?
+        .collect::<rusqlite::Result<_>>()?;
+    tx.execute_batch(
+        // Without it each subquery below scans the whole table, for every row it is asked about.
+        "CREATE INDEX migrate5_thread ON entries(thread_id, turn, kind);
+         UPDATE entries SET data = json_set(data, '$.final', json('false'))
+           WHERE thread_id GLOB 'routine-*' AND kind = 'agent' AND json_extract(data, '$.final') = 1
+             AND NOT EXISTS (SELECT 1 FROM entries u WHERE u.thread_id = entries.thread_id AND u.turn = entries.turn
+                               AND u.kind = 'user');
+         UPDATE entries SET turn = COALESCE((SELECT MIN(t.turn) FROM entries t
+                                             WHERE t.thread_id = 'routine-' || substr(entries.id, 16) AND t.turn > 0), turn)
+           WHERE id GLOB 'routine-result-*';
+         UPDATE entries SET data = json_set(data, '$.replyTo', json((SELECT json_object(
+               'id', r.id,
+               'author', CASE WHEN r.kind = 'user' THEN 'user' ELSE COALESCE(json_extract(r.data, '$.author'), r.bot_id) END,
+               -- `replies::quote`'s text: the message's, or its files' names.
+               'text', substr(COALESCE(NULLIF(json_extract(r.data, '$.text'), ''),
+                                       (SELECT group_concat(json_extract(a.value, '$.name'), ', ')
+                                          FROM json_each(r.data, '$.attachments') a), ''), 1, 500))
+             FROM entries r WHERE r.id = entries.thread_id)))
+           WHERE kind = 'user' AND EXISTS (SELECT 1 FROM entries r WHERE r.id = entries.thread_id)
+             AND seq = (SELECT MIN(f.seq) FROM entries f WHERE f.thread_id = entries.thread_id AND f.kind = 'user');
+         UPDATE entries SET data = json_remove(data, '$.thread') WHERE json_extract(data, '$.thread') IS NOT NULL;
+         DROP INDEX migrate5_thread;
+         DROP INDEX IF EXISTS entries_thread;
+         ALTER TABLE entries DROP COLUMN thread_id;
+         DELETE FROM kv WHERE k GLOB 'read.*' OR (k GLOB 'lane.*' AND NOT k GLOB 'lane.session.*/routine-*');
+         INSERT INTO kv(k, v) VALUES('schema', '5') ON CONFLICT(k) DO UPDATE SET v = '5';",
+    )?;
+    for id in changed {
+        let rev = super::next_rev(&tx)?;
+        // A message the user read stays read (`contentRev`, as for a bot's reaction).
+        tx.execute(
+            "UPDATE entries SET rev = ?2, data = CASE WHEN json_extract(data, '$.contentRev') IS NULL
+               THEN json_set(data, '$.contentRev', rev) ELSE data END WHERE id = ?1",
+            rusqlite::params![id, rev],
+        )?;
+    }
+    tx.commit()?;
+    Ok(())
+}
+
+fn migrate_6(c: &Connection) -> Result<()> {
+    c.execute_batch(
+        "BEGIN;
+         DELETE FROM entries WHERE kind = 'notice' AND json_extract(data, '$.style') = 'divider';
+         INSERT INTO kv(k, v) VALUES('schema', '6') ON CONFLICT(k) DO UPDATE SET v = '6';
+         COMMIT;",
+    )?;
+    Ok(())
+}
+
+fn migrate_7(c: &Connection) -> Result<()> {
+    let has: bool =
+        c.query_row("SELECT count(*) > 0 FROM pragma_table_info('devices') WHERE name = 'account'", [], |r| r.get(0))?;
+    if !has {
+        c.execute_batch("ALTER TABLE devices ADD COLUMN account TEXT;")?;
+    }
+    c.execute_batch("INSERT INTO kv(k, v) VALUES('schema', '7') ON CONFLICT(k) DO UPDATE SET v = '7';")?;
+    Ok(())
+}
+
+fn ensure_no_account(c: &Connection) -> Result<()> {
+    let has: bool =
+        c.query_row("SELECT count(*) > 0 FROM pragma_table_info('devices') WHERE name = 'no_account'", [], |r| {
+            r.get(0)
+        })?;
+    if !has {
+        c.execute_batch("ALTER TABLE devices ADD COLUMN no_account INTEGER NOT NULL DEFAULT 0;")?;
+    }
+    Ok(())
+}
+
+/// The entries a thread put in its bot's chat (cards, files, artifacts) were marked `data.task = {id, title}` (the
+/// session) and `data.item` (the piece of work). They become `data.thread` and `data.task`, as new ones are written,
+/// so the host and every client read one shape. Revs stay: the schema number in `hello` makes a client fetch again.
+/// A bot's stored config is renamed the same way (`taskOf`, `maxAgents`, `taskWorktrees` become `threadOf`,
+/// `maxThreads`, `threadWorktrees`), so nothing reads the old names afterwards, `updateBot` included.
+fn rename_threads(c: &Connection) -> Result<()> {
+    c.execute_batch(
+        "BEGIN;
+         UPDATE entries SET data = json_remove(
+             json_set(data, '$.thread', json_extract(data, '$.task'), '$.task', json_extract(data, '$.item')), '$.item')
+           WHERE json_valid(data) AND json_type(data, '$.task') = 'object';
+         UPDATE bots SET config = json_remove(json_set(config, '$.threadOf', json_extract(config, '$.taskOf')), '$.taskOf')
+           WHERE json_valid(config) AND json_type(config, '$.taskOf') = 'text';
+         UPDATE bots SET config = json_remove(json_set(config, '$.maxThreads', json_extract(config, '$.maxAgents')), '$.maxAgents')
+           WHERE json_valid(config) AND json_type(config, '$.maxAgents') = 'integer';
+         UPDATE bots SET config = json_remove(json_set(config, '$.threadWorktrees',
+             json(CASE json_type(config, '$.taskWorktrees') WHEN 'false' THEN 'false' ELSE 'true' END)), '$.taskWorktrees')
+           WHERE json_valid(config) AND json_type(config, '$.taskWorktrees') IN ('true', 'false');
+         COMMIT;",
+    )?;
+    Ok(())
+}
+
+/// A stored bot's `threadWorktrees` becomes `worktreeMode`: off stays off, on is side by side. Older apps still send
+/// and read the bool (`hub::patch`, `hub::sync`), never the store.
+fn worktree_modes(c: &Connection) -> Result<()> {
+    c.execute_batch(
+        "UPDATE bots SET config = json_remove(json_set(config, '$.worktreeMode',
+             CASE json_type(config, '$.threadWorktrees') WHEN 'false' THEN 'off' ELSE 'sideBySide' END), '$.threadWorktrees')
+           WHERE json_valid(config) AND json_type(config, '$.threadWorktrees') IN ('true', 'false');",
+    )?;
+    Ok(())
+}
+
+/// Slow down near usage limit (`slowNearLimit`) was on by default and is now off. The store wrote the default into every
+/// bot's config, so a stored `true` can't tell the default from a choice: every bot goes off, and from here a stored
+/// `true` is the user's own.
+fn slow_near_limit_off(c: &Connection) -> Result<()> {
+    c.execute_batch(
+        "UPDATE bots SET config = json_set(config, '$.slowNearLimit', json('false'))
+           WHERE json_valid(config) AND json_type(config, '$.slowNearLimit') = 'true';",
+    )?;
+    Ok(())
+}
+
+/// Codync's own Approvals setting (`permission`: `ask` or `auto`) is gone: the agent's mode alone says how a bot is
+/// approved. A bot (or parked thread bot) or a thread's own setup (in its bot's box `work.<bot>`, the archive, or
+/// what the last thread without a bot started on) that approved automatically in the agent's default mode takes
+/// `approveAll`, which approves the same way ([`codync_agent::modes::APPROVE`]); any other keeps its mode, which now
+/// decides (Ask with Bypass permissions now works as Bypass permissions).
+fn approvals_to_modes(c: &Connection) -> Result<()> {
+    for table in ["bots", "parked_threads"] {
+        c.execute(
+            &format!(
+                "UPDATE {table} SET config = json_remove(
+                     CASE WHEN json_extract(config, '$.permission') = 'auto' AND COALESCE(json_type(config, '$.mode'), 'null') = 'null'
+                          THEN json_set(config, '$.mode', ?1) ELSE config END, '$.permission')
+                   WHERE json_valid(config) AND json_type(config, '$.permission') IS NOT NULL;"
+            ),
+            [codync_agent::modes::APPROVE],
+        )?;
+    }
+    let rows = |sql: &str| -> Result<Vec<(String, String)>> {
+        Ok(c.prepare(sql)?.query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?.collect::<rusqlite::Result<_>>()?)
+    };
+    for (key, json) in rows("SELECT k, v FROM kv WHERE k LIKE 'work.%'")? {
+        // A box that isn't JSON is left as it is: its reader skips it the same way.
+        let Ok(serde_json::Value::Array(mut tasks)) = serde_json::from_str(&json) else { continue };
+        // Every task's, not only up to the first that changed.
+        let changed: Vec<bool> = tasks.iter_mut().map(|task| approval_to_mode(task, "/setup/approval")).collect();
+        if changed.contains(&true) {
+            c.execute("UPDATE kv SET v = ?1 WHERE k = ?2", [serde_json::Value::Array(tasks).to_string(), key])?;
+        }
+    }
+    for (key, json) in rows("SELECT k, v FROM kv WHERE k = 'plain.lastThread'")? {
+        let Ok(mut last) = serde_json::from_str(&json) else { continue };
+        if approval_to_mode(&mut last, "/approval") {
+            c.execute("UPDATE kv SET v = ?1 WHERE k = ?2", [last.to_string(), key])?;
+        }
+    }
+    for (rowid, json) in rows("SELECT CAST(rowid AS TEXT), data FROM thread_archive")? {
+        let Ok(mut task) = serde_json::from_str(&json) else { continue };
+        if approval_to_mode(&mut task, "/setup/approval") {
+            c.execute(
+                "UPDATE thread_archive SET data = ?1 WHERE rowid = CAST(?2 AS INTEGER)",
+                [task.to_string(), rowid],
+            )?;
+        }
+    }
+    Ok(())
+}
+
+/// The setup's approval at `pointer` in `value` without its `permission`, `auto` in the agent's default mode taking
+/// `approveAll` (see [`approvals_to_modes`]); whether it had one.
+fn approval_to_mode(value: &mut serde_json::Value, pointer: &str) -> bool {
+    let Some(approval) = value.pointer_mut(pointer).and_then(serde_json::Value::as_object_mut) else { return false };
+    let Some(permission) = approval.remove("permission") else { return false };
+    if permission == "auto" && approval.get("mode").is_none_or(serde_json::Value::is_null) {
+        approval.insert("mode".into(), codync_agent::modes::APPROVE.into());
+    }
+    true
+}
+
+fn migrate_10(c: &Connection) -> Result<()> {
+    if table_exists(c, "workflows")? {
+        return Ok(());
+    }
+    c.execute_batch(include_str!("schema_7.sql"))?;
+    Ok(())
+}
+
+fn migrate_11(c: &Connection) -> Result<()> {
+    if column_exists(c, "source")? {
+        return Ok(());
+    }
+    c.execute_batch(include_str!("schema_8.sql"))?;
+    Ok(())
+}
+
+fn migrate_12(c: &Connection) -> Result<()> {
+    if column_exists(c, "owner_bot_id")? {
+        return Ok(());
+    }
+    c.execute_batch(include_str!("schema_9.sql"))?;
+    Ok(())
+}
+
+fn migrate_13(c: &Connection) -> Result<()> {
+    if version_column(c, "source")? {
+        return Ok(());
+    }
+    c.execute_batch(include_str!("schema_10.sql"))?;
+    Ok(())
+}
+
+fn table_exists(c: &Connection, name: &str) -> Result<bool> {
+    Ok(c.query_row("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = ?1", [name], |row| {
+        row.get::<_, i64>(0)
+    })? > 0)
+}
+
+fn column_exists(c: &Connection, column: &str) -> Result<bool> {
+    table_column(c, "workflows", column)
+}
+
+fn version_column(c: &Connection, column: &str) -> Result<bool> {
+    table_column(c, "workflow_versions", column)
+}
+
+fn table_column(c: &Connection, table: &str, column: &str) -> Result<bool> {
+    let sql = if table == "workflows" {
+        "SELECT name FROM pragma_table_info('workflows')"
+    } else {
+        "SELECT name FROM pragma_table_info('workflow_versions')"
+    };
+    let mut statement = c.prepare(sql)?;
+    let names = statement.query_map([], |row| row.get::<_, String>(0))?;
+    for name in names {
+        if name? == column {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
+
+impl Store {
+    pub fn open(path: &Path) -> Result<Self> {
+        let c = Connection::open(path)?;
+        c.execute_batch(
+            "PRAGMA journal_mode=WAL;
+             PRAGMA synchronous=NORMAL;
+             PRAGMA secure_delete=ON;
+             CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL);
+             CREATE TABLE IF NOT EXISTS bots(
+                id TEXT PRIMARY KEY, rev INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0,
+                config TEXT NOT NULL, session_id TEXT, read_rev INTEGER NOT NULL DEFAULT 0);
+             CREATE TABLE IF NOT EXISTS entries(
+                seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT UNIQUE NOT NULL, bot_id TEXT NOT NULL,
+                rev INTEGER NOT NULL, kind TEXT NOT NULL, turn INTEGER NOT NULL, data TEXT NOT NULL,
+                created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+             CREATE INDEX IF NOT EXISTS entries_rev ON entries(rev);
+             CREATE INDEX IF NOT EXISTS entries_bot ON entries(bot_id, seq);",
+        )?;
+        c.execute_batch(super::archive::TABLES)?;
+        migrate(&c)?;
+        codync_mem::schema::migrate(&c)?;
+        let secret_key = if path == Path::new(":memory:") {
+            let mut key = vec![0; 32];
+            getrandom::fill(&mut key).map_err(|_| anyhow::anyhow!("random key unavailable"))?;
+            Some(zeroize::Zeroizing::new(key))
+        } else {
+            None
+        };
+        Ok(Self {
+            icon_lock: tokio::sync::Mutex::new(()),
+            db: Mutex::new(c),
+            connector_lock: Mutex::new(()),
+            secret_key: Mutex::new(secret_key),
+            vault_unlock: std::sync::Arc::default(),
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::LockExt;
+    use crate::store::WorktreeMode;
+
+    fn temp_db() -> std::path::PathBuf {
+        let dir = std::env::temp_dir().join(format!("codync-test-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir.join("t.db")
+    }
+
+    #[test]
+    fn migrations_replace_the_old_ticket_table() {
+        let db = temp_db();
+        {
+            let c = Connection::open(&db).unwrap();
+            c.execute_batch(
+                "CREATE TABLE kv(k TEXT PRIMARY KEY, v TEXT NOT NULL);
+                 CREATE TABLE devices(ticket TEXT PRIMARY KEY, name TEXT, created_at INTEGER NOT NULL);
+                 INSERT INTO devices VALUES('old', 'iPhone', 1);",
+            )
+            .unwrap();
+        }
+        let s = Store::open(&db).unwrap();
+        assert!(s.devices().unwrap().is_empty());
+        assert_eq!(s.kv_get("schema").as_deref(), Some("16"));
+        drop(s);
+        let s = Store::open(&db).unwrap();
+        assert!(s.devices().unwrap().is_empty(), "reopening keeps the new table");
+    }
+
+    #[test]
+    fn session_reset_dividers_leave_the_chat() {
+        let db = temp_db();
+        {
+            let c = Connection::open(&db).unwrap();
+            Store::open(&db).unwrap();
+            c.execute_batch(
+                "UPDATE kv SET v = '5' WHERE k = 'schema';
+                 INSERT INTO entries(id, bot_id, rev, kind, turn, data, created_at, updated_at) VALUES
+                   ('reset', 'b', 1, 'notice', 0, '{\"text\":\"New session\",\"style\":\"divider\"}', 0, 0),
+                   ('info', 'b', 2, 'notice', 0, '{\"text\":\"Routine · News\"}', 0, 0);",
+            )
+            .unwrap();
+        }
+        let s = Store::open(&db).unwrap();
+        let chat: Vec<String> = s.history("b", i64::MAX, 10).unwrap().into_iter().map(|e| e.id).collect();
+        assert_eq!(chat, ["info"]);
+        assert_eq!(s.kv_get("schema").as_deref(), Some("16"));
+    }
+
+    #[test]
+    fn stored_bots_and_what_a_thread_put_in_the_chat_are_renamed_from_task_and_item() {
+        let db = temp_db();
+        {
+            let c = Connection::open(&db).unwrap();
+            Store::open(&db).unwrap();
+            c.execute_batch(
+                "UPDATE kv SET v = '8' WHERE k = 'schema';
+                 INSERT INTO entries(id, bot_id, rev, kind, turn, data, created_at, updated_at) VALUES
+                   ('card', 'b', 1, 'permission', 1, '{\"status\":\"pending\",\"author\":\"b\",\"task\":{\"id\":\"task-1\",\"title\":\"Fix login\"},\"item\":\"i1\"}', 0, 0),
+                   ('file', 'b', 2, 'agent', 1, '{\"files\":[],\"task\":{\"id\":\"task-1\",\"title\":\"Fix login\"},\"item\":null}', 0, 0),
+                   ('own', 'b', 3, 'agent', 1, '{\"text\":\"hi\",\"final\":true}', 0, 0),
+                   ('cut', 'b', 4, 'agent', 1, '{\"task\":{\"id\":', 0, 0);
+                 INSERT INTO bots(id, rev, config) VALUES
+                   ('b', 1, '{\"id\":\"b\",\"name\":\"B\",\"backend\":\"claude\",\"maxAgents\":2,\"taskWorktrees\":true}'),
+                   ('task-1', 2, '{\"id\":\"task-1\",\"name\":\"B\",\"backend\":\"claude\",\"taskOf\":\"b\",\"maxAgents\":5,\"taskWorktrees\":false}');",
+            )
+            .unwrap();
+        }
+        // `cut` isn't JSON: the store still opens, and the row stays as it was.
+        let s = Store::open(&db).unwrap();
+        let cut: String =
+            s.db.locked().query_row("SELECT data FROM entries WHERE id = 'cut'", [], |r| r.get(0)).unwrap();
+        assert_eq!(cut, "{\"task\":{\"id\":");
+        let thread = s.bot("task-1").unwrap().expect("the thread bot").config;
+        assert_eq!(
+            (thread.thread_of.as_deref(), thread.max_threads, thread.worktree_mode),
+            (Some("b"), Some(5), WorktreeMode::Off)
+        );
+        assert!(s.thread_bots().unwrap().iter().any(|row| row.config.id == "task-1"), "known by the id it had");
+        let own = s.bot("b").unwrap().expect("the bot").config;
+        assert_eq!((own.thread_of, own.max_threads, own.worktree_mode), (None, Some(2), WorktreeMode::SideBySide));
+        let stored: String =
+            s.db.locked().query_row("SELECT config FROM bots WHERE id = 'task-1'", [], |r| r.get(0)).unwrap();
+        assert!(
+            !stored.contains("taskOf")
+                && !stored.contains("maxAgents")
+                && !stored.contains("taskWorktrees")
+                && !stored.contains("threadWorktrees"),
+            "{stored}"
+        );
+        let card = s.entry("card").unwrap();
+        assert_eq!(card.data["thread"], serde_json::json!({"id": "task-1", "title": "Fix login"}));
+        assert_eq!(card.data["task"], "i1");
+        assert!(card.data.get("item").is_none() && card.rev == 1, "{:?}", card.data);
+        let file = s.entry("file").unwrap().data;
+        assert!(file["thread"]["id"] == "task-1" && file["task"].is_null() && file.get("item").is_none(), "{file}");
+        assert_eq!(s.entry("own").unwrap().data, serde_json::json!({"text": "hi", "final": true}));
+        assert_eq!(s.kv_get("schema").as_deref(), Some("16"));
+    }
+
+    #[test]
+    fn slow_near_limit_goes_off_for_bots_that_had_the_old_default() {
+        let db = temp_db();
+        {
+            let c = Connection::open(&db).unwrap();
+            Store::open(&db).unwrap();
+            c.execute_batch(
+                "UPDATE kv SET v = '14' WHERE k = 'schema';
+                 INSERT INTO bots(id, rev, config) VALUES
+                   ('on', 1, '{\"id\":\"on\",\"name\":\"A\",\"backend\":\"claude\",\"slowNearLimit\":true}'),
+                   ('off', 2, '{\"id\":\"off\",\"name\":\"B\",\"backend\":\"claude\",\"slowNearLimit\":false}'),
+                   ('old', 3, '{\"id\":\"old\",\"name\":\"C\",\"backend\":\"claude\"}');",
+            )
+            .unwrap();
+        }
+        let s = Store::open(&db).unwrap();
+        for id in ["on", "off", "old"] {
+            assert!(!s.bot(id).unwrap().expect("the bot").config.slow_near_limit, "{id}");
+        }
+        // Turned on after the migration, it stays on when the store opens again.
+        let mut on = s.bot("on").unwrap().expect("the bot").config;
+        on.slow_near_limit = true;
+        s.save_bot(&on).unwrap();
+        drop(s);
+        let s = Store::open(&db).unwrap();
+        assert!(s.bot("on").unwrap().expect("the bot").config.slow_near_limit);
+        assert_eq!(s.kv_get("schema").as_deref(), Some("16"));
+    }
+
+    #[test]
+    fn approvals_give_way_to_the_agents_mode() {
+        let db = temp_db();
+        {
+            let c = Connection::open(&db).unwrap();
+            Store::open(&db).unwrap();
+            c.execute_batch(
+                "UPDATE kv SET v = '15' WHERE k = 'schema';
+                 INSERT INTO bots(id, rev, config) VALUES
+                   ('auto', 1, '{\"id\":\"auto\",\"name\":\"A\",\"backend\":\"claude\",\"permission\":\"auto\"}'),
+                   ('autoPlan', 2, '{\"id\":\"autoPlan\",\"name\":\"B\",\"backend\":\"claude\",\"permission\":\"auto\",\"mode\":\"plan\"}'),
+                   ('askBypass', 3, '{\"id\":\"askBypass\",\"name\":\"C\",\"backend\":\"claude\",\"permission\":\"ask\",\"mode\":\"bypassPermissions\"}'),
+                   ('ask', 4, '{\"id\":\"ask\",\"name\":\"D\",\"backend\":\"claude\",\"permission\":\"ask\"}');
+                 INSERT INTO kv(k, v) VALUES
+                   ('work.auto', '[{\"id\":\"t1\",\"setup\":{\"approval\":{\"permission\":\"auto\",\"mode\":null}}},
+                                  {\"id\":\"t2\",\"setup\":{\"approval\":{\"permission\":\"ask\",\"mode\":\"plan\"}}},
+                                  {\"id\":\"t3\",\"setup\":{}}]'),
+                   ('work.cut', '[{'),
+                   ('plain.lastThread', '{\"backend\":\"codex\",\"approval\":{\"permission\":\"auto\",\"mode\":null}}');
+                 INSERT INTO parked_threads(id, bot, config) VALUES
+                   ('th', 'auto', '{\"id\":\"th\",\"name\":\"T\",\"backend\":\"claude\",\"permission\":\"auto\"}');
+                 INSERT INTO thread_archive(bot, task, ended_at, data) VALUES
+                   ('auto', 'old', 1, '{\"id\":\"old\",\"setup\":{\"approval\":{\"permission\":\"auto\"}}}');",
+            )
+            .unwrap();
+        }
+        let s = Store::open(&db).unwrap();
+        let mode = |id: &str| s.bot(id).unwrap().expect("the bot").config.mode;
+        assert_eq!(mode("auto").as_deref(), Some(codync_agent::modes::APPROVE), "approved everything: still does");
+        assert_eq!(mode("autoPlan").as_deref(), Some("plan"), "a mode it picked decides");
+        assert_eq!(mode("askBypass").as_deref(), Some("bypassPermissions"));
+        assert_eq!(mode("ask"), None);
+        let raw: String =
+            s.db.locked().query_row("SELECT config FROM bots WHERE id = 'auto'", [], |r| r.get(0)).unwrap();
+        assert!(!raw.contains("permission"), "{raw}");
+        let tasks: serde_json::Value = serde_json::from_str(&s.kv_get("work.auto").unwrap()).unwrap();
+        assert_eq!(tasks[0]["setup"]["approval"], serde_json::json!({"mode": codync_agent::modes::APPROVE}));
+        assert_eq!(tasks[1]["setup"]["approval"], serde_json::json!({"mode": "plan"}));
+        assert_eq!(tasks[2]["setup"], serde_json::json!({}));
+        assert_eq!(s.kv_get("work.cut").as_deref(), Some("[{"), "not JSON: left as it was");
+        let last: serde_json::Value = serde_json::from_str(&s.kv_get("plain.lastThread").unwrap()).unwrap();
+        assert_eq!(last["approval"], serde_json::json!({"mode": codync_agent::modes::APPROVE}));
+        let c = s.db.locked();
+        let parked: String = c.query_row("SELECT config FROM parked_threads", [], |r| r.get(0)).unwrap();
+        let archived: String = c.query_row("SELECT data FROM thread_archive", [], |r| r.get(0)).unwrap();
+        drop(c);
+        let parked: serde_json::Value = serde_json::from_str(&parked).unwrap();
+        assert_eq!((parked["mode"].as_str(), parked.get("permission")), (Some(codync_agent::modes::APPROVE), None));
+        let archived: serde_json::Value = serde_json::from_str(&archived).unwrap();
+        assert_eq!(archived["setup"]["approval"], serde_json::json!({"mode": codync_agent::modes::APPROVE}));
+        assert_eq!(s.kv_get("schema").as_deref(), Some("16"));
+    }
+
+    #[test]
+    fn threads_merge_into_their_chat() {
+        let db = temp_db();
+        {
+            let c = Connection::open(&db).unwrap();
+            Store::open(&db).unwrap();
+            c.execute_batch(
+                "UPDATE kv SET v = '4' WHERE k = 'schema';
+                 ALTER TABLE entries ADD COLUMN thread_id TEXT;
+                 INSERT INTO kv(k, v) VALUES('rev', '10'), ('read.root', '9'), ('lane.session.b@b/root', 's1'),
+                   ('lane.session.b@b/routine-r1', 's2');
+                 INSERT INTO entries(id, bot_id, thread_id, rev, kind, turn, data, created_at, updated_at) VALUES
+                   ('root', 'b', NULL, 1, 'agent', 1, '{\"text\":\"Plan ready\",\"final\":true,\"author\":\"b\",\"thread\":{\"count\":2}}', 0, 0),
+                   ('q', 'b', 'root', 2, 'user', 2, '{\"text\":\"why?\"}', 0, 0),
+                   ('a', 'b', 'root', 3, 'agent', 2, '{\"text\":\"because\",\"final\":true}', 0, 0),
+                   ('routine-r1', 'b', NULL, 4, 'notice', 0, '{\"text\":\"Routine · News\"}', 0, 0),
+                   ('run', 'b', 'routine-r1', 5, 'agent', 3, '{\"text\":\"Today…\",\"final\":true}', 0, 0),
+                   ('routine-result-r1', 'b', NULL, 6, 'agent', 0, '{\"text\":\"Today…\",\"final\":true}', 0, 0),
+                   ('tool', 'b', 'routine-r1', 7, 'tool', 3, '{\"title\":\"Read\"}', 0, 0),
+                   ('shot', 'b', NULL, 8, 'user', 4, '{\"text\":\"\",\"attachments\":[{\"name\":\"a.png\"}],\"thread\":{\"count\":1}}', 0, 0),
+                   ('see', 'b', 'shot', 9, 'user', 5, '{\"text\":\"see?\"}', 0, 0);",
+            )
+            .unwrap();
+        }
+        let s = Store::open(&db).unwrap();
+        let chat: Vec<String> = s.history("b", i64::MAX, 10).unwrap().into_iter().map(|e| e.id).collect();
+        assert_eq!(
+            chat,
+            ["root", "q", "a", "routine-r1", "run", "routine-result-r1", "tool", "shot", "see"],
+            "one chat, in time order"
+        );
+        let quote = s.entry("q").unwrap().data["replyTo"].clone();
+        assert_eq!(quote, serde_json::json!({"id": "root", "author": "b", "text": "Plan ready"}));
+        assert!(s.entry("root").unwrap().data.get("thread").is_none());
+        assert_eq!(s.entry("run").unwrap().data["final"], false, "the run's reply was already copied into the chat");
+        assert_eq!(s.entry("routine-result-r1").unwrap().turn, 3, "the result shows the run's trace");
+        assert_eq!(s.entry("see").unwrap().data["replyTo"]["text"], "a.png", "a files-only message quotes its files");
+        assert!(s.entry("q").unwrap().rev > 10, "synced clients get the changes");
+        assert_eq!(s.entry("tool").unwrap().rev, 7, "thread trace isn't sent again");
+        assert_eq!(s.badge("b", 10).unread, 0, "a read chat stays read");
+        assert_eq!(s.kv_get("read.root"), None);
+        assert_eq!(s.kv_get("lane.session.b@b/root"), None);
+        assert_eq!(s.kv_get("lane.session.b@b/routine-r1").as_deref(), Some("s2"), "a run's session stays");
+    }
+}

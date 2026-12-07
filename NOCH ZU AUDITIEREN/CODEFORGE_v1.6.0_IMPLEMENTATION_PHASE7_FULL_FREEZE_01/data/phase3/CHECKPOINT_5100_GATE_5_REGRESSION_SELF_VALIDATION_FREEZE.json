@@ -1,0 +1,12 @@
+{
+  "block_from": 4901,
+  "block_to": 5100,
+  "blocks": 200,
+  "digest": "cbc167260253a48d63ae1bc66f12d70fc3f235984364ad7699ed32fa62319a59",
+  "gate": "GATE_5_REGRESSION_SELF_VALIDATION_FREEZE",
+  "ledger_head": "7ad5538e8b4d69d462719d7b666f29bbe3fe893e92f6096ac841a3f4153b625a",
+  "radio_writes": 0,
+  "remote_writes": 0,
+  "schema": "codeforge-internal-gate-checkpoint-v1",
+  "status": "PASS"
+}

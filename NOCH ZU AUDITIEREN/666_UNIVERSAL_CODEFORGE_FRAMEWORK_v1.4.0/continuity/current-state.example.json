@@ -1,0 +1,15 @@
+{
+  "schema": "666-codeforge-current-state-v1",
+  "projectId": "MY-PROJECT-001",
+  "repository": "owner/repository",
+  "verifiedBranch": "main",
+  "verifiedHead": "REPLACE_WITH_VERIFIED_SHA",
+  "lastVerifiedAt": "REPLACE_WITH_ISO_TIMESTAMP",
+  "openTask": null,
+  "lastPullRequest": null,
+  "ciState": "UNKNOWN",
+  "publicRoute": "/my-project/",
+  "canonicalDomain": "webradio.666soundsdesign-broadcaster.com",
+  "supersedes": null,
+  "mutationAuthority": "NONE_FROM_STATE_FILE"
+}

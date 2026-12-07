@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodeForge Local Transaction Receipt",
+  "type": "object",
+  "required": ["schema", "transaction_id", "proposal_id", "state", "mutation_performed", "remote_mutation_performed", "status"],
+  "properties": {
+    "schema": {"const": "codeforge-local-transaction-receipt-v1"},
+    "state": {"const": "COMMITTED"},
+    "mutation_performed": {"const": true},
+    "remote_mutation_performed": {"const": false},
+    "status": {"const": "PASS"}
+  }
+}

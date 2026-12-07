@@ -1,0 +1,20 @@
+{
+  "actions": [
+    "mock_repository",
+    "atomic_branch_creation",
+    "compare_head",
+    "operation_apply",
+    "journal_chain"
+  ],
+  "block_from": 5501,
+  "block_to": 5700,
+  "evidence": [
+    "src/codeforge/mock_remote.py",
+    "src/codeforge/remote_journal.py",
+    "tests/test_phase4_mock_remote.py"
+  ],
+  "gate": "GATE_3_MOCK_REMOTE_TRANSACTION",
+  "real_remote_writes": 0,
+  "schema": "codeforge-phase4-gate-checkpoint-v1",
+  "status": "PASS"
+}

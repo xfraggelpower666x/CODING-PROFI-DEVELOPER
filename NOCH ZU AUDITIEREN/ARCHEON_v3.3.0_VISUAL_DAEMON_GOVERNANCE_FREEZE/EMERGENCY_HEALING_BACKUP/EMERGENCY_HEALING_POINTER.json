@@ -1,0 +1,8 @@
+{
+  "system_id": "ARCHEON",
+  "version": "3.3.0",
+  "recovery_zip": "ARCHEON_v3.3.0_GOLDEN_RECOVERY.zip",
+  "sha256": "60812f25d6416f02fc36672769cd821cb055b568497e24f70a0daccef01a98ba",
+  "bootstrap_root": "ARCHEON_INTELLIGENT_BOOTSTRAP_ROOT.md",
+  "status": "FROZEN_VERIFIED"
+}

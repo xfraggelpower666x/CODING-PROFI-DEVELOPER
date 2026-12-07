@@ -1,0 +1,62 @@
+{
+  "package": "UNIVERSAL_INTEGRATION_AUDIT_REPAIR_FREEZE_SYSTEMBACKUP_v1_0_0",
+  "version": "v1.0.0",
+  "created_utc": "2026-09-04T18:36:12Z",
+  "status": "VERIFIZIERT / FREEZE",
+  "scope": "Universal prompt/framework package",
+  "lifecycle": [
+    "Integration",
+    "Audit",
+    "Repair",
+    "Freeze",
+    "Systemsicherung",
+    "ZIP",
+    "Handoff"
+  ],
+  "source_command_normalized": "integration audit repair freeze systemsicherung zip",
+  "target_system": "UNIVERSAL",
+  "foreign_system_activation": false,
+  "secrets_included": false,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "884a81f415c627a9d92e99ef2626ad0f29eb2fc935e6e6508b8c4baec80d2e48",
+      "bytes": 977
+    },
+    {
+      "path": "SYSTEM_BACKUP/audit/AUDIT_REPORT_v1_0_0.md",
+      "sha256": "84ec74aa507161e3d7349415d425e263f871ccf1063b41e735b7052f18ac866f",
+      "bytes": 1642
+    },
+    {
+      "path": "SYSTEM_BACKUP/freeze/FREEZE_MANIFEST_v1_0_0.md",
+      "sha256": "2487776ffadd81de8e75ac0fd86fbc5d0db88b4dcf4b1ee090c2b8a23abe5b07",
+      "bytes": 1609
+    },
+    {
+      "path": "SYSTEM_BACKUP/handoff/NEXT_CHAT_HANDOFF_v1_0_0.md",
+      "sha256": "3e14e9d9371c04d9df44333954bc3b2de01ad9915f6f969234a6be5da8ab0c2d",
+      "bytes": 1907
+    },
+    {
+      "path": "SYSTEM_BACKUP/integrated/UNIVERSAL_INTEGRATION_AUDIT_REPAIR_FREEZE_PROMPT_v1_0_0.md",
+      "sha256": "2d9091fdf677cfc381a6cd4b50be82aac40797bb3c415c39576aaac81cbad937",
+      "bytes": 5736
+    },
+    {
+      "path": "SYSTEM_BACKUP/registry/REGISTRY_v1_0_0.json",
+      "sha256": "8cdf51f73cc177b62ea10f7a0140f5f252d890b23fbc27a077fd54e947785b85",
+      "bytes": 559
+    },
+    {
+      "path": "SYSTEM_BACKUP/repair/REPAIR_LOG_v1_0_0.md",
+      "sha256": "cf4b86c53103c361b614fb58ebf07a58d51f321d5958e3cf7fdbe32e3275415f",
+      "bytes": 1249
+    },
+    {
+      "path": "SYSTEM_BACKUP/source/original_user_command.txt",
+      "sha256": "a76e896e95999597f1272344870cefbf66ebbc27b12da857e45673a265014d8f",
+      "bytes": 286
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "666-domain-router-registry-v1",
+  "canonicalDomain": "webradio.666soundsdesign-broadcaster.com",
+  "routingMode": "SHARED_DOMAIN_PATH",
+  "rules": {
+    "repositoryShared": false,
+    "runtimeShared": false,
+    "deploymentShared": false,
+    "uniqueRouteRequired": true,
+    "routeCollisionIsFailure": true,
+    "webRadioRepositoryIsNotAProjectContainer": true
+  },
+  "routes": {
+    "/": {
+      "projectId": "666-WEBRADIO",
+      "repository": "xfraggelpower666x/WebRadio-666SOUNDsDESIGn",
+      "deploymentTarget": "EXISTING_WEBRADIO_DEPLOYMENT",
+      "protected": true
+    },
+    "/my-project/": {
+      "projectId": "MY-PROJECT-001",
+      "repository": "owner/repository",
+      "deploymentTarget": "INDEPENDENT_PROJECT_DEPLOYMENT",
+      "protected": false
+    }
+  }
+}

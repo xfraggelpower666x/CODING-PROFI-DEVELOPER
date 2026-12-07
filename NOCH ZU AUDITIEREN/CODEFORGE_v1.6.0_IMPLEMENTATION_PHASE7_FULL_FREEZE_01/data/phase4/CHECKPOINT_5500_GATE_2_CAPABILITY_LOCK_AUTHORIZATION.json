@@ -1,0 +1,20 @@
+{
+  "actions": [
+    "capability_receipt",
+    "remote_lock",
+    "single_use_authorization",
+    "exact_phrase",
+    "expiry_guard"
+  ],
+  "block_from": 5301,
+  "block_to": 5500,
+  "evidence": [
+    "src/codeforge/remote_capability.py",
+    "src/codeforge/remote_lock.py",
+    "src/codeforge/remote_authorization.py"
+  ],
+  "gate": "GATE_2_CAPABILITY_LOCK_AUTHORIZATION",
+  "real_remote_writes": 0,
+  "schema": "codeforge-phase4-gate-checkpoint-v1",
+  "status": "PASS"
+}

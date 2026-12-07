@@ -1,0 +1,17 @@
+{
+  "archive": "CODEFORGE_v1.5.0_IMPLEMENTATION_PHASE6_FULL_FREEZE_01.zip",
+  "classification": "FULL_FREEZE",
+  "corrupt_entry": null,
+  "crc": "PASS",
+  "deterministic_double_freeze": "PASS",
+  "entries": 252,
+  "history_entries": 23,
+  "manifest_classification": "FULL_FREEZE",
+  "manifest_tree_hash": "bc750aa3a16de91c7d1af9f7dc777429cd5a543cd5ea32d54d115a37a34592cd",
+  "release_manifest_count": 1,
+  "schema": "codeforge-package-readback-v1",
+  "sha256": "ac1c4874cef755c2d089f15c3b2f9506ef6091d46ef23ff8f38f6963cd7d89ef",
+  "size": 1953458,
+  "status": "PASS",
+  "uncompressed_bytes": 4591020
+}

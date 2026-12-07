@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "codeforge-checkpoint-v1",
+  "type": "object",
+  "required": ["checkpoint_id", "phase", "state", "block_from", "block_to", "payload", "created_at", "digest"],
+  "properties": {
+    "checkpoint_id": {"type": "string"},
+    "phase": {"type": "string"},
+    "state": {"type": "string"},
+    "block_from": {"type": "integer"},
+    "block_to": {"type": "integer"},
+    "payload": {"type": "object"},
+    "previous_checkpoint": {"type": ["string", "null"]},
+    "created_at": {"type": "string"},
+    "digest": {"type": "string", "minLength": 64, "maxLength": 64}
+  }
+}

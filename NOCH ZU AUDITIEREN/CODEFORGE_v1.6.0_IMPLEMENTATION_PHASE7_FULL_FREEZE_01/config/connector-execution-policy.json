@@ -1,0 +1,20 @@
+{
+  "schema": "codeforge-connector-execution-policy-v1",
+  "version": "1.0.0",
+  "framework_version": "1.6.0",
+  "design_phase": 6,
+  "host_adapter_candidate": true,
+  "host_adapter_test_execution": false,
+  "real_connector_execution": false,
+  "connector_network_write": false,
+  "github_write": false,
+  "cloudflare_write": false,
+  "exact_head_read_action_required": "GitHub.read_branch_head",
+  "exact_single_use_authorization_required": true,
+  "preimage_readback_required": true,
+  "postimage_readback_required": true,
+  "rollback_ref_reset_required": true,
+  "radio_first_target_forbidden": true,
+  "real_target_allowlist": [],
+  "note": "No real repository is allowlisted in Phase 6. The adapter is a fail-closed host integration design only."
+}

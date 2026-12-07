@@ -1,0 +1,30 @@
+{
+  "files": {
+    "project.config.json": "261626bafb6ff23da2538f7a6be5a3799c068f482d0d344894c2655ee16b8f3d",
+    ".gitignore": "7103dc275362eb81913abaf5782311e2d6c290910083ebec04ce175bf9ec3043",
+    "STARTEN.ps1": "f1890a9b619fda026594d3d2257ed4b6bc9268285523cceb1cabddeebfa884a5",
+    "README.md": "9d4fa5b46c7332da33b931e540c1f22a9bdbec9e35c1c9e524e045eeca9d0cf3",
+    "STARTEN.bat": "e17c65e361dddbbd1a093b224931c93f01358e7c65758aad29d167a7d503ebe8",
+    "tests/test_toolkit.py": "8e32a9bf2026b76f2c7d9bfecf54881b8b2247f955278db12f390713a79db88d",
+    "examples/example_backend.py": "fded86f85e64f71694a57187a93d16965885cb21d60dd37920aa3b85d988268f",
+    "docs/ABNAHME.md": "f5bbce7a5e955cc8efe4f302144420d18ba0beedbefb2dfca55f714e43845e57",
+    "docs/N\u00c4CHSTE_SCHRITTE.md": "bbb617a9b1028d0b8f9326dbcd1ae976e6baa936a21432043f6229e164bccfba",
+    "docs/R01_4_CYBER_BOOT.md": "20753e26197ea993ec21ba1bc7f9a11c851d4f445921304a1ab8acd852a2973f",
+    "docs/R01_2_REPAIR.md": "006a4c7bbae4834d86d74c05295ceebdb9fd51636d7eadfe7db84b80463e9cec",
+    "docs/R01_3_GUI.md": "621ed1887f84feab2ab35bb5181d6e6109e622a6c1896f9d0a9f6b6371902d77",
+    "electron/preload.js": "cec0682a8c7df854a0718d2d66044fac13a627eb46ae7b4f39d6c3eb85680cee",
+    "electron/package.json": "d5227e3145d7811d372b4a3e0ccf12449e4c38af2d8318a534d373f5a96f1105",
+    "electron/config.json": "261626bafb6ff23da2538f7a6be5a3799c068f482d0d344894c2655ee16b8f3d",
+    "electron/main.js": "d014d62dd521b90b5841422dae9eacaac73c5e623d2ee737b79de3316e98b163",
+    "tools/bootstrap.ps1": "205943c069e4367ba9e3e4bec82106d901b540155acc49f158b12f055da4a659",
+    "tools/diagnose.py": "2b59ca1d7afa9e348fed92eb434968a4540ea95711bfa78b8ad93ca7964b47ea",
+    "tools/cyber-boot.ps1": "37bc4bd348d04a3dc3d6ecc1f458a0899d5522309c3ef5ce1a8fc7c24d216b63",
+    "tools/menu-gui.ps1": "6d00b6f6763b5f98e0d636d7c97d75e4296968f601fbcefe958227cbf86d6205",
+    "tools/pack_backend.py": "e58aabdc6f696fa86f66d892a0042be4ade58d7f12859834d078f68d6ab0fdec",
+    "tools/assets/cyber-boot-artwork.png": "6345a41e0a554c6ab26693039573852236bc383d0ded3d8a1eedf0078d0d837d",
+    "electron/renderer/boot.html": "0bf385ba49710046e926bcb8265450976831073d4dd63f6c8540de7cb5ab93b5",
+    "electron/renderer/assets/bootscreen-1920x1080.webp": "d6a557703b6ed51961d9aaa5c6337f635871c3e5baef534dd1a9068875c2e423",
+    "electron/renderer/assets/bootscreen-1280x720.webp": "b128ca6518400bd1aa25514623b454f7d6f95b0ec11796f53bad6159267f56f5",
+    "electron/renderer/assets/bootscreen-original.png": "97aeb42d7b6c04ddb0504ae6ee1b0c68df435c70afa9522c6aa126371b3958d3"
+  }
+}

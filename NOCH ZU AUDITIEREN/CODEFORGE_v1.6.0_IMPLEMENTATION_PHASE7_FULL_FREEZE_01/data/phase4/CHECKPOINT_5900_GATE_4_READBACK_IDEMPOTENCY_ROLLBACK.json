@@ -1,0 +1,20 @@
+{
+  "actions": [
+    "idempotency",
+    "readback",
+    "rollback",
+    "orchestration",
+    "allowlist"
+  ],
+  "block_from": 5701,
+  "block_to": 5900,
+  "evidence": [
+    "src/codeforge/idempotency.py",
+    "src/codeforge/remote_readback.py",
+    "src/codeforge/remote_orchestrator.py"
+  ],
+  "gate": "GATE_4_READBACK_IDEMPOTENCY_ROLLBACK",
+  "real_remote_writes": 0,
+  "schema": "codeforge-phase4-gate-checkpoint-v1",
+  "status": "PASS"
+}

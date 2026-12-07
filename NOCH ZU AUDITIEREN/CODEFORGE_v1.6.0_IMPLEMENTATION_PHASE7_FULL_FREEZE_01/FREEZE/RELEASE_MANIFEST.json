@@ -1,0 +1,33 @@
+{
+  "666pfs_child": {
+    "identity": "PFS-CODEFORGE-UNIVERSAL-001",
+    "registry_write": false,
+    "status": "PREPARE_ONLY"
+  },
+  "block_count": 1000,
+  "block_from": 8101,
+  "block_to": 9100,
+  "checkpoint": "IMPLEMENTATION_PHASE7_9100",
+  "child_candidate_digest": "adbd1a6218e223166e822693db9e023268f4b62c14d315bb7e4696e6e8d40ecc",
+  "classification": "FULL_FREEZE",
+  "continuation_state_digest": "2d10b8c8bc90984a2720a5e1c0dfb276e4b1b259aec366b1601be306901b72db",
+  "digest": "efcbc6b08a1e8c6812d9fc3f25ef3b8c7eb54f3c68df367299e38bc0dc440171",
+  "parent_phase6_sha256": "ac1c4874cef755c2d089f15c3b2f9506ef6091d46ef23ff8f38f6963cd7d89ef",
+  "payload_tree_sha256": "2113db758025e306b45741f3ef880d822c1a587745410900ed50fb35009b92eb",
+  "phase": "IMPLEMENTATION_PHASE7",
+  "radio_specialization": {
+    "plugin": "radio_intelligence",
+    "runtime_mutation": false,
+    "version": "1.1.0"
+  },
+  "repository_integration": {
+    "branch": "codeforge/framework-v1.6.0-phase7",
+    "cloudflare_deploy": false,
+    "production_branch_mutation": false,
+    "repository": "xfraggelpower666x/WebRadio-666SOUNDsDESIGn",
+    "root": "engineering/codeforge"
+  },
+  "schema": "codeforge-release-manifest-v7",
+  "test_count": 216,
+  "version": "1.6.0"
+}

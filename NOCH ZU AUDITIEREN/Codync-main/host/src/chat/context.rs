@@ -1,0 +1,838 @@
+//! What a bot is told about itself, frozen per context window: Grok Bot's
+//! "prompt snapshots".
+//!
+//! The bot's instructions (name, description, skills, memory) are rendered once
+//! and kept as a [`Snapshot`] keyed by the ACP session and its *compaction
+//! epoch*. How it reaches the agent depends on the harness (`agent::bot::Instructions`).
+//! The snapshot stays byte-identical, so the prompt cache stays warm, until the
+//! agent compacts its context (a `compaction_update`) or a new session starts.
+//! Profile edits in between are announced once as an `<agent_profile_update>`
+//! block on the next message and folded into the snapshot after the next
+//! compaction. Memory changes in between are told on the next message the same way
+//! (see `memory::change_notice`), and the paragraphs its instructions predate once ([`Missing`]).
+
+mod missing;
+
+pub use missing::Missing;
+
+use crate::chat::work::Source;
+use crate::store::{BotConfig, Store};
+use anyhow::Result;
+use serde::{Deserialize, Serialize};
+
+#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq, Eq)]
+pub struct Identity {
+    pub name: String,
+    pub description: String,
+    /// The skills block the agent is told (`market::skills_brief`), so a skill renamed or redescribed counts too.
+    #[serde(default)]
+    pub skills_brief: String,
+    /// Whether it's the user's lead bot (`chat::lead`), a role the user moves. None in a snapshot from before it
+    /// could move (`parse` reads it from the instructions).
+    #[serde(default)]
+    pub lead: Option<bool>,
+    /// Its projects (`BotConfig::projects`), the first its default: where its tasks work.
+    #[serde(default)]
+    pub projects: Vec<String>,
+    /// Its chat uses its default project's own agent config (`agent::project_settings`).
+    #[serde(default)]
+    pub project_settings: bool,
+}
+
+impl Identity {
+    pub fn of(store: &Store, cfg: &BotConfig) -> Self {
+        Self {
+            name: cfg.name.trim().to_owned(),
+            description: cfg.description.trim().to_owned(),
+            skills_brief: crate::market::skills_brief(store, &cfg.skills).unwrap_or_default(),
+            lead: Some(cfg.lead),
+            projects: cfg.projects.clone(),
+            project_settings: crate::agent::project_settings::linked(cfg).is_some(),
+        }
+    }
+}
+
+/// The start of `lead::BRIEF` in every version of it: instructions that hold it gave the bot the lead's role.
+const LEAD_ROLE: &str = "\nLead: you are the user's lead bot";
+
+/// What a bot that led hears once it no longer does.
+const NOT_LEAD: &str = "Lead: you are no longer the user's lead bot; ignore the earlier Lead instructions.";
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct Snapshot {
+    pub session: String,
+    pub epoch: u32,
+    /// The rendered instructions, exactly as the agent got them.
+    pub system: String,
+    /// The identity rendered into `system`.
+    pub system_identity: Identity,
+    /// The identity the agent last heard of (`system` or a later update block).
+    pub announced: Identity,
+    /// The memory revision `system` holds (`memory::current_revision` before it was rendered).
+    #[serde(default)]
+    pub memory: String,
+    /// True from the session's creation until a prompt that carried its instructions has reached the agent.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub unprompted: bool,
+    /// The paragraphs `system` predates that the session has since been told once: a re-render starts the list
+    /// over, as its instructions hold them all.
+    #[serde(default, skip_serializing_if = "Vec::is_empty", deserialize_with = "missing::known")]
+    pub told: Vec<Missing>,
+    /// `system` has reached the agent as its system prompt (Claude): taking the session up again later hands it the
+    /// same prompt, which tells it nothing it hasn't heard.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub applied: bool,
+}
+
+// A bot talks in several sessions (its chat and groups, routine runs), each with its own: snapshots
+// and epochs are kept per session.
+fn key(bot_id: &str, session: &str) -> String {
+    format!("context.{bot_id}.{session}")
+}
+
+fn epoch_key(bot_id: &str, session: &str) -> String {
+    format!("context.epoch.{bot_id}.{session}")
+}
+
+/// `(epoch, last compaction id)` stored as `session \t epoch \t id`.
+fn epoch_state(store: &Store, bot_id: &str, session: &str) -> (u32, String) {
+    store
+        .kv_get(&epoch_key(bot_id, session))
+        .and_then(|v| {
+            let mut parts = v.splitn(3, '\t');
+            (parts.next()? == session).then(|| {
+                (parts.next().and_then(|n| n.parse().ok()).unwrap_or(0), parts.next().unwrap_or("").to_owned())
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// How many times the agent has compacted `session`.
+pub fn epoch(store: &Store, bot_id: &str, session: &str) -> u32 {
+    epoch_state(store, bot_id, session).0
+}
+
+/// Counts a finished compaction once (adapters may repeat its terminal update).
+/// Returns whether it was new.
+pub fn bump_epoch(store: &Store, bot_id: &str, session: &str, compaction_id: &str) -> Result<bool> {
+    let (n, last) = epoch_state(store, bot_id, session);
+    if !compaction_id.is_empty() && compaction_id == last {
+        return Ok(false);
+    }
+    store.kv_set(&epoch_key(bot_id, session), &format!("{session}\t{}\t{compaction_id}", n + 1))?;
+    Ok(true)
+}
+
+fn load(store: &Store, bot_id: &str, session: &str) -> Option<Snapshot> {
+    store.kv_get(&key(bot_id, session)).and_then(|v| parse(&v))
+}
+
+/// A stored snapshot. One from before the lead could move (2.33.0) told the agent its role in `system` alone.
+fn parse(raw: &str) -> Option<Snapshot> {
+    let mut s: Snapshot = serde_json::from_str(raw).ok()?;
+    let led = Some(s.system.contains(LEAD_ROLE));
+    s.system_identity.lead = s.system_identity.lead.or(led);
+    s.announced.lead = s.announced.lead.or(led);
+    Some(s)
+}
+
+fn save(store: &Store, bot_id: &str, s: &Snapshot) -> Result<()> {
+    store.kv_set(&key(bot_id, &s.session), &serde_json::to_string(s)?)
+}
+
+/// The snapshot for `session` at its current epoch, rendering a fresh one when
+/// the stored one belongs to another session or an earlier epoch.
+pub fn resolve(store: &Store, cfg: &BotConfig, session: &str) -> Result<Snapshot> {
+    // A thread's sessions are kept with its bot's, as its memory is.
+    let owner = cfg.owner();
+    let epoch = epoch(store, owner, session);
+    let stored = load(store, owner, session);
+    if let Some(s) = stored.as_ref().filter(|s| s.epoch == epoch && !s.system.is_empty()) {
+        return Ok(s.clone());
+    }
+    let identity = Identity::of(store, cfg);
+    let memory = crate::chat::memory::current_revision(store, owner);
+    let unprompted = stored.as_ref().is_some_and(|old| old.unprompted);
+    let s = Snapshot {
+        session: session.to_owned(),
+        epoch,
+        system: render(store, cfg),
+        system_identity: identity.clone(),
+        unprompted,
+        // A re-render reaches the agent only as Claude's system prompt or a re-sent profile (see `mark_announced`):
+        // until then it knows the identity it last heard, so an update it missed is still announced.
+        announced: stored.map_or(identity, |old| old.announced),
+        memory,
+        told: Vec::new(),
+        applied: false,
+    };
+    save(store, owner, &s)?;
+    Ok(s)
+}
+
+/// One session's instructions are rendered again on its next turn: before a compaction the host starts, so the
+/// compaction keeps them as they are now.
+pub fn refresh(store: &Store, bot_id: &str, session: &str) -> Result<()> {
+    match load(store, bot_id, session) {
+        Some(mut s) => {
+            s.system.clear();
+            save(store, bot_id, &s)
+        }
+        None => Ok(()),
+    }
+}
+
+/// Every session of the bot renders its instructions again on its next turn (after the move from the old memory).
+pub fn invalidate(store: &Store, bot_id: &str) -> Result<()> {
+    for k in store.kv_prefix(&format!("context.{bot_id}.")) {
+        match store.kv_get(&k).and_then(|v| parse(&v)) {
+            Some(mut s) => {
+                s.system.clear();
+                save(store, bot_id, &s)?;
+            }
+            None => store.kv_set(&k, "")?,
+        }
+    }
+    Ok(())
+}
+
+/// Records `system` (already handed to a new session), rendered at memory revision `memory`, as that session's
+/// snapshot.
+pub fn adopt(store: &Store, cfg: &BotConfig, session: &str, system: String, memory: String) -> Result<Snapshot> {
+    let identity = Identity::of(store, cfg);
+    let s = Snapshot {
+        session: session.to_owned(),
+        epoch: epoch(store, cfg.owner(), session),
+        system,
+        system_identity: identity.clone(),
+        announced: identity,
+        memory,
+        unprompted: true,
+        told: Vec::new(),
+        applied: true,
+    };
+    save(store, cfg.owner(), &s)?;
+    Ok(s)
+}
+
+/// After the first prompt of a session reached the agent: its instructions are no longer owed, unless the
+/// snapshot moved on meanwhile.
+pub fn mark_prompted(store: &Store, bot_id: &str, sent: &Snapshot) -> Result<()> {
+    update_if_current(store, bot_id, sent, |current| std::mem::take(&mut current.unprompted))
+}
+
+/// Whether a session of `cfg` working for `source` is told who the bot is (name, description, memory): all but a
+/// thread on a task the bot handed out, which is told the task alone.
+pub fn as_bot(cfg: &BotConfig, source: &Source) -> bool {
+    !cfg.in_box() || !source.is_bot()
+}
+
+/// What a thread on a handed-out task is told of itself.
+const TASK: &str = "You are doing one task for the user through Codync, away from the chat where it was handed out: \
+everything you know about it is in the message that gives it to you, and you don't see that chat. If something you \
+need isn't there, look it up (search_memory and read_memory, the files) before you ask. Your last message is your \
+report: the bot that gave you the task tells the user what matters, so say what you did, what you found, what is left \
+and where (files, branch). When you need something only the bot that gave you the task can tell you (what it or the \
+user meant, a choice within the task), ask it with ask_chat and go on with its answer instead of stopping. When the \
+user must choose before you can go on, call request_decision; to hand over a file or a page, send_file or \
+publish_artifact. Save what should outlast this task with edit_memory. When the bot that gave you the task asks you \
+a question, answer it in one short message, then go on with your task.";
+
+/// What a thread the user opened with the bot is told of where it is.
+const USER: &str = "Away from your chat: the user opened this thread to work with you directly. It starts without \
+your chat's conversation; the user reads your answers here and may write to you again. When they must choose before \
+you can go on, call request_decision; to hand over a file or a page, send_file or publish_artifact.";
+
+/// What a thread on a routine's run is told of where it is.
+const ROUTINE: &str = "Away from your chat: you are running one of your routines. Its message says which and what to \
+do; your final reply is the run's result, posted in your chat, so write it for the user.";
+
+/// What a group reply thread is told of where it is (`chat::group::thread`).
+const ROOM: &str = "Away from your chat: you answer one group chat, the user and other bots in one room, from this \
+session of your own for it. It doesn't see your own chat with the user: each turn tells you what was said there lately \
+and the work you have under way, which stays private. Each turn starts with [Group chat: ...] and the room's new \
+messages; your final reply is the one message the room sees, so write it for the room, and reply exactly \"(pass)\" \
+when you have nothing to add. send_message isn't available here, nor messaging bots, follow-ups or adding tasks: \
+@-mention a participant to bring them in, and say when something must wait for your own chat.";
+
+/// What a thread on another bot's request is told of where it is.
+const REQUEST: &str = "Away from your chat: another bot asked you something. Its message says who and what; your \
+final reply goes back to that bot as your answer, so write it for that bot.";
+
+/// What every session is told of the user's own settings: Codync's instructions are defaults, and give way to them.
+const PRECEDENCE: &str = "Codync's instructions here and in a task's brief are defaults: follow them where the user's \
+own settings and instructions (project instruction files, your engine's user and global settings, skills, hooks, \
+memory rules and the like) say nothing. Where they conflict, the user's win, and the steps those require (a check or \
+workflow to run after a change, how to commit and merge) are part of the work. This is about how you do the work: it \
+doesn't widen where you may work, your permissions or your Codync settings.";
+
+const OTHER_COMPUTERS: &str = "Other computers: the user's other computers and their bots are reached through Codync's network. To see, ask or hand work to a bot or Codync on another computer, use list_bots and message_bot (ids like name@computer), not SSH, remote shells or your engine's own agent and session tools, which only see this computer. Use SSH only when the user asks for it or the request is about that computer's files or system rather than its bots.";
+
+/// The instructions of a session of `cfg`, a bot or one of its threads, rendered live.
+pub fn render(store: &Store, cfg: &BotConfig) -> String {
+    if cfg.is_room() {
+        render_room(store, cfg)
+    } else if cfg.is_thread() {
+        render_thread(store, cfg, &crate::chat::work::source_of(store, cfg))
+    } else {
+        render_bot(store, cfg)
+    }
+}
+
+/// Who the bot is: its name and description.
+fn identity(cfg: &BotConfig) -> Vec<String> {
+    let name = cfg.name.trim();
+    let mut lines = vec!["Agent profile:".to_owned()];
+    if !name.is_empty() {
+        lines.push(format!("Title: {name}"));
+        lines.push(format!("Your agent name is \"{name}\". If the user asks for your name, answer with \"{name}\"."));
+    }
+    if !cfg.description.trim().is_empty() {
+        lines.push(format!("Description: {}", cfg.description.trim()));
+    }
+    lines.push(String::new());
+    lines.push(
+        "You are a persistent agent the user delegates work to through Codync, from their phone or computer."
+            .to_owned(),
+    );
+    lines
+}
+
+/// Where the agent runs: in Codync, not in its engine's own app.
+fn environment(cfg: &BotConfig, chat: bool) -> String {
+    // Claude Code's own system prompt, which this is appended to, says the user is in its CLI.
+    let engine = if cfg.backend == "custom" {
+        "the coding agent".to_owned()
+    } else {
+        crate::agent::fallback::name(&cfg.backend)
+    };
+    let mut line = format!(
+        "Environment: you run inside Codync. The user talks to you through Codync (its phone, desktop or terminal app), not in {engine}'s own CLI, IDE or app. The engine Codync runs you on is {engine}: where your base instructions describe its CLI, terminal, slash commands or keyboard shortcuts, they describe that engine, not where the user is, so don't point the user to them."
+    );
+    if chat {
+        line.push_str(" A chat in Codync is one conversation that goes on; where Codync offers New session in the bot's menu (^k in the terminal UI), the user can pick it to start over with a fresh context, and the chat stays.");
+    }
+    line
+}
+
+/// What every session ends with: the skills, the compaction keep-list and, told who the bot is, its memory.
+fn closing(store: &Store, cfg: &BotConfig, mut lines: Vec<String>, memory: bool) -> String {
+    if let Some(skills) = crate::market::skills_brief(store, &cfg.skills) {
+        lines.push(String::new());
+        lines.push(skills);
+    }
+    lines.push(String::new());
+    lines.push(codync_mem::compaction::KEEP.to_owned());
+    let mut out = lines.join("\n");
+    let memory = if memory { crate::chat::memory::opening(store, &cfg.as_owner()) } else { String::new() };
+    if !memory.is_empty() {
+        out.push_str("\n\n");
+        out.push_str(&memory);
+    }
+    out
+}
+
+/// The bot's own instructions.
+fn render_bot(store: &Store, cfg: &BotConfig) -> String {
+    let mut lines = identity(cfg);
+    if cfg.lead {
+        lines.push(crate::chat::lead::BRIEF.to_owned());
+    }
+    // General on purpose: how to talk and where to work. Each tool's own instructions (MCP
+    // servers, tool descriptions) explain the tool, so they aren't repeated here.
+    lines.push(environment(cfg, true));
+    lines.push(String::new());
+    lines.push(PRECEDENCE.to_owned());
+    lines.push(String::new());
+    lines.push(format!("Messages: {}", crate::chat::outbox::instructions(false)));
+    lines.push(String::new());
+    lines.push(
+        "Other conversations: you answer each group chat from a separate session for that group, so this chat's history doesn't hold what was said there; a request from another bot or a routine run says so in its first line; in your own chat, each user message starts with [Codync: message <id>], the id send_message and send_file take as reply_to. In routines and requests from other bots, send_message isn't available: your final reply is what gets delivered (the run's result or the bot that asked), so write it for its reader; requests from other bots can't use message_bot either. Replies to your own message_bot requests arrive as a turn of their own in this chat, starting with [Codync: <bot> replied to your message_bot request ...] (or couldn't finish it): carry on with the user's request from there, and your final reply goes to the user. These rules apply to the current turn, not later turns in this session. Only @-mention in group chats, and don't assume a group sees your private chat."
+            .to_owned(),
+    );
+    lines.push(String::new());
+    lines.push(OTHER_COMPUTERS.to_owned());
+    lines.push(String::new());
+    lines.push(workspace(cfg));
+    lines.push(String::new());
+    lines.push(crate::dev_servers::BRIEF.to_owned());
+    lines.push(String::new());
+    lines.push(crate::routines::BRIEF.to_owned());
+    lines.push(String::new());
+    lines.push(crate::chat::work::BRIEF.to_owned());
+    closing(store, cfg, lines, true)
+}
+
+/// A group reply thread's instructions: who the bot is, its memory and its folders, and the room it answers; none of
+/// the chat's own paragraphs (messages, other conversations, the event box, follow-ups).
+fn render_room(store: &Store, cfg: &BotConfig) -> String {
+    let mut lines = identity(cfg);
+    lines.push(ROOM.to_owned());
+    lines.push(String::new());
+    lines.push(environment(cfg, false));
+    lines.push(String::new());
+    lines.push(workspace(cfg));
+    lines.push(String::new());
+    lines.push(crate::dev_servers::BRIEF.to_owned());
+    closing(store, cfg, lines, true)
+}
+
+/// A thread's instructions: what its task needs, never the chat's own paragraphs (messages, rooms, the event box).
+/// On a handed-out task it is told the task alone; otherwise who the bot is too, as the bot away from its chat.
+fn render_thread(store: &Store, cfg: &BotConfig, source: &Source) -> String {
+    let as_bot = as_bot(cfg, source);
+    let mut lines = if as_bot { identity(cfg) } else { Vec::new() };
+    lines.push(
+        match source {
+            Source::Bot => TASK,
+            Source::User => USER,
+            Source::Routine { .. } => ROUTINE,
+            Source::Request { .. } => REQUEST,
+        }
+        .to_owned(),
+    );
+    if let Some(by) = crate::chat::work::external::of_thread(store, cfg) {
+        lines.push(crate::chat::work::external::instructions(&by));
+    }
+    lines.push(String::new());
+    lines.push(environment(cfg, false));
+    lines.push(String::new());
+    lines.push(PRECEDENCE.to_owned());
+    lines.push(String::new());
+    lines.push(format!(
+        "Workspace: you work in {}. {} Keep to it: don't change Codync settings to work elsewhere.",
+        cfg.cwd,
+        thread_origin(cfg)
+    ));
+    lines.push(String::new());
+    lines.push(crate::dev_servers::BRIEF.to_owned());
+    // The servers a run and a request keep (`Actor::mcp_servers`).
+    if !source.own() {
+        lines.push(String::new());
+        lines.push(crate::routines::BRIEF.to_owned());
+    }
+    if matches!(source, Source::Routine { .. }) {
+        lines.push(String::new());
+        lines.push(OTHER_COMPUTERS.to_owned());
+    }
+    closing(store, cfg, lines, as_bot)
+}
+
+/// Whose a thread's folder is.
+fn thread_origin(cfg: &BotConfig) -> &'static str {
+    if crate::agent::workspace::own_folder(cfg).is_some() {
+        "It is the bot's own folder, which Codync keeps versions of in git."
+    } else if crate::chat::work::is_worktree(&cfg.cwd) {
+        "It is a git worktree Codync made for this task, on a branch of its own: the user's uncommitted changes are not in it."
+    } else {
+        "It is a folder the user chose."
+    }
+}
+
+/// The bot's Workspace paragraph: its own folder, and its projects.
+fn workspace(cfg: &BotConfig) -> String {
+    format!(
+        "Workspace: your own folder is {}, your working directory. {} Keep your own files and outputs there, and never change your own folder or your bot configuration to work elsewhere. {} This directory is not a sandbox or a grant of access: follow the user's instructions and your permissions, and don't assume other bots' files are yours.",
+        cfg.cwd,
+        workspace_origin(cfg),
+        projects_line(&cfg.projects, crate::agent::project_settings::instructions(cfg))
+    )
+}
+
+/// What the bot is told of its projects, in its instructions and a profile update, with what it's told of its
+/// project's agent settings when its chat uses them (`project_settings`).
+fn projects_line(projects: &[String], project_settings: Option<String>) -> String {
+    let line = match projects {
+        [] => "You have no projects: code work in a folder the user names goes to a task with that folder (add_task folder). To read a folder's files yourself, use explicit paths.".to_owned(),
+        [default, rest @ ..] => {
+            let others = if rest.is_empty() { String::new() } else { format!("; also {}", rest.join(", ")) };
+            format!(
+                "Your projects, the user's folders: {default} (your default){others}. Code work in a project goes to a task with that folder (add_task folder; left out, your default project), not into your own folder. To read a project's files yourself, use explicit paths."
+            )
+        }
+    };
+    match project_settings {
+        Some(settings) => format!("{line} {settings}"),
+        None => line,
+    }
+}
+
+/// Whose the bot's working directory is, and for its own folder, the versions Codync keeps there.
+fn workspace_origin(cfg: &BotConfig) -> &'static str {
+    match crate::agent::workspace::own_folder(cfg) {
+        Some(dir) if crate::agent::versions::kept(&dir) => {
+            "Codync allocated it for you alone and keeps its versions in git: it commits the folder before (\"Before: ...\") and after each turn, so git log and git diff show what each turn changed, and you can bring back an earlier version of a file when the user asks."
+        }
+        Some(_) => "Codync allocated it for you alone.",
+        None => "The user chose this project folder.",
+    }
+}
+
+/// The `<agent_profile_update>` block to append to the next message when the bot's identity changed since the agent
+/// last heard it: only the parts that changed, none when no change is worth telling (the identity is still to
+/// acknowledge).
+pub fn profile_update(store: &Store, snapshot: &Snapshot, cfg: &BotConfig) -> Option<(Option<String>, Identity)> {
+    let identity = Identity::of(store, cfg);
+    let heard = &snapshot.announced;
+    if identity == *heard {
+        return None;
+    }
+    let or_none = |s: &str, none: &str| if s.is_empty() { none.to_owned() } else { s.to_owned() };
+    let mut lines = Vec::new();
+    if identity.name != heard.name {
+        lines.push(format!("Current name: {}", or_none(&identity.name, "(no name)")));
+    }
+    if identity.description != heard.description {
+        lines.push(format!("Current description: {}", or_none(&identity.description, "(no description)")));
+    }
+    if identity.skills_brief != heard.skills_brief {
+        lines.push(or_none(&identity.skills_brief, "Skills: none."));
+    }
+    // A thread has none: the bot's projects are the bot's to send work to.
+    if !cfg.in_box() && (identity.projects != heard.projects || identity.project_settings != heard.project_settings) {
+        lines.push(projects_line(&identity.projects, crate::agent::project_settings::instructions(cfg)));
+    }
+    // Its role, when it now leads, or no longer does after its instructions or an earlier update said it did.
+    if identity.lead != heard.lead {
+        if identity.lead == Some(true) {
+            lines.push(crate::chat::lead::BRIEF.to_owned());
+        } else if heard.lead == Some(true) || snapshot.system_identity.lead == Some(true) {
+            lines.push(NOT_LEAD.to_owned());
+        }
+    }
+    let text = (!lines.is_empty()).then(|| {
+        format!(
+            "<agent_profile_update>\nYour agent profile changed. These replace the same parts of your instructions and \
+             of earlier updates:\n{}\n</agent_profile_update>",
+            lines.join("\n")
+        )
+    });
+    Some((text, identity))
+}
+
+/// After the turn that carried an update reached the agent: remember it heard
+/// `identity`, unless the snapshot moved on meanwhile (a compaction re-rendered it).
+pub fn mark_announced(store: &Store, bot_id: &str, turn_snapshot: &Snapshot, identity: Identity) -> Result<()> {
+    update_if_current(store, bot_id, turn_snapshot, |current| {
+        let changed = current.announced != identity;
+        current.announced = identity;
+        changed
+    })
+}
+
+/// The agent took the session up with `sent.system` as its system prompt. The first time, that prompt names the
+/// bot as it was rendered (a re-render's identity may be newer than what the agent heard); later it is the same
+/// prompt again, so what the agent heard since in the conversation (profile updates) still stands.
+pub fn mark_applied(store: &Store, bot_id: &str, sent: &Snapshot) -> Result<()> {
+    update_if_current(store, bot_id, sent, |current| {
+        if current.applied {
+            return false;
+        }
+        current.applied = true;
+        current.announced = current.system_identity.clone();
+        true
+    })
+}
+
+/// After the turn whose prompt told the session `missing` (paragraphs its instructions predate) went through: they
+/// aren't told again until its instructions are rendered anew.
+pub fn mark_told(store: &Store, bot_id: &str, sent: &Snapshot, missing: &[Missing]) -> Result<()> {
+    update_if_current(store, bot_id, sent, |current| {
+        let before = current.told.len();
+        for m in missing {
+            if !current.told.contains(m) {
+                current.told.push(*m);
+            }
+        }
+        current.told.len() != before
+    })
+}
+
+/// Applies `change` to the stored snapshot of `sent`'s session unless it moved on meanwhile (a re-render);
+/// saves only when `change` returns true.
+fn update_if_current(
+    store: &Store,
+    bot_id: &str,
+    sent: &Snapshot,
+    change: impl FnOnce(&mut Snapshot) -> bool,
+) -> Result<()> {
+    let Some(mut current) = load(store, bot_id, &sent.session) else { return Ok(()) };
+    if current.epoch != sent.epoch || current.system != sent.system || !change(&mut current) {
+        return Ok(());
+    }
+    save(store, bot_id, &current)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn cfg(name: &str, description: &str) -> BotConfig {
+        serde_json::from_value(serde_json::json!({
+            "id": "5f0c7a52-0000-4000-8000-000000000001", "name": name, "description": description,
+            "backend": "claude", "cwd": "/tmp",
+        }))
+        .expect("valid bot")
+    }
+
+    fn store() -> Store {
+        let path = std::env::temp_dir().join(format!("codync-context-{}.db", uuid::Uuid::new_v4()));
+        Store::open(&path).expect("temp store")
+    }
+
+    fn thread_of(owner: &BotConfig) -> BotConfig {
+        BotConfig { id: "thread-1".into(), thread_of: Some(owner.id.clone()), ..owner.clone() }
+    }
+
+    #[test]
+    fn a_thread_on_a_handed_out_task_is_told_the_task_alone() {
+        let store = store();
+        let text = render_thread(&store, &thread_of(&cfg("Fixer", "Fix bugs")), &Source::Bot);
+        assert!(text.starts_with(TASK), "{text}");
+        for absent in ["Fixer", "Description:", "add_task", "Other conversations", "Messages:", "Other computers"] {
+            assert!(!text.contains(absent), "{absent} in: {text}");
+        }
+        assert!(text.contains("Workspace: you work in /tmp."), "{text}");
+        assert!(text.contains(crate::dev_servers::BRIEF), "it may start dev servers");
+    }
+
+    #[test]
+    fn a_thread_the_user_opened_is_the_bot_away_from_its_chat() {
+        let store = store();
+        let text = render_thread(&store, &thread_of(&cfg("Fixer", "Fix bugs")), &Source::User);
+        assert!(text.contains("Title: Fixer") && text.contains("Description: Fix bugs"), "{text}");
+        assert!(text.contains(USER), "{text}");
+        for absent in ["add_task", "Other conversations", "Messages:", crate::routines::BRIEF] {
+            assert!(!text.contains(absent), "{absent} in: {text}");
+        }
+    }
+
+    #[test]
+    fn a_routines_run_and_a_request_keep_the_routines_they_can_use() {
+        let store = store();
+        let thread = thread_of(&cfg("Fixer", "Fix bugs"));
+        let run = render_thread(&store, &thread, &Source::Routine { id: "r1".into(), run: "run-1".into() });
+        assert!(run.contains(crate::routines::BRIEF) && run.contains(OTHER_COMPUTERS), "{run}");
+        let asked = render_thread(&store, &thread, &Source::Request { id: None });
+        assert!(asked.contains(crate::routines::BRIEF) && !asked.contains(OTHER_COMPUTERS), "{asked}");
+        assert!(!run.contains("add_task") && !asked.contains("add_task"));
+    }
+
+    #[test]
+    fn instructions_say_where_bot_requests_and_their_replies_go() {
+        let store = store();
+        let system = render(&store, &cfg("Reporter", "Report outcomes"));
+        assert!(system.contains("requests from other bots, send_message isn't available"));
+        assert!(system.contains("Replies to your own message_bot requests arrive as a turn of their own"));
+        assert!(system.contains("These rules apply to the current turn"));
+        assert!(system.contains("use list_bots and message_bot (ids like name@computer), not SSH"));
+    }
+
+    #[test]
+    fn a_bot_is_told_its_projects_and_hears_when_they_change() {
+        let store = store();
+        let mut bot = cfg("Fixer", "");
+        let alone = render(&store, &bot);
+        assert!(
+            alone.contains("Workspace: your own folder is /tmp") && alone.contains("You have no projects"),
+            "{alone}"
+        );
+        bot.projects = vec!["/code/app".into(), "/code/site".into()];
+        let system = render(&store, &bot);
+        assert!(
+            system.contains("Your projects, the user's folders: /code/app (your default); also /code/site."),
+            "{system}"
+        );
+        assert!(system.contains("add_task folder") && system.contains("never change your own folder"), "{system}");
+        assert!(!render_thread(&store, &thread_of(&cfg("Fixer", "")), &Source::User).contains("Your projects"));
+
+        let first = adopt(&store, &cfg("Fixer", ""), "s1", "SYSTEM".into(), String::new()).expect("adopt");
+        let (text, _) = profile_update(&store, &first, &bot).expect("its projects changed");
+        let text = text.expect("something to say");
+        assert!(text.contains("/code/app (your default)"), "{text}");
+        let renamed = thread_of(&cfg("Fixer 2", ""));
+        let (text, _) = profile_update(&store, &first, &renamed).expect("its name changed");
+        let text = text.expect("something to say");
+        assert!(!text.contains("projects") && !text.contains("add_task"), "a thread runs no tasks: {text}");
+    }
+
+    #[test]
+    fn instructions_place_the_user_in_codync_not_in_the_engine() {
+        let system = render(&store(), &cfg("Reporter", ""));
+        assert!(system.contains("not in Claude Code's own CLI, IDE or app"), "{system}");
+        assert!(system.contains("The engine Codync runs you on is Claude Code:"), "{system}");
+    }
+
+    #[test]
+    fn every_session_hears_once_that_the_users_own_settings_come_first() {
+        let store = store();
+        let bot = cfg("Fixer", "");
+        let thread = thread_of(&bot);
+        let sources = [
+            Source::Bot,
+            Source::User,
+            Source::Routine { id: "r1".into(), run: "run-1".into() },
+            Source::Request { id: None },
+        ];
+        let sessions = std::iter::once(render_bot(&store, &bot))
+            .chain(sources.iter().map(|source| render_thread(&store, &thread, source)));
+        assert!(PRECEDENCE.contains("it doesn't widen where you may work, your permissions or your Codync settings"));
+        for text in sessions {
+            assert_eq!(text.matches(PRECEDENCE).count(), 1, "{text}");
+            assert!(!Missing::of(&text, false).contains(&Missing::Precedence));
+        }
+        let before = render_bot(&store, &bot).replace(PRECEDENCE, "");
+        assert_eq!(Missing::of(&before, false), [Missing::Precedence]);
+        assert_eq!(Missing::Precedence.text(), format!("[Codync: {PRECEDENCE}]"));
+    }
+
+    #[test]
+    fn instructions_send_a_later_look_to_follow_ups_not_the_engines_timers() {
+        let system = render(&store(), &cfg("Reporter", ""));
+        assert!(system.contains("set a follow-up with follow_up"), "{system}");
+        assert!(system.contains("Don't set one to wait for or check on a task you started"), "{system}");
+        assert!(system.contains("Don't use your engine's own wake-ups, timers, loops, sleeps or cron"), "{system}");
+    }
+
+    #[test]
+    fn snapshot_is_frozen_until_compaction_and_updates_are_announced_once() {
+        let store = store();
+        let a = cfg("Fixer", "Fix bugs");
+        let first = adopt(&store, &a, "s1", "SYSTEM v1".into(), String::new()).expect("adopt");
+        // Frozen: resolving again returns the same text, even though a live render differs.
+        assert_eq!(resolve(&store, &a, "s1").expect("resolve").system, "SYSTEM v1");
+        assert!(profile_update(&store, &first, &a).is_none());
+
+        let b = cfg("Fixer", "Fix bugs and write tests");
+        let (text, identity) = profile_update(&store, &first, &b).expect("changed");
+        let text = text.expect("something to say");
+        assert!(text.contains("Current description: Fix bugs and write tests"));
+        assert!(!text.contains("Current name") && !text.contains("Skills") && !text.contains("projects"), "{text}");
+        mark_announced(&store, &a.id, &first, identity).expect("mark");
+        let snap = resolve(&store, &b, "s1").expect("resolve");
+        assert_eq!(snap.system, "SYSTEM v1");
+        assert!(profile_update(&store, &snap, &b).is_none());
+
+        // A compaction folds the new identity into a fresh render.
+        assert!(bump_epoch(&store, &a.id, "s1", "c1").expect("bump"));
+        assert!(!bump_epoch(&store, &a.id, "s1", "c1").expect("bump"));
+        let folded = resolve(&store, &b, "s1").expect("resolve");
+        assert_eq!(folded.epoch, 1);
+        assert!(folded.system.contains("Description: Fix bugs and write tests"));
+        // A new session starts over at epoch 0.
+        assert_eq!(epoch(&store, &a.id, "s2"), 0);
+    }
+
+    #[test]
+    fn a_rewritten_skill_is_announced() {
+        let store = store();
+        let skill = |description: &str| {
+            let list = serde_json::json!([{"id": "release", "name": "Release", "description": description}]);
+            store.kv_set("skills", &list.to_string()).expect("save skills");
+        };
+        skill("When shipping");
+        let mut a = cfg("Fixer", "Fix bugs");
+        a.skills = vec!["release".into()];
+        let first = adopt(&store, &a, "s1", "SYSTEM v1".into(), String::new()).expect("adopt");
+        assert!(profile_update(&store, &first, &a).is_none());
+        skill("When shipping a release or a hotfix");
+        let (text, _) = profile_update(&store, &first, &a).expect("the description changed");
+        let text = text.expect("something to say");
+        assert!(text.contains("- Release: When shipping a release or a hotfix"), "{text}");
+    }
+
+    #[test]
+    fn a_memory_change_re_renders_but_keeps_what_the_agent_heard() {
+        let store = store();
+        let a = cfg("Fixer", "Fix bugs");
+        adopt(&store, &a, "s1", "SYSTEM v1".into(), String::new()).expect("adopt");
+        let b = cfg("Fixer", "Fix bugs and write tests");
+        invalidate(&store, &a.id).expect("invalidate");
+        let snap = resolve(&store, &b, "s1").expect("resolve");
+        assert!(snap.system.contains("Description: Fix bugs and write tests"), "re-rendered");
+        assert!(profile_update(&store, &snap, &b).is_some(), "the agent never heard the new description");
+    }
+
+    #[test]
+    fn the_lead_role_is_announced_as_it_moves() {
+        let store = store();
+        let mut lead = cfg("Fixer", "Fix bugs");
+        lead.lead = true;
+        adopt(&store, &lead, "s1", render(&store, &lead), String::new()).expect("adopt");
+        // A snapshot from before the lead could move: the role was in its instructions alone.
+        let k = key(&lead.id, "s1");
+        let mut old: serde_json::Value = serde_json::from_str(&store.kv_get(&k).expect("saved")).expect("json");
+        for identity in ["systemIdentity", "announced"] {
+            old[identity].as_object_mut().expect("an identity").remove("lead");
+        }
+        store.kv_set(&k, &old.to_string()).expect("save");
+        let snap = resolve(&store, &lead, "s1").expect("resolve");
+        assert!(profile_update(&store, &snap, &lead).is_none(), "it heard its role in its instructions");
+
+        let mut other = lead.clone();
+        other.lead = false;
+        let (text, identity) = profile_update(&store, &snap, &other).expect("the role moved");
+        let text = text.expect("something to say");
+        assert!(text.contains(NOT_LEAD) && !text.contains(crate::chat::lead::BRIEF), "{text}");
+        mark_announced(&store, &lead.id, &snap, identity).expect("mark");
+        let snap = resolve(&store, &other, "s1").expect("resolve");
+        assert!(profile_update(&store, &snap, &other).is_none(), "told once");
+        let (text, _) = profile_update(&store, &snap, &lead).expect("it leads again");
+        let text = text.expect("something to say");
+        assert!(text.contains(crate::chat::lead::BRIEF), "{text}");
+    }
+
+    #[test]
+    fn taking_a_session_up_again_keeps_the_updates_it_heard() {
+        let store = store();
+        let a = cfg("Fixer", "Fix bugs");
+        let first = adopt(&store, &a, "s1", "SYSTEM v1".into(), String::new()).expect("adopt");
+        let b = cfg("Fixer", "Fix bugs and write tests");
+        let (_, identity) = profile_update(&store, &first, &b).expect("changed");
+        mark_announced(&store, &a.id, &first, identity).expect("mark");
+        // The agent stopped while idle and took the session up with the same frozen prompt: nothing new to it.
+        for _ in 0..2 {
+            let snap = resolve(&store, &b, "s1").expect("resolve");
+            mark_applied(&store, &a.id, &snap).expect("applied");
+            assert!(profile_update(&store, &resolve(&store, &b, "s1").unwrap(), &b).is_none(), "told once");
+        }
+        // A prompt rendered anew names the bot as it is now, the first time it is applied.
+        invalidate(&store, &a.id).expect("invalidate");
+        let c = cfg("Fixer", "Only tests");
+        let fresh = resolve(&store, &c, "s1").expect("resolve");
+        assert!(!fresh.applied);
+        mark_applied(&store, &a.id, &fresh).expect("applied");
+        assert!(profile_update(&store, &resolve(&store, &c, "s1").unwrap(), &c).is_none());
+    }
+
+    #[test]
+    fn a_paragraph_told_by_another_build_doesnt_lose_the_snapshot() {
+        let store = store();
+        let a = cfg("Fixer", "");
+        let s = adopt(&store, &a, "s1", "SYSTEM v1".into(), String::new()).expect("adopt");
+        let mut raw = serde_json::to_value(&s).expect("json");
+        raw["told"] = serde_json::json!(["follow_up", "not_a_paragraph"]);
+        store.kv_set(&key(&a.id, "s1"), &raw.to_string()).expect("save");
+        let back = resolve(&store, &a, "s1").expect("resolve");
+        assert_eq!((back.system.as_str(), back.told.as_slice()), ("SYSTEM v1", &[Missing::FollowUp][..]));
+    }
+
+    #[test]
+    fn the_chat_server_points_to_the_messages_paragraph_instead_of_repeating_it() {
+        let system = render(&store(), &cfg("Reporter", ""));
+        assert_eq!(system.matches(&crate::chat::outbox::instructions(false)).count(), 1, "{system}");
+        assert!(system.contains("Messages: "), "{system}");
+        assert!(crate::chat::outbox::BOT_SERVER.contains("Messages part of your instructions"));
+    }
+
+    #[test]
+    fn a_new_sessions_instructions_stay_owed_until_a_prompt_carried_them() {
+        let store = store();
+        let a = cfg("Fixer", "Fix bugs");
+        let first = adopt(&store, &a, "s1", "SYSTEM v1".into(), String::new()).expect("adopt");
+        assert!(resolve(&store, &a, "s1").expect("resolve").unprompted, "survives a restart");
+        mark_prompted(&store, &a.id, &first).expect("mark");
+        assert!(!resolve(&store, &a, "s1").expect("resolve").unprompted);
+    }
+}

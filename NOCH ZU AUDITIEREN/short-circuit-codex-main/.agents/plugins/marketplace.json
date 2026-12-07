@@ -1,0 +1,20 @@
+{
+  "name": "short-circuit",
+  "interface": {
+    "displayName": "Short Circuit"
+  },
+  "plugins": [
+    {
+      "name": "short-circuit-codex",
+      "source": {
+        "source": "local",
+        "path": "./plugins/short-circuit-codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

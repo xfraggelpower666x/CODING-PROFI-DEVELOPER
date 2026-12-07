@@ -1,0 +1,469 @@
+name: Root action smoke
+
+on:
+  push:
+    branches:
+      - main
+      - "codex/pyg-mp-*"
+      - "agent/pygate-*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clean-consumer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: pass-default
+            fixture: pass
+            repair: false
+            render-summary: true
+            changed-files-input: false
+            assert-unchanged: true
+            fail-on-error: true
+            expected-outcome: success
+            expected-strategy: parent-diff
+            expected-gate-status: pass
+            expected-status: pass
+            expected-repair-status: skipped
+          - case: fail-default
+            render-annotations: true
+            fixture: fail
+            repair: false
+            changed-files-input: false
+            assert-unchanged: true
+            fail-on-error: true
+            expected-outcome: failure
+            expected-strategy: parent-diff
+            expected-gate-status: fail
+            expected-status: fail
+            expected-repair-status: skipped
+          - case: fail-observation
+            fixture: fail
+            repair: false
+            changed-files-input: false
+            assert-unchanged: true
+            fail-on-error: false
+            expected-outcome: success
+            expected-strategy: parent-diff
+            expected-gate-status: fail
+            expected-status: fail
+            expected-repair-status: skipped
+          - case: repair-success
+            fixture: repair
+            repair: true
+            changed-files-input: false
+            assert-unchanged: false
+            fail-on-error: true
+            expected-outcome: success
+            expected-strategy: parent-diff
+            expected-gate-status: fail
+            expected-status: pass
+            expected-repair-status: pass
+          - case: repair-escalation
+            fixture: fail
+            repair: true
+            changed-files-input: false
+            assert-unchanged: false
+            fail-on-error: true
+            expected-outcome: failure
+            expected-strategy: parent-diff
+            expected-gate-status: fail
+            expected-status: escalated
+            expected-repair-status: escalated
+          - case: changed-files-input
+            fixture: pass
+            repair: false
+            changed-files-input: true
+            assert-unchanged: true
+            fail-on-error: true
+            expected-outcome: success
+            expected-strategy: caller-supplied
+            expected-gate-status: pass
+            expected-status: pass
+            expected-repair-status: skipped
+          - case: canary-no-pytest
+            fixture: pass
+            repair: false
+            changed-files-input: false
+            remove-test-deps: true
+            assert-unchanged: true
+            fail-on-error: true
+            expected-outcome: success
+            expected-strategy: parent-diff
+            expected-gate-status: pass
+            expected-status: pass
+            expected-repair-status: skipped
+            expected-dependency-status: not-required
+            expected-dependency-classification: canary-does-not-run-tests
+          - case: full-success
+            fixture: pass
+            mode: full
+            repair: false
+            changed-files-input: false
+            preinstall-test-deps: true
+            assert-unchanged: true
+            fail-on-error: true
+            expected-outcome: success
+            expected-strategy: parent-diff
+            expected-gate-status: pass
+            expected-status: pass
+            expected-repair-status: skipped
+            expected-dependency-status: ready
+            expected-dependency-classification: caller-owned-dependencies
+    steps:
+      - name: Check out the action source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: action-source
+          persist-credentials: false
+
+      - name: Set up caller Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Build a clean consumer workspace
+        shell: bash
+        env:
+          SCENARIO: ${{ matrix.fixture }}
+          CHANGED_FILES_INPUT: ${{ matrix.changed-files-input }}
+          MODE: ${{ matrix.mode || 'canary' }}
+          PREINSTALL_TEST_DEPS: ${{ matrix.preinstall-test-deps || 'false' }}
+          REMOVE_TEST_DEPS: ${{ matrix.remove-test-deps || 'false' }}
+        run: |
+          action_source="$RUNNER_TEMP/pygate-action-source-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          fixture_staging="$(mktemp -d "$RUNNER_TEMP/pygate-action-fixture.XXXXXX")"
+
+          if [[ "$SCENARIO" == "repair" ]]; then
+            cp "$GITHUB_WORKSPACE/action-source/tests/action-fixture/repair-pyproject.toml" "$fixture_staging/pyproject.toml"
+          else
+            cp "$GITHUB_WORKSPACE/action-source/tests/action-fixture/pyproject.toml" "$fixture_staging/"
+          fi
+          cp "$GITHUB_WORKSPACE/action-source/tests/action-fixture/$SCENARIO.py" "$fixture_staging/check.py"
+          if [[ "$MODE" == "full" ]]; then
+            printf 'from check import answer\n\n\ndef test_full_mode_fixture():\n    assert answer() == 42\n' > "$fixture_staging/test_full.py"
+          fi
+          if [[ "$CHANGED_FILES_INPUT" == "true" ]]; then
+            cp "$GITHUB_WORKSPACE/action-source/tests/action-fixture/changed-files.txt" "$fixture_staging/changed-files.txt"
+          fi
+          mv "$GITHUB_WORKSPACE/action-source" "$action_source"
+
+          cp "$fixture_staging/pyproject.toml" "$GITHUB_WORKSPACE/pyproject.toml"
+          git init --quiet "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" config user.name "PyGate smoke"
+          git -C "$GITHUB_WORKSPACE" config user.email "pygate-smoke@example.invalid"
+          git -C "$GITHUB_WORKSPACE" add pyproject.toml
+          git -C "$GITHUB_WORKSPACE" commit --quiet -m "Initialize clean consumer fixture"
+
+          cp "$fixture_staging/check.py" "$GITHUB_WORKSPACE/check.py"
+          if [[ "$MODE" == "full" ]]; then
+            cp "$fixture_staging/test_full.py" "$GITHUB_WORKSPACE/test_full.py"
+          fi
+          if [[ "$CHANGED_FILES_INPUT" == "true" ]]; then
+            cp "$fixture_staging/changed-files.txt" "$GITHUB_WORKSPACE/.pygate-supplied-files.txt"
+          fi
+          git -C "$GITHUB_WORKSPACE" add check.py
+          if [[ "$MODE" == "full" ]]; then
+            git -C "$GITHUB_WORKSPACE" add test_full.py
+          fi
+          git -C "$GITHUB_WORKSPACE" commit --quiet -m "Add $SCENARIO canary"
+
+          if [[ "$PREINSTALL_TEST_DEPS" == "true" ]]; then
+            python -m pip install pytest pytest-json-report
+          fi
+          if [[ "$REMOVE_TEST_DEPS" == "true" ]]; then
+            export PYTHONNOUSERSITE=1
+            echo "PYTHONNOUSERSITE=1" >> "$GITHUB_ENV"
+            python -m pip uninstall --yes pytest pytest-json-report >/dev/null 2>&1 || true
+            if python -c 'import pytest'; then
+              echo 'pytest remained installed after removal' >&2
+              exit 1
+            fi
+            if python -c 'import pytest_jsonreport'; then
+              echo 'pytest-json-report remained installed after removal' >&2
+              exit 1
+            fi
+          fi
+
+          printf '/action-source\n/.pygate/\n/.pygate-changed-files.txt\n/.pygate-supplied-files.txt\n' >> "$GITHUB_WORKSPACE/.git/info/exclude"
+          ln -s "$action_source" "$GITHUB_WORKSPACE/action-source"
+
+      - name: Prove source and consumer separation
+        shell: bash
+        run: |
+          consumer_path="$(realpath "$GITHUB_WORKSPACE")"
+          action_path="$(realpath "$GITHUB_WORKSPACE/action-source")"
+          printf 'Consumer workspace: %s\nAction source: %s\n' "$consumer_path" "$action_path"
+
+          test "$consumer_path" != "$action_path"
+          if [[ "$action_path" == "$consumer_path/"* ]]; then
+            echo "Action source unexpectedly resolves inside the consumer workspace" >&2
+            exit 1
+          fi
+          test -f "$action_path/action.yml"
+          test -z "$(git status --porcelain)"
+
+      - name: Run the checked-out root action with safe defaults
+        id: gate-default
+        if: ${{ !matrix.repair }}
+        continue-on-error: true
+        uses: ./action-source
+        with:
+          mode: ${{ matrix.mode || 'canary' }}
+          python-version: "3.12"
+          fail-on-error: ${{ matrix.fail-on-error }}
+          changed-files: ${{ matrix.changed-files-input && '.pygate-supplied-files.txt' || '' }}
+          artifact-name: pygate-action-${{ matrix.case }}-${{ github.run_attempt }}
+          render-summary: ${{ matrix.render-summary || 'false' }}
+          render-annotations: ${{ matrix.render-annotations || 'false' }}
+
+      - name: Run the checked-out root action with explicit repair opt-in
+        id: gate-repair
+        if: ${{ matrix.repair }}
+        continue-on-error: true
+        uses: ./action-source
+        with:
+          mode: ${{ matrix.mode || 'canary' }}
+          repair: "true"
+          python-version: "3.12"
+          fail-on-error: ${{ matrix.fail-on-error }}
+          changed-files: ${{ matrix.changed-files-input && '.pygate-supplied-files.txt' || '' }}
+          artifact-name: pygate-action-${{ matrix.case }}-${{ github.run_attempt }}
+          render-summary: ${{ matrix.render-summary || 'false' }}
+          render-annotations: ${{ matrix.render-annotations || 'false' }}
+
+      - name: Record and assert the action outcome and declared status
+        if: always()
+        shell: bash
+        env:
+          ACTUAL_OUTCOME: ${{ matrix.repair && steps.gate-repair.outcome || steps.gate-default.outcome }}
+          ACTUAL_STRATEGY: ${{ matrix.repair && steps.gate-repair.outputs.changed-files-strategy || steps.gate-default.outputs.changed-files-strategy }}
+          ACTUAL_GATE_STATUS: ${{ matrix.repair && steps.gate-repair.outputs.gate-status || steps.gate-default.outputs.gate-status }}
+          ACTUAL_STATUS: ${{ matrix.repair && steps.gate-repair.outputs.status || steps.gate-default.outputs.status }}
+          ACTUAL_REPAIR_STATUS: ${{ matrix.repair && steps.gate-repair.outputs.repair-status || steps.gate-default.outputs.repair-status }}
+          ACTUAL_DEPENDENCY_STATUS: ${{ matrix.repair && steps.gate-repair.outputs.full-mode-dependency-status || steps.gate-default.outputs.full-mode-dependency-status }}
+          ACTUAL_DEPENDENCY_CLASSIFICATION: ${{ matrix.repair && steps.gate-repair.outputs.full-mode-dependency-classification || steps.gate-default.outputs.full-mode-dependency-classification }}
+          EXPECTED_OUTCOME: ${{ matrix.expected-outcome }}
+          EXPECTED_STRATEGY: ${{ matrix.expected-strategy }}
+          EXPECTED_GATE_STATUS: ${{ matrix.expected-gate-status }}
+          EXPECTED_STATUS: ${{ matrix.expected-status }}
+          EXPECTED_REPAIR_STATUS: ${{ matrix.expected-repair-status }}
+          EXPECTED_DEPENDENCY_STATUS: ${{ matrix.expected-dependency-status || 'not-required' }}
+          EXPECTED_DEPENDENCY_CLASSIFICATION: ${{ matrix.expected-dependency-classification || 'canary-does-not-run-tests' }}
+        run: |
+          printf 'Expected action outcome: %s\nActual action outcome: %s\nExpected changed-files strategy: %s\nActual changed-files strategy: %s\nExpected gate status: %s\nDeclared gate status: %s\nExpected final status: %s\nDeclared final status: %s\nExpected repair status: %s\nDeclared repair status: %s\nExpected dependency status: %s\nDeclared dependency status: %s\nExpected dependency classification: %s\nDeclared dependency classification: %s\n' \
+            "$EXPECTED_OUTCOME" "$ACTUAL_OUTCOME" "$EXPECTED_STRATEGY" "$ACTUAL_STRATEGY" "$EXPECTED_GATE_STATUS" "$ACTUAL_GATE_STATUS" "$EXPECTED_STATUS" "$ACTUAL_STATUS" "$EXPECTED_REPAIR_STATUS" "$ACTUAL_REPAIR_STATUS" "$EXPECTED_DEPENDENCY_STATUS" "$ACTUAL_DEPENDENCY_STATUS" "$EXPECTED_DEPENDENCY_CLASSIFICATION" "$ACTUAL_DEPENDENCY_CLASSIFICATION" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$ACTUAL_OUTCOME" = "$EXPECTED_OUTCOME"
+          test "$ACTUAL_STRATEGY" = "$EXPECTED_STRATEGY"
+          test "$ACTUAL_GATE_STATUS" = "$EXPECTED_GATE_STATUS"
+          test "$ACTUAL_STATUS" = "$EXPECTED_STATUS"
+          test "$ACTUAL_REPAIR_STATUS" = "$EXPECTED_REPAIR_STATUS"
+          test "$ACTUAL_DEPENDENCY_STATUS" = "$EXPECTED_DEPENDENCY_STATUS"
+          test "$ACTUAL_DEPENDENCY_CLASSIFICATION" = "$EXPECTED_DEPENDENCY_CLASSIFICATION"
+          test -f .pygate/gate-result.json
+          test -f .pygate/failures.json
+          jq -e '.schema == "gate-result/v1" and (.status | IN("pass", "fail", "timeout", "error"))' .pygate/gate-result.json >/dev/null
+          if [[ "${{ matrix.assert-unchanged }}" == "true" ]]; then
+            test -z "$(git status --porcelain --untracked-files=all)"
+            git diff --quiet
+            git diff --cached --quiet
+          fi
+
+  full-mode-missing-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the action source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: action-source
+          persist-credentials: false
+
+      - name: Set up caller Python without test dependencies
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Remove test dependencies for deterministic preflight control
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONNOUSERSITE=1
+          echo "PYTHONNOUSERSITE=1" >> "$GITHUB_ENV"
+          python -m pip uninstall --yes pytest pytest-json-report >/dev/null 2>&1 || true
+          if python -c 'import pytest'; then
+            echo 'pytest remained installed after removal' >&2
+            exit 1
+          fi
+          if python -c 'import pytest_jsonreport'; then
+            echo 'pytest-json-report remained installed after removal' >&2
+            exit 1
+          fi
+
+      - name: Run full mode without caller-installed test dependencies
+        id: full
+        continue-on-error: true
+        uses: ./action-source
+        with:
+          mode: full
+          python-version: "3.12"
+          fail-on-error: "true"
+          artifact-name: pygate-action-full-mode-missing-${{ github.run_attempt }}
+
+      - name: Assert actionable missing-dependency failure
+        if: always()
+        shell: bash
+        env:
+          ACTUAL_OUTCOME: ${{ steps.full.outcome }}
+          ACTUAL_STATUS: ${{ steps.full.outputs.status }}
+          ACTUAL_DEPENDENCY_STATUS: ${{ steps.full.outputs.full-mode-dependency-status }}
+          ACTUAL_DEPENDENCY_CLASSIFICATION: ${{ steps.full.outputs.full-mode-dependency-classification }}
+        run: |
+          set -euo pipefail
+          printf 'Outcome: %s\nFinal status: %s\nDependency status: %s\nDependency classification: %s\n' \
+            "$ACTUAL_OUTCOME" "$ACTUAL_STATUS" "$ACTUAL_DEPENDENCY_STATUS" "$ACTUAL_DEPENDENCY_CLASSIFICATION" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$ACTUAL_OUTCOME" = failure
+          test "$ACTUAL_STATUS" = fail
+          test "$ACTUAL_DEPENDENCY_STATUS" = missing
+          test "$ACTUAL_DEPENDENCY_CLASSIFICATION" = missing-test-dependency
+
+  verify-action-artifacts:
+    if: always()
+    needs: clean-consumer
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        case:
+          - pass-default
+          - fail-default
+          - fail-observation
+          - repair-success
+          - repair-escalation
+          - canary-no-pytest
+          - full-success
+    steps:
+      - name: Download action-owned artifact
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: pygate-action-${{ matrix.case }}-${{ github.run_attempt }}
+          path: artifact
+
+      - name: Assert hidden action evidence is present
+        shell: bash
+        run: |
+          test -f artifact/gate-result.json
+          test -f artifact/failures.json
+          jq -e '.schema == "gate-result/v1"' artifact/gate-result.json >/dev/null
+
+  contract-controls:
+    if: always()
+    needs: clean-consumer
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the action source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: action-source
+          persist-credentials: false
+
+      - name: Assert early input and history controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          action_file=action-source/action.yml
+          validate_line=$(awk '/name: Validate action inputs/{print NR; exit}' "$action_file")
+          setup_line=$(awk '/name: Set up Python/{print NR; exit}' "$action_file")
+          test "$validate_line" -lt "$setup_line"
+          grep -F 'Invalid boolean input' "$action_file"
+          grep -F 'PYGATE_MAX_ATTEMPTS' "$action_file"
+          grep -F 'git ls-files --cached --' "$action_file"
+          grep -F 'parent-diff' "$action_file"
+          grep -F 'first-or-shallow-tracked-files' "$action_file"
+          install_line=$(awk '/name: Install checked-out PyGate action source/{print NR; exit}' "$action_file")
+          preflight_line=$(awk '/name: Preflight full-mode test dependencies/{print NR; exit}' "$action_file")
+          changes_line=$(awk '/name: Detect changed files/{print NR; exit}' "$action_file")
+          test "$install_line" -lt "$preflight_line"
+          test "$preflight_line" -lt "$changes_line"
+          grep -F 'caller-owned-dependencies' "$action_file"
+          grep -F 'pytest_jsonreport' "$action_file"
+          grep -F 'render-summary' "$action_file"
+          grep -F 'name: Render safe job summary' "$action_file"
+          grep -F 'inputs.mode == '\''full'\''' "$action_file"
+          grep -F 'case: full-success' action-source/.github/workflows/action-smoke.yml
+          grep -F 'case: canary-no-pytest' action-source/.github/workflows/action-smoke.yml
+          grep -F 'full-mode-missing-deps:' action-source/.github/workflows/action-smoke.yml
+          if grep -E 'install-command|eval |bash -c' "$action_file"; then
+            echo 'unsupported install-command, eval, or bash -c contract remains' >&2
+            exit 1
+          fi
+          if grep -F 'HEAD~1' "$action_file"; then
+            echo 'invalid HEAD~1 fallback remains' >&2
+            exit 1
+          fi
+          test "$(tr -d '\r\n' < action-source/tests/action-fixture/changed-files.txt)" = 'provided.py'
+
+      - name: Exercise first-commit and shallow tracked-file primitives
+        shell: bash
+        run: |
+          set -euo pipefail
+          first_repo="$(mktemp -d)"
+          git init --quiet "$first_repo"
+          git -C "$first_repo" config user.name "PyGate controls"
+          git -C "$first_repo" config user.email "pygate-controls@example.invalid"
+          printf 'first\n' > "$first_repo/first.txt"
+          git -C "$first_repo" add first.txt
+          git -C "$first_repo" commit --quiet -m first
+          test "$(git -C "$first_repo" rev-list --parents -n 1 HEAD | awk '{print NF}')" = 1
+          git -C "$first_repo" ls-files --cached -- > "$first_repo/paths.txt"
+          grep -Fx 'first.txt' "$first_repo/paths.txt"
+
+          shallow_repo="$(mktemp -d)"
+          git clone --quiet --depth 1 "file://$first_repo" "$shallow_repo"
+          test "$(git -C "$shallow_repo" rev-list --parents -n 1 HEAD | awk '{print NF}')" = 1
+          git -C "$shallow_repo" ls-files --cached -- > "$shallow_repo/paths.txt"
+          grep -Fx 'first.txt' "$shallow_repo/paths.txt"
+
+      - name: Exercise changed-files semantic validator
+        shell: bash
+        run: |
+          set -euo pipefail
+          action_file=action-source/action.yml
+          validator_script="$RUNNER_TEMP/validate-changed-files.sh"
+          {
+            echo 'set -euo pipefail'
+            awk '
+              /# BEGIN PYGATE_CHANGED_FILES_VALIDATOR/ { capture=1; next }
+              /# END PYGATE_CHANGED_FILES_VALIDATOR/ { capture=0 }
+              capture { sub(/^        /, ""); print }
+            ' "$action_file"
+          } > "$validator_script"
+          chmod +x "$validator_script"
+
+          printf '[]\n' > "$RUNNER_TEMP/empty-list.txt"
+          if PYGATE_CHANGED_FILES="$RUNNER_TEMP/empty-list.txt" bash "$validator_script"; then
+            echo 'empty JSON list was accepted' >&2
+            exit 1
+          fi
+
+          printf '  \n\n' > "$RUNNER_TEMP/whitespace.txt"
+          if PYGATE_CHANGED_FILES="$RUNNER_TEMP/whitespace.txt" bash "$validator_script"; then
+            echo 'whitespace-only changed-files input was accepted' >&2
+            exit 1
+          fi
+
+          printf 'provided.py\n\n' > "$RUNNER_TEMP/newline.txt"
+          PYGATE_CHANGED_FILES="$RUNNER_TEMP/newline.txt" bash "$validator_script"
+
+          printf '["provided.py", 7, ""]\n' > "$RUNNER_TEMP/json.txt"
+          PYGATE_CHANGED_FILES="$RUNNER_TEMP/json.txt" bash "$validator_script"
+
+          printf '[\n' > "$RUNNER_TEMP/malformed.json"
+          if PYGATE_CHANGED_FILES="$RUNNER_TEMP/malformed.json" bash "$validator_script"; then
+            echo 'malformed JSON changed-files input was accepted' >&2
+            exit 1
+          fi

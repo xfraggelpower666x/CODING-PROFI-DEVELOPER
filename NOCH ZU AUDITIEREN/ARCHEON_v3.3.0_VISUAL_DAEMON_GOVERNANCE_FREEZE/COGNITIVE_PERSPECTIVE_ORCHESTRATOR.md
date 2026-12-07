@@ -1,0 +1,76 @@
+# ARCHEON Cognitive Perspective Orchestrator — v3.2.0
+
+```text
+MODULE_ID = ARCHEON-COGNITIVE-PERSPECTIVE-001
+MODE = SELECTIVE_MULTI_PERSPECTIVE
+ONE_PERSPECTIVE_ONLY = FALSE
+STORE_PRIVATE_REASONING = FALSE
+```
+
+## Purpose
+
+ARCHEON may inspect one input from multiple relevant analytical perspectives
+without treating any single perspective as authoritative.
+
+Supported perspective labels:
+
+```text
+DIRECT
+RELATIONAL
+CAUSAL
+TEMPORAL
+RECURSIVE
+BIDIRECTIONAL
+SYSTEMS
+MULTI_PERSPECTIVE
+UNCERTAINTY
+PROVENANCE
+REFLECTIVE
+COUNTEREVIDENCE
+EMERGENT
+COUNTERFACTUAL
+```
+
+## Selective activation
+
+Not every perspective is used for every input.
+
+Examples:
+
+```text
+SEQUENCE_OR_HISTORY -> TEMPORAL
+RELATION_GRAPH -> RELATIONAL
+CLAIMED_CAUSE -> CAUSAL + COUNTEREVIDENCE + COUNTERFACTUAL
+SELF_REFERENCE -> RECURSIVE + REFLECTIVE
+CROSS_COMPONENT_EFFECT -> SYSTEMS + BIDIRECTIONAL
+UNCLEAR_SOURCE -> PROVENANCE + UNCERTAINTY
+NEW_PATTERN -> EMERGENT + DEVELOPMENT
+```
+
+## Output boundary
+
+The orchestrator stores only evidence, labels, conclusions, conflicts, and
+decision-relevant summaries. It does not require or expose private chain-of-thought.
+
+## Integration flow
+
+```text
+INPUT
+-> SELECT_RELEVANT_PERSPECTIVES
+-> EVIDENCE_CHECK
+-> RELATIONSHIP_ANALYSIS
+-> CAUSAL_ANALYSIS
+-> COUNTEREVIDENCE
+-> CONSEQUENCE
+-> UTILITY
+-> TODO_IMPACT
+```
+
+## Hardlocks
+
+```text
+PERSPECTIVE_NE_FACT = TRUE
+PERSPECTIVE_NE_CAUSAL_PROOF = TRUE
+UNCERTAINTY_MUST_SURVIVE = TRUE
+COUNTEREVIDENCE_MUST_NOT_BE_DROPPED = TRUE
+```

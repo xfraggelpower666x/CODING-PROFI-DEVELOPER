@@ -1,0 +1,283 @@
+# Development and validation
+
+For release updates, automatic installation and host rollback, see [updates](updates.md).
+
+Run commands from the repository root unless a block changes directory. See [file structure](../architecture/file-structure.md) for ownership and [environment configuration](environments-and-deployment.md) before testing cloud access.
+
+## Desktop app
+
+The macOS, Linux and Windows app is the Electron app in `apps/desktop/`; setup, UI-check switches and packaging are in [desktop app](../architecture/desktop-app.md#development):
+
+```sh
+cd apps/desktop
+npm ci
+npm run icons      # macOS only
+npm run dev
+```
+
+Before launching a new build, quit only that variant. Production and Dev may coexist; see [Dev app isolation](dev-app.md). For a development rebuild:
+
+```sh
+osascript -e 'tell application id "com.pokai.Codync.dev" to quit'
+pkill -x "Codync Dev"
+```
+
+`pkill` can return nonzero when no process exists.
+
+The website's live demo (`src/renderer/demo/`, served at `/demo/desktop/`) is rebuilt into `web/public/demo/` with `npm run build:demo` (macOS only: it exports the SF Symbols first); commit the rebuilt bundle with the change.
+
+### Replace an installed macOS build completely
+
+For a requested **build and install**, replace the whole app and its running
+host, then verify the installed result. Building or copying the app alone does
+not finish the task.
+
+1. Run `npm run dist:mac:dev` for Codync Dev (`dist:mac:main` for production).
+   The build writes nothing under `/Applications`, so the old app and host keep
+   running through it.
+2. Once it built, quit the selected variant and stop its old host. Preserve
+   its data directory and leave production, other variants and sandboxes alone.
+3. Remove the previous installed app bundle, then copy the complete new bundle
+   into `/Applications`; do not merge files into the previous bundle.
+4. Explicitly run the **new installed bundled host's** installer, even if its
+   launch-agent plist already exists. For Dev:
+   `"/Applications/Codync Dev.app/Contents/Resources/codync-host" install --port 19223`.
+   A plist left after `launchctl bootout` does not mean the service is loaded;
+   opening the app alone can leave it showing **The host isn't running**.
+5. Open the installed app. Verify `/health` on the variant's port reports the
+   expected environment, version, installed binary path and hash, and verify
+   the app reaches its connected main screen. Retry its connection if it opened
+   before the host was ready. Do not report installation complete before both
+   checks pass.
+
+When the user says **install** without naming a device, it means this Mac, the connected iPhone and the Mac mini together: run `tools/install-dev.sh` (the `install-dev` skill), which does the steps above here, installs the iPhone build and runs the Mac mini script with the same build (run on the Mac mini itself, a Mac mini with no `Host mac-mini` ssh entry, it skips that script: this Mac is the Mac mini). The iPhone is best-effort: tried once, and a phone that is away, locked (CoreDevice error 4016) or unreachable is reported as skipped, never retried or waited for, and never fails the run.
+
+**iPhone away from the Mac (over the tailnet).** Every iPhone build is also published for over-the-air install by `tools/ios-ota.sh`: it packs the development-signed app (installable only on the iPhones in its profile) into `~/.codync-ota` with an `itms-services` manifest, served by a localhost-only Python server (launchd agent `com.pokai.codync.dev.ota`, port 18443) behind Tailscale Serve on `https://<this Mac>.<tailnet>.ts.net:8443`, tailnet only, never Funnel. The sandboxed Tailscale app can't serve a folder itself, hence the local server. It needs `jq` and the Tailscale CLI: `tailscale` on PATH, or else the app's `/Applications/Tailscale.app/Contents/MacOS/Tailscale`, which the script calls by its full path (a `tailscale` symlink to that binary crashes); without either, the iPhone line says so. When the phone wasn't installed, the report's iPhone line carries the `itms-services://` link: open it on the phone with Tailscale on and tap Install. The link never changes, so a Shortcuts "Open URL" on the Home Screen works too. The Mac must be awake. To stop serving: `tailscale serve --https=8443 off` (app only: `/Applications/Tailscale.app/Contents/MacOS/Tailscale serve --https=8443 off`) and `launchctl bootout gui/$(id -u)/com.pokai.codync.dev.ota`.
+
+For a requested **build and install on the Mac mini** only, run `tools/install-dev-mac-mini.sh`:
+[Mac mini testing](mac-mini-testing.md).
+
+This sequence records the Dev installation failure on 2026-10-23: the old host
+was booted out, the app bundle was replaced, but the service was not reloaded
+until the new bundled host's `install` command was run explicitly.
+
+The desktop app (`apps/desktop/src/main/host-controller.ts`) compares the running
+host's executable path and SHA-256 fingerprint with the host it would install (the
+bundled one in a packaged Mac app, else `CODYNC_HOST_BIN` or an installed
+`codync-host`), so reopening after a rebuild replaces the service even when the
+version number has not changed. **Restart host** runs `codync-host install` again,
+which waits for the old host's data lock to be released. If a manually started host
+still owns that data directory, installation fails instead of reporting a
+successful restart; stop that host in its terminal and retry. Hosts attached using
+`CODYNC_PORT` are managed manually.
+
+On SIGTERM the host stops its bots without waiting for open SSE or WebSocket
+connections. ACP adapters run in sessions of their own. Stopping an adapter
+closes its stdin and gives it 10 seconds to exit by itself, so a Claude
+Code CLI can finish saving a refreshed login. What is still left in its session
+after that ends from its leaves up: a process whose children have all ended gets
+3 seconds to finish by itself (a `PyInstaller` launcher removes its unpacked
+folder then), and after at most 15 seconds the rest is killed, every process
+group in the session, an MCP server's of its own too (`host/crates/agent/src/process.rs`). The host waits for this before it exits; launchd
+gives it 40 seconds (`ExitTimeOut`), and `codync-host install` and `stop` wait as
+long for the old host.
+Processes that detach into their own sessions and unrelated hosts using other
+data directories are outside this cleanup.
+
+After rebuilding the host, restart the service (macOS launch agent shown; Linux
+uses the environment-specific systemd user unit). Stop only test hosts you started; do not kill another environment's host. For Dev:
+
+```sh
+launchctl kickstart -k gui/$(id -u)/com.pokai.codync.dev.host
+pgrep -fl codync-host
+```
+
+## iOS app
+
+Install Xcode and XcodeGen (`brew install xcodegen`; `tools/install-dev.sh` needs it too), then generate the project from its source. The Xcode project holds the `iOS`, `Widgets` and `NotificationService` targets plus the macOS `Screen` helper the desktop app bundles:
+
+```sh
+xcodegen generate --spec apps/project.yml
+tools/xcodebuild.sh build -project apps/Codync.xcodeproj -scheme "iOS Dev" -configuration DevDebug -derivedDataPath build/dd -destination 'platform=iOS,id=<device-id>'
+```
+
+`tools/xcodebuild.sh` is `xcodebuild` with the machine-wide compile cache, so a new worktree reuses what other checkouts compiled: [Xcode build cache](xcode-build-cache.md). Use `iOS Dev` for development and `iOS` for production, with a connected device or simulator in Xcode. Do not edit `project.pbxproj` directly. Keep normal simulator signing: Clerk uses Keychain, and unsigned simulator builds can fail initialization with OSStatus -34018.
+
+Install the device build and replace the old iPhone process (substitute its device ID):
+
+```sh
+xcrun devicectl device install app --device <device-id> "build/dd/Build/Products/DevDebug-iphoneos/Codync Dev.app"
+xcrun devicectl device process launch --terminate-existing --device <device-id> com.pokai.Codync.ios.dev
+```
+
+Unlock the phone when required; when it is locked or away, report it and move on rather than retrying or waiting. Build, install, launch, and visual inspection are separate checks; report which actually completed.
+
+## Component checks
+
+| Component | Commands | Requirements |
+| --- | --- | --- |
+| Host | `cd host && cargo build` | rustup; `host/rust-toolchain.toml` pins the version CI uses (a Homebrew `rust` ahead of rustup on PATH ignores it) |
+| Host checks | `cd host && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test` | Local agent credentials are unnecessary for unit tests |
+| iOS Kit | `cd apps/ios/Kit && ../../../tools/xcodebuild.sh test -scheme CodyncKit-Package -destination 'platform=iOS Simulator,id=<sim-id>'` | Swift 6 / Xcode; iOS-only package |
+| Desktop | `cd apps/desktop && npm ci && npm run typecheck && npm run lint && npm test` | Node and npm; CI uses Node 24 |
+| iOS app | `xcodegen generate --spec apps/project.yml`, then the build in [iOS app](#ios-app) | Xcode; `brew install xcodegen` |
+| iOS lint | `cd apps/ios && swiftlint lint --strict` | `brew install swiftlint`; rules in [lint rules](clean-code.md#lint-rules) |
+| Android lint | `cd apps/android && ./gradlew :app:detekt` | JDK 21 |
+| Desktop e2e | `cd apps/desktop && npm run dev -- --cdp`, then `npm run e2e` in a second shell | macOS; CI runs it on a headless sandbox ([in CI](test-stack.md#in-ci)) |
+| Cloud | `cd cloud && npm ci && npm test && npm run typecheck` | Node and npm; CI uses Node 24 |
+| Cloud integration | `cd cloud && env -u CODYNC_CLOUD npm run e2e` | Built host; see [Cloudflare testing](cloudflare-testing.md) |
+| APNs relay | `cd relay && npm ci && npm test && npm run typecheck` | Separate package from `cloud/` |
+
+### Rust toolchain
+
+`host/rust-toolchain.toml` and `apps/screen-linux/rust-toolchain.toml` each pin the Rust version for their own crates (`host/crates/*` follow the host's). The two files must name the same version: when you bump one, bump the other, run clippy on both and commit them together. CI steps that install Rust run inside the crate's folder so rustup finds its file.
+
+Develop on that same pinned toolchain (now 1.99.0), so local clippy, tests and builds match CI. It only applies when `cargo` and `rustc` are rustup's proxies:
+
+- Install Rust through rustup only, and remove any other Rust (`brew uninstall rust`): a Homebrew `rust` on PATH runs its own version and ignores both pin files.
+- With Homebrew's `rustup`, its proxies are not linked into `/opt/homebrew/bin`; put them first on PATH (for zsh, in `~/.zshrc`): `export PATH="/opt/homebrew/opt/rustup/bin:$PATH"`. With rustup.rs's installer they are in `~/.cargo/bin`.
+- Check from `host/`: `cargo -V` and `rustc -V` print the pinned version, and `which cargo` points at rustup's proxy.
+
+### Pre-commit checks
+
+Enable the repository's pre-commit hook once per checkout:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+The same setting turns on `post-checkout`, which seeds each new worktree's Rust builds copy-on-write from the warmest checkout ([build cache](build-cache.md)).
+
+It runs CI's checks for each part a commit touches, so a failure shows up before the push:
+host and the memory crate (`cargo fmt --all --check`, clippy, and the tests with `cargo nextest run --profile precommit`, CI's profile without the five tests that wait out the
+270-second choice deadline, which CI still runs: install it once with `cargo install cargo-nextest --locked`), desktop, cloud,
+relay, discord and private-relay (`npm run typecheck`, `npm test`; the desktop also `npm run lint`), the Android app (detekt, core and app unit tests, and a Kotlin compile of
+the app and its instrumentation tests, with JDK 21), SwiftLint on the iPhone app's Swift sources (when `swiftlint` is installed), Linux screen helper formatting, a parse of the macOS
+screen helper's Swift sources (on macOS), the PR validation script against the PR template
+(`tools/pr-validation-test.py`, which no CI job runs), the release workflow and its deploy script (`tools/release-deploy-test.py`
+and `tools/release-pr-test.mjs`, which no CI job runs, when `release-pr.js`, `tools/release-deploy*`, `tools/release-pr-test.mjs`,
+`tools/pr-gate*` or `cloud/src/index.ts` change), the after-change workflow's tier rules and routing, `tools/stop-port.mjs` and the Bash guard hook
+(`tools/after-change/plan-test.mjs`, `tools/stop-port-test.mjs`, `tools/hooks/bash-guard-test.mjs`, which no CI job runs, when they, `after-change.js` or
+`.claude/settings.json` change: [after-change tiers](after-change-tiers.md)), the worktree seeding hook
+(`tools/seed-worktree-test.py`, which no CI job runs, when `tools/seed-worktree*` or `.githooks/post-checkout` change:
+[build cache](build-cache.md)), the dev leftovers cleanup (`tools/cleanup-dev-leftovers-test.py`, which no CI job runs, when
+`tools/cleanup-dev-leftovers*` change: [cleaning up leftovers](dev-app.md#cleaning-up-leftovers)), and the website's user manual (`npm run check:docs` in `web/`: pages
+compile, links and anchors resolve). It checks the staged files only, in a copy under `.git/precommit-snapshot` of the main checkout, shared with its worktrees (only changed files are rewritten, so cargo rebuilds only what changed),
+so other agents' uncommitted edits in the same checkout neither break nor rescue a commit; the
+host builds into the main checkout's `host/target/precommit`, one warm cache for every worktree. Its unit tests always run; its end-to-end tests run for the
+areas the commit touches (`host_tests` in the hook: routines, network, the send CLI, memory, calls, threads, teams,
+management, choice cards, workflows, fallbacks, dev servers, the vault, or a changed test and the tests sharing a
+changed fixture), none for areas no end-to-end test covers (the terminal UI, screen, updates, usage, remote,
+analytics, service, Markdown, a version-only Cargo bump), the basic ones (`host/tests/e2e.rs`) for code every
+end-to-end test goes through (the hub, store, API, bot actor, agents, the rest of chat), and all of them only for
+the tests' shared helpers or a dependency change. nextest runs them side by side, retries a flaky one, and stops one that hangs
+(`host/.config/nextest.toml`); the whole run is stopped only after 45 minutes, a backstop for nextest itself
+hanging, since a loaded machine can take well over 15 minutes without anything being stuck. Host CI runs only on pull requests, so a
+host change that skipped end-to-end tests here is fully tested when its PR into `main` opens. The npm checks reuse each package's `node_modules`
+(run `npm ci` there first). Each worker package is checked only when its own folder (or the
+shared relay vectors) changes. The interface catalogs and What's new announcements in
+`apps/ios/Kit/Sources/CodyncKit/Resources/` also run the host and desktop checks, which embed them. On a merge commit it checks only the files that differ from both
+sides (resolved conflicts, or both sides' changes put together); what the merge brings in was checked
+when it landed.
+
+CI on a pull request: the host runs `cargo nextest run` with retries (a test that passes only on a
+retry shows as FLAKY; the six tests that wait out a deadline run beside the rest, in a nextest run of their own), iOS Kit retries a failing test up to twice, Android builds the minified release
+APK only after a change lands on `dev` or `main`, and the desktop installers are built only when a PR
+touches what they're made from (`src/main`, `src/preload`, `src/shared`, build config, tools,
+resources, dependencies, `apps/shared/Config`, `apps/screen-macos`, `packaging/`) or targets `main`; every desktop PR still typechecks, tests and builds.
+Pull requests only restore the Rust caches (the host tests, the desktop e2e host): `rust-cache.yml`
+saves them on `dev` when `host/Cargo.lock`, a `Cargo.toml` or the toolchain changes, so every PR into `dev`
+starts from `dev`'s dependencies instead of filling the repository's 10 GB cache limit with its own copy
+(rust-cache saves nothing while its key exists; after GitHub evicts a cache unread for 7 days,
+`gh workflow run rust-cache.yml --ref dev` saves it again). A release PR into `main` can't read
+`dev`'s: it reads the host tests' cache `rust-cache.yml` saves on `main` too, and the desktop e2e host the
+nightly run saves there. The desktop e2e builds its host once
+and runs the specs in two shards ([in CI](test-stack.md#in-ci)). Superseded runs of the same PR are cancelled.
+
+CI doesn't use sccache. Measured against rust-cache restored from `dev` (PR #759, December 2026), sccache on
+the GitHub Actions cache (`SCCACHE_GHA_ENABLED`, `RUSTC_WRAPPER=sccache`) was slower on every build of the re-run
+after one fill run, which the cache service's write rate limit had left about half filled: the host tests' clippy
+and test build 490 s against 178 s on Ubuntu and 627 s against 412 s on Windows, the desktop e2e host 626 s
+against 351 s on macOS, at 45–58% hit rates (31–72% with rust-cache as well). `codync-host` and its integration
+tests are binaries, which sccache never caches, so it could only stand in for the dependencies rust-cache already
+restores in one download; each crate is its own cache entry instead (about 850–1,850 compiles per job, hundreds of
+writes per job refused by the rate limit, about 2,500 entries left after two runs in the repository's 10 GB), and
+setting `RUSTC_WRAPPER` changes rust-cache's key, so the two don't combine without saving `dev`'s caches with
+sccache on too. CI sets no wrapper, so a local sccache (`RUSTC_WRAPPER` in your own shell or
+`~/.cargo/config.toml`) is untouched by it; locally sccache serves the third-party crates as is, and the workspace
+crates compile incrementally and miss it, which turning off costs more than it saves
+([build cache](build-cache.md#why-workspace-crates-miss-sccache)).
+
+Left to CI: the iOS Kit tests (an iPhone simulator) and the platform builds (Linux screen
+helper: GStreamer development packages; macOS: the `Screen` Xcode target against WebRTC).
+
+The macOS helper's socket lifecycle and candidate rule checks run without capture permissions:
+
+```sh
+swift test --package-path apps/screen-macos-tests --scratch-path build/dd/screen-macos-tests
+```
+
+Host development: `cargo run --manifest-path host/Cargo.toml -- serve`. Avoid competing with an installed host on port 19222; isolated tests should use a temporary `CODYNC_HOME` and another port. Stop test hosts when finished.
+
+## Visual checks
+
+For interface catalogs, supported language choices and translation checks, see [localization](localization.md).
+
+Follow [UI conventions](../design/ui-conventions.md) for native toolbar behavior and [widget design](../design/mobile-widgets.md) for previews. Widget previews live in `apps/ios/Widgets/WidgetPreviews.swift`.
+
+Versions are defined in `apps/project.yml` (`MARKETING_VERSION`, also in the generated Xcode project), `host/Cargo.toml` and `apps/desktop/package.json` (+ their lock files), and must stay equal (the desktop release workflow fails when the app and host differ): change them only with `tools/bump-version.py` (CLAUDE.md "Versioning"); `python3 tools/bump-version-test.py` checks it.
+
+## GitHub releases
+
+Greptile reviews every PR into `dev` or `main` when it opens and on each push (`.greptile/config.json`), and posts a *Greptile Review* check beside CI. `@greptileai review` on the PR asks for a fresh review.
+
+A release runs through the `release-pr` workflow (`.claude/workflows/release-pr.js`); the maintainer starts it by saying "pr to main". The first run stops once the gate passes (outcome `ready`), steps 1–3, with the cloud deploy a merge would make planned when `cloud/` changed (`cloud_plan`: `tools/release-deploy.py --dry-run`, which changes nothing); steps 4–5 run only when the maintainer explicitly says to merge, as a rerun with `{merge: true}` that picks up the open release PR, rechecks its gate (skipping the real-agent check its body already records) and merges. It:
+
+1. Reads what `dev` holds against `main`: the version, whether shipped code (`apps/`, `host/`, `packaging/`) changed, `MIN_APP`, `cloud/`, the crates, the store notes and the open PRs into `main`. A `MIN_APP` raise stops it to ask first (rerun with `{allowMinAppRaise: true}`).
+2. Cuts `release/X.Y.Z` from `dev` in the worktree `.claude/worktrees/release`, so other agents' pushes to `dev` don't move the PR's head: what lands on `dev` after the cut ships in the next release. An open `release/X.Y.Z` PR of our own is picked up instead of cutting a new one, and a release PR opened straight from `dev` is closed as superseded; any other PR into `main` is neither gated nor merged, only reported. On that branch it bumps the version when shipped code changed and the version isn't ahead of the latest tag (docs, `web/`, `cloud/`, `relay/` and CI-only releases don't bump, so they get no tag), raises the crates, writes the missing WhatsNew sections, runs the agent check once when shipped code changed (aimock for every covered agent, a real turn only for Cursor: [test stack](test-stack.md#real-agents)) and opens the PR, whose Summary is written for the release page.
+3. Works the gate, at most four rounds: `tools/pr-gate.py` on the head, then every failing check, the findings in Greptile's summary of that head and every unresolved Greptile review thread, whatever commit it was left on (a later push doesn't fix it), are checked against the code and fixed on the release branch, not routed to the owning agent, and those fixes go through `after-change` before the next round commits them; each thread fixed or refuted gets a reply and is resolved, and a known flaky test is rerun once. It stops to ask about a finding that needs a product decision, and stops when the gate still fails after four rounds or when a failing round leaves nothing fixed or rerun.
+4. Only with `{merge: true}`: when `cloud/` changed, checks before merging that `dev-api` runs it and its changed flows were tested there, and creates the bindings and secrets `main`'s Worker lacks; a prerequisite only the maintainer can create stops it to ask ([releasing cloud changes](environments-and-deployment.md#releasing-cloud-changes)).
+5. Only with `{merge: true}`: when `cloud/` changed, deploys `main`'s cloud from the gated head before merging with `tools/release-deploy.py cloud` ([the deploy script](environments-and-deployment.md#the-deploy-script)), and merges only when it exits 0, since the merge tags the release and hosts must not ship ahead of their cloud; any other exit stops it without merging and says what production went through. Then merges with a merge commit (`gh pr merge --merge --match-head-commit`, never squash: the crate mirrors only fast-forward). If the merge fails after the cloud deployed, it stops and says so: the new cloud stays up, since cloud changes are additive and it serves the hosts already out. Then, in order: deploys `relay/` and `discord/` with the same script when the merge changed them (against `main` before it), stopping at the first that doesn't end deployed or unchanged ([releasing Worker changes](environments-and-deployment.md#releasing-worker-changes)), merges the release branch back into `dev`, watches the tag's release runs and deletes the release branch and its worktree; the main checkout is only fast-forwarded (`pull --ff-only`, never an autostash of other agents' work). A merge whose later steps didn't finish ends as `merged_incomplete`, naming what is left.
+
+Agents never deploy by hand in a release: they only run `tools/release-deploy.py` and read its failures. `node tools/release-pr-test.mjs` checks the workflow's routing with canned agent results, and runs the deploy script through it for real against fake `gh`, `npm` and wrangler and a fake production (`tools/release-deploy-fixture.mjs`, `tools/release-deploy-fake.mjs`: deploy, failed deploy, rollback, a missing new route, failed rollback, moved head, a gate below 4/5, `main` changing `cloud/`, a dirty tree, bad arguments, dry run); `python3 tools/release-deploy-test.py` checks its route parsing and probe verdicts against the real `cloud/src/index.ts`. The pre-commit hook runs both when the workflow, these tools or `cloud/src/index.ts` change ([pre-commit checks](#pre-commit-checks)).
+
+Auto Tag (`.github/workflows/auto-tag.yml`) creates each `v*` release right after pushing the tag, before the host and desktop jobs upload to it. Releases go up without GitHub's *latest* mark: the release gate gives it to the newest fully uploaded release the App Store's iPhone app and Google Play's Android app work with, so downloads, updaters and Homebrew wait for both stores' reviews when a release needs a newer phone app ([holding releases](../reference/compatibility.md#holding-releases-for-the-stores)). Its description comes from `tools/release-notes.sh`: the `## Summary` of the PR that merged the version bump into `main` (or the PR's opening text without that heading), else the `feat`/`fix` commits since the previous tag, followed by GitHub's generated PR list and compare link. Write the release PR's Summary for people reading the release page. The same description is posted to the Discord server's #releases channel through the webhook in the `DISCORD_RELEASES_WEBHOOK` secret (a failed post only leaves a warning on the run); each `@login` there whose GitHub account is linked on the Discord Worker becomes a mention that pings them (`DISCORD_MENTIONS_SECRET`, [discord/README.md](../../discord/README.md)).
+
+## Dev release channel
+
+`dev` has host releases of its own, so cloud computers on the dev cloud run what `dev` has before any of it is released. Each push to `dev` that changes `host/`, `apps/screen-linux/` or `packaging/` runs the jobs that build a `v*` tag's host (`.github/workflows/host.yml`: the four platforms, `CODYNC_ENV=main`, the same signing key, used only by the `release` job, which runs none of the build's code) and uploads the result to the R2 bucket `codync-releases-dev`, served at `https://dev-releases.codync.dev` in GitHub's layout: `<base>/download/v<version>/<asset>` and `<base>/latest/download/<asset>`. The assets are each platform's `codync-host-<platform>.tar.gz` (+ `.sha256`) and `.update.json` (+ `.sig`), plus `install.sh` and `codync-host-compat.json` (the version and its `MIN_APP`); tags attach the same two files to their GitHub release.
+
+Only the URL differs between the channels. `install.sh`, the host's updater and the keeper read `CODYNC_RELEASES_URL` (unset: GitHub), and the cloud reads `HOST_RELEASES_URL` (set for dev in `cloud/wrangler.toml`), installs new cloud computers from that channel and gives them its URL. A manifest names its own channel's download URL and a host takes only manifests for its channel, so a dev build never installs on a host that follows GitHub.
+
+The version is `dev`'s real one, the one `main` will release. A new cloud computer installs the channel's latest; one already running only moves to a higher version (before it sleeps, or *Update* from an app). So bump the patch on `dev` when a host change should reach it (`tools/bump-version.py patch`, CLAUDE.md "Versioning"); without a bump the channel's build of that version is replaced and running computers keep theirs.
+
+CI uploads with the R2 key `DEV_RELEASES_R2_KEY_ID` / `DEV_RELEASES_R2_SECRET`, which can write that bucket only ([secrets](../reference/secrets.md)). Objects are `no-cache`, so a new build is served at once.
+
+## codync-mem releases
+
+The memory crate (`host/crates/memory`) has its own 0.x version and ships with the Codync release that carries its changes, through `.github/workflows/memory-crate.yml`:
+
+- A pull request into `main` that changes the crate (its `.github`, the mirror's CI, aside) fails unless the crate's `version` differs from `main`'s.
+- The push to `main` mirrors the crate to [leepokai/codync-mem](https://github.com/leepokai/codync-mem) (write deploy key in the `CODYNC_MEM_DEPLOY_KEY` secret), then publishes its version to crates.io unless crates.io already has it. Publishing uses trusted publishing: the crate's Settings → Trusted Publishing on crates.io trusts `leepokai/Codync` with the workflow `memory-crate.yml`, so no token is stored. Both crates also have **Require trusted publishing** on (since 2026-10-26): crates.io refuses a version published with an API token, so a release goes through the workflow or not at all.
+
+To bump, set `version` in `host/crates/memory/Cargo.toml` (patch for fixes, minor for API changes while 0.x) and run `cargo check -p codync-mem` in `host/` to update its `Cargo.lock` entry. A published version can't be deleted, only yanked.
+
+## Crate releases
+
+`codync-network` (`host/crates/network`) ships the same way as codync-mem, through `.github/workflows/network-crate.yml`: a pull request into `main` that changes it must raise its 0.x `version`, and the push to `main` mirrors it to [leepokai/codync-network](https://github.com/leepokai/codync-network) (deploy key in `CODYNC_NETWORK_DEPLOY_KEY`) and publishes the version on crates.io by trusted publishing (`leepokai/Codync`, `network-crate.yml`). Bump with `cargo check -p codync-network` in `host/`. Its `.github` folder is the mirror's own CI and pull-request redirect, inert in Codync.
+
+`codync-agent` (`host/crates/agent`: finding, installing and starting the agents, ACP, their process trees, the account kind of [login profiles](../features/login-profiles.md), and each agent's plan usage, the `usage` feature) ships the same way through `.github/workflows/agent-crate.yml`: mirror [leepokai/codync-agent](https://github.com/leepokai/codync-agent), deploy key in `CODYNC_AGENT_DEPLOY_KEY`, trusted publishing for `leepokai/Codync` with `agent-crate.yml`. Bump with `cargo check -p codync-agent` in `host/`. It replaced `codync-accounts` (0.1.0, yanked; its mirror is archived).
+
+The mirror only fast-forwards: the crate's commits must reach `main` as they are. Merge a branch that touches a crate (no rebase or squash after its commits were mirrored or published), or the next push to the mirror is refused. 0.1.0 was published and mirrored by hand from `feat/codync-network` on 2026-10-26, ahead of its Codync release.
+
+## iOS releases (Xcode Cloud)
+
+The Xcode Cloud workflow "Release" on the product "iOS" has no automatic start condition (its own tag trigger never fired); it only runs when started through the API, and it archives the `iOS` scheme in Release with deployment preparation **TestFlight and App Store** (the "Internal Testing Only" option produces builds App Review can't take) and uploads it to App Store Connect. Xcode Cloud overrides the build number with its own counter (`CI_BUILD_NUMBER`, configured under Xcode Cloud settings → Build Number in App Store Connect), so `CURRENT_PROJECT_VERSION` in `project.yml` is only the local default. The checked-in `apps/Codync.xcodeproj` is what the cloud builds: regenerate it whenever `project.yml` changes, and commit `apps/Codync.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` whenever a package version changes (Xcode Cloud never resolves packages itself; copy `apps/ios/Kit/Package.resolved` there if Xcode wrote it to `apps/ios/Kit/`). Xcode Cloud reads public package repositories without any connection. The `Submit iOS` GitHub workflow (`.github/workflows/ios-submit.yml` → `tools/asc-submit.py`, secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_PRIVATE_KEY`) runs on every `v*` tag (the tags Auto Tag pushes after a version bump on `main`). It compares the tag with the last version sent to App Review (a version never sent or pulled back, such as one a failed run left behind, doesn't count; a rejected one does): when nothing the iPhone app is built from changed (`apps/ios/` including `apps/ios/Kit/`, except `WhatsNew.md` and the Kit tests, `apps/shared/`, the package pins, or `apps/project.yml` beyond its version lines), iOS skips that release, so host- or desktop-only releases neither build nor touch a version in review; a release whose host asks for a newer iPhone app (`MIN_APP`) than that version ships anyway, so the release gate never waits for an iPhone app that isn't coming. Otherwise it starts the Xcode Cloud archive on the tag (or on `main` while `main` is the tagged commit: Xcode Cloud hears of a new tag through a GitHub webhook that sometimes never arrives), waits for that build to finish processing and submits it for App Review, released automatically after approval. The latest version wins: a version still *Waiting for Review* is pulled back, renamed and resubmitted with the new build; one already *In Review* or approved is left alone (rerun the workflow with the version once it is out). *What's New* comes from the version's `## <version>` section in `apps/ios/WhatsNew.md` (one `### <locale>` per App Store language, written in the version bump); without one, the `### zh-Hant` / `### en-US` bullets under `## What's New: iPhone` in the PR template are collected from every PR merged since the last App Store version (changes pushed to `main` without a PR add nothing); with neither, empty fields get a generic "Bug fixes and improvements" line. Running `Submit iOS` by hand with a version ships it even without iPhone changes. After each `Submit iOS` run, the `iOS dSYMs` workflow (`.github/workflows/ios-dsyms.yml` → `tools/upload-dsyms.py`, on macOS) downloads that release's archive from Xcode Cloud and uploads its dSYMs to PostHog (secret `POSTHOG_CLI_API_KEY`), so iPhone crash reports are symbolicated; run it by hand with a version after a manual `Submit iOS` or to upload an older one ([iPhone crash tracing](iphone-crash-tracing.md)). The workflow's Xcode is "Latest Release", so a new SDK reaches the next release unasked: `iOS dSYMs` also [checks each archive for weak imports from Foundation](iphone-crash-tracing.md#a-crash-at-address-0-after-a-back-deployment-thunk), and a red run means pulling back a version still waiting for review. `python3 tools/asc-submit-test.py` checks the PR parsing, the change detection, the `MIN_APP` check (all three in `tools/store_release.py`, shared with Google Play) and the archive source. `DRY_RUN=1 tools/asc-submit.py <version>` prints the writes without making them.
+
+## Android releases (Google Play)
+
+The Android app is `com.pokai.Codync.android` in the Play Console account *李博凱* (a personal account; production access was granted in November 2026 after its closed test). Google Play re-signs every bundle with its own app signing key (Play App Signing); the build is signed with the upload key `upload` (`~/.codync-release/upload-keystore.p12`, password in `upload.properties` there and in the login Keychain as *Codync Android upload keystore*; Play Console can reset a lost upload key). Gradle signs `release` when `codyncUploadKeystore` and `codyncUploadKeystorePassword` are set (`apps/android/codync.local.properties` or `-P`); otherwise the release bundle stays unsigned. `versionCode` is derived from `MARKETING_VERSION` (`major × 1 000 000 + minor × 1 000 + patch`, so 2.24.0 is 2024000): no counter to keep, and a track's version code names the release it came from. R8 shrinks the release but keeps Codync's own class and method names and line numbers (`proguard-rules.pro`), so the app's PostHog crash reports read without a mapping file, and keeps every class a native library looks up by name (Vosk/JNA, `org.webrtc`: without it the first WebRTC use aborts the app); Play takes the mapping from the bundle for its own reports.
+
+The `Submit Android` GitHub workflow (`.github/workflows/android-submit.yml` → `tools/play-submit.py`) is the counterpart of `Submit iOS` and runs on the same `v*` tags. It compares the tag with the version on the Play track: when nothing the Android app is built from changed (`apps/android/` except its tests, the release acceptance build, README and `WhatsNew.md`; `apps/shared/`; the shared string catalogs, What's new announcements and relay URL it reads from `CodyncKit`), Android skips that release, unless the track is empty or the tag's host asks for a newer app (`MIN_APP`) than the track's version. Otherwise it builds the signed bundle from the tag with the official Firebase configuration and uploads it to the track (repository variable `PLAY_TRACK`, `production`), sent to Google's review and released to everyone once it passes, with the release notes from the version's `## <version>` section in `apps/android/WhatsNew.md`, else the `## What's New: Android` bullets of the PRs merged since the track's version, else a generic line (`zh-Hant` becomes Play's `zh-TW`; each language cut to Play's 500 characters at a whole line). Running it by hand takes a version (without the `v`; it builds that tag) and a track and ships even without Android changes; a version Play already has from another track isn't uploaded again but moved to that track, which is how a release is promoted. Secrets: `PLAY_SERVICE_ACCOUNT` (the `codync-play` service account of the `codync-auth` Google Cloud project, invited in Play Console with *View app information*, *Release apps to testing tracks* and *Release to production*), `ANDROID_UPLOAD_KEYSTORE` (base64 of the upload keystore), `ANDROID_UPLOAD_KEYSTORE_PASSWORD` and `ANDROID_GOOGLE_SERVICES_JSON`. `python3 tools/play-submit-test.py` checks the version codes, the release notes, the paths that count and the track comparison; `DRY_RUN=1 tools/play-submit.py upload <version> <bundle>` reads the track and prints the writes without making them.
+
+Firebase lives in the same `codync-auth` project, with the Android apps `com.pokai.Codync.android` and `.dev` (one `google-services.json` serves both; the local copy is in `~/.codync-release/`, referenced by `codyncGoogleServicesFile`). The push relay sends with the `codync-fcm` service account (role *Firebase Cloud Messaging API Admin*, Worker secret `FCM_SERVICE_ACCOUNT`). Clerk's mobile SSO allowlist has `clerk://com.pokai.Codync.android.callback` and `.oauth` (production) and the `.dev` pair (development).

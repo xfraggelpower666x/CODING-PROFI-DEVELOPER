@@ -1,0 +1,23 @@
+{
+  "actions": [
+    "github_action_plan",
+    "connector_plan_digest",
+    "recording_connector_transport",
+    "content_hash_binding",
+    "head_recheck_before_test_execution"
+  ],
+  "block_from": 6501,
+  "block_to": 6700,
+  "evidence": [
+    "src/codeforge/connector_models.py",
+    "src/codeforge/connector_plan.py",
+    "src/codeforge/connector_transport.py",
+    "tests/test_phase5_connector_plan_transport.py"
+  ],
+  "gate": "GATE_3_GITHUB_PLAN_RECORDING_CONNECTOR",
+  "network_writes": 0,
+  "radio_writes": 0,
+  "real_connector_writes": 0,
+  "schema": "codeforge-phase5-gate-checkpoint-v1",
+  "status": "PASS"
+}

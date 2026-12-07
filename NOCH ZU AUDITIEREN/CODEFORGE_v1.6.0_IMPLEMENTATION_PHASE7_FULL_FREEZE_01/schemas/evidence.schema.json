@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "codeforge-evidence-v1",
+  "type": "object",
+  "required": ["evidence_id", "source", "source_type", "authority_rank", "locator", "status", "collected_at"],
+  "properties": {
+    "evidence_id": {"type": "string"},
+    "source": {"type": "string"},
+    "source_type": {"enum": ["github_repository", "live_readback", "verified_release", "handoff_report", "unknown"]},
+    "authority_rank": {"type": "integer"},
+    "locator": {"type": "string"},
+    "status": {"type": "string"},
+    "collected_at": {"type": "string"},
+    "sha256": {"type": ["string", "null"]},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false
+}

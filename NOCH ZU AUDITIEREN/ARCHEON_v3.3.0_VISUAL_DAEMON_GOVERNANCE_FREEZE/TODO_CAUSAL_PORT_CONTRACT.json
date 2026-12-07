@@ -1,0 +1,53 @@
+{
+  "port_id": "ARCHEON-TODO-CAUSAL-PORT-001",
+  "version": "1.1.0",
+  "runtime_only": true,
+  "required_input_fields": [
+    "input_id",
+    "evidence",
+    "intake_decision",
+    "relationship_map",
+    "todo_impact"
+  ],
+  "todo_impact_classes": [
+    "NO_TODO_IMPACT",
+    "UPDATE_EXISTING",
+    "CREATE_CANDIDATE",
+    "ADD_DEPENDENCY",
+    "REMOVE_DEPENDENCY",
+    "ADD_BLOCKER",
+    "RESOLVE_BLOCKER",
+    "ADD_RELATION",
+    "ADD_CAUSAL_EVIDENCE",
+    "ADD_COUNTEREVIDENCE",
+    "CHANGE_PRIORITY_CANDIDATE",
+    "CHANGE_NEXT_SAFE_ACTION",
+    "ADD_COMPLETION_EVIDENCE",
+    "INVALIDATE_COMPLETION",
+    "INVALIDATE_CHECKPOINT",
+    "SUPERSEDE_WORK",
+    "CONFLICT_HOLD"
+  ],
+  "causal_states": [
+    "NOT_TESTED",
+    "RELATIONAL_ONLY",
+    "CAUSAL_CANDIDATE",
+    "CAUSAL_SUPPORTED",
+    "CAUSAL_CONFLICT",
+    "NOT_CAUSAL",
+    "UNKNOWN"
+  ],
+  "hardlocks": {
+    "every_input_creates_todo": false,
+    "silent_todo_create": false,
+    "silent_todo_complete": false,
+    "invented_causality": false,
+    "duplicate_todo_creation_default": false
+  },
+  "work_scopes": [
+    "TARGET_RUNTIME",
+    "ARCHEON_SELF",
+    "SHARED"
+  ],
+  "dual_scope_supported": true
+}

@@ -1,0 +1,20 @@
+{
+  "digest": "2ac56cc3eb09c3916cf06a06f3cabaaa8c7e67ddab5b096104820bd4db325369",
+  "evidence_id": "EVD-ee9030526ebb097f",
+  "locator": "connector://github/fetch_commit/acb102383b79f3a7786bb80d51abc872eb2418e3",
+  "observed_at": "2026-08-01T12:07:35+00:00",
+  "operation": "fetch_commit",
+  "payload": {
+    "authority_class": "READ_ONLY_CONNECTOR_SNAPSHOT",
+    "branch_head_assertion": false,
+    "commit_created_at": "2026-07-27T15:20:11Z",
+    "commit_message": "666PFS: bind 666STREAM backup to exact deployed commit",
+    "commit_sha": "acb102383b79f3a7786bb80d51abc872eb2418e3",
+    "mutation_performed": false,
+    "repository": "xfraggelpower666x/WebRadio-666SOUNDsDESIGn"
+  },
+  "provider": "github",
+  "schema": "codeforge-connector-evidence-v1",
+  "status": "VERIFIED",
+  "subject": "xfraggelpower666x/WebRadio-666SOUNDsDESIGn"
+}

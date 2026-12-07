@@ -1,0 +1,21 @@
+666 UNIVERSAL CODEFORGE FRAMEWORK v1.4.0 SELFTEST
+
+Node contract tests: 14/14 PASS
+Cloudflare registry validation: PASS
+Cloudflare plan smoke: PASS
+Cloudflare write guard without explicit authorization: PASS
+Legacy router registry validation: PASS
+
+Cloudflare Governance invariants:
+- automaticSubdomainCreation = TRUE
+- automaticDelete = FALSE
+- automaticReassign = FALSE
+- rootDomainMutation = FALSE
+- existingHostnameMutationByDefault = FALSE
+- wildcardHostnameCreation = FALSE
+- radioInfrastructureHardlock = TRUE
+- webRadioRootHardlock = TRUE
+- registryCommitRequiresVerifiedReadback = TRUE
+- executor destructive DELETE/PATCH paths = NONE
+
+Build timestamp: 2026-09-22

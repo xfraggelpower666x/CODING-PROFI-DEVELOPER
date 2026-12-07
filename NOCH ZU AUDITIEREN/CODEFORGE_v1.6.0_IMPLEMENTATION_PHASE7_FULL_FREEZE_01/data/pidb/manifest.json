@@ -1,0 +1,13 @@
+{
+  "schema": "codeforge-pidb-v1",
+  "foundation_version": "1.0.0",
+  "implementation_phase": 1,
+  "checkpoint": "IMPLEMENTATION_PHASE1_500",
+  "authority_order": [
+    "github_repository",
+    "live_readback",
+    "verified_release",
+    "handoff_report"
+  ],
+  "generated_at": "2026-08-01T01:23:00+00:00"
+}

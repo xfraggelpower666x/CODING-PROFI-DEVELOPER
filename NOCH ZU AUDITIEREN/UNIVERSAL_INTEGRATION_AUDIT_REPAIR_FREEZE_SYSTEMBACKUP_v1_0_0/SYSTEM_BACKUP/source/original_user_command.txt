@@ -1,0 +1,9 @@
+integration audirt repair freeze sysdtemsicherung zip
+
+Normalisierung:
+- audirt → audit
+- sysdtemsicherung → systemsicherung
+
+Interpretation:
+Universeller Arbeitszyklus für bereitgestelltes Material:
+Integration → Audit → Repair → Freeze → Systemsicherung → ZIP/Handoff.

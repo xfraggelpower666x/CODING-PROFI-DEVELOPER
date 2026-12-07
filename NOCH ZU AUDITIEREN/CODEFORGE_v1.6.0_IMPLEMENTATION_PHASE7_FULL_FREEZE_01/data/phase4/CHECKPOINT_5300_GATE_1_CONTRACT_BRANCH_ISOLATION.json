@@ -1,0 +1,20 @@
+{
+  "actions": [
+    "remote_contract_model",
+    "operation_content_binding",
+    "contract_digest",
+    "branch_isolation",
+    "protected_branch_guard"
+  ],
+  "block_from": 5101,
+  "block_to": 5300,
+  "evidence": [
+    "src/codeforge/remote_models.py",
+    "src/codeforge/branch_policy.py",
+    "tests/test_phase4_remote_models.py"
+  ],
+  "gate": "GATE_1_CONTRACT_BRANCH_ISOLATION",
+  "real_remote_writes": 0,
+  "schema": "codeforge-phase4-gate-checkpoint-v1",
+  "status": "PASS"
+}

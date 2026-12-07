@@ -1,0 +1,73 @@
+TAP version 13
+# Subtest: repository intake detects Node/React/GitHub Actions without touching runtime
+ok 1 - repository intake detects Node/React/GitHub Actions without touching runtime
+  ---
+  duration_ms: 85.770568
+  type: 'test'
+  ...
+# Subtest: GitHub URL parser accepts HTTPS and SSH forms
+ok 2 - GitHub URL parser accepts HTTPS and SSH forms
+  ---
+  duration_ms: 1.527549
+  type: 'test'
+  ...
+# Subtest: GitHub URL parser rejects foreign hosts
+ok 3 - GitHub URL parser rejects foreign hosts
+  ---
+  duration_ms: 0.558949
+  type: 'test'
+  ...
+# Subtest: attach plan is plan-only and forbids direct default-branch writes
+ok 4 - attach plan is plan-only and forbids direct default-branch writes
+  ---
+  duration_ms: 61.375942
+  type: 'test'
+  ...
+# Subtest: Universal CodeForge stays target-native and outside runtime
+ok 5 - Universal CodeForge stays target-native and outside runtime
+  ---
+  duration_ms: 1.176875
+  type: 'test'
+  ...
+# Subtest: Universal CodeForge daemon is read-only
+ok 6 - Universal CodeForge daemon is read-only
+  ---
+  duration_ms: 0.543499
+  type: 'test'
+  ...
+# Subtest: Host contract preserves cause-first development sequence
+ok 7 - Host contract preserves cause-first development sequence
+  ---
+  duration_ms: 1.129508
+  type: 'test'
+  ...
+# Subtest: shared domain never means shared repo/runtime/deployment
+ok 8 - shared domain never means shared repo/runtime/deployment
+  ---
+  duration_ms: 0.817979
+  type: 'test'
+  ...
+# Subtest: router registry protects WebRadio root and requires independent child deployments
+ok 9 - router registry protects WebRadio root and requires independent child deployments
+  ---
+  duration_ms: 0.271574
+  type: 'test'
+  ...
+# Subtest: continuity does not create mutation authority
+ok 10 - continuity does not create mutation authority
+  ---
+  duration_ms: 0.161135
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 204.875948
+CODEFORGE_ROUTER=PASS
+CODEFORGE_ROUTER_DOMAIN=webradio.666soundsdesign-broadcaster.com
+CODEFORGE_ROUTER_ROUTES=2

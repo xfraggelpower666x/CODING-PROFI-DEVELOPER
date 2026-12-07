@@ -1,0 +1,24 @@
+{
+  "actions": [
+    "connector_session_receipt",
+    "connector_head_receipt",
+    "connector_evidence_secret_guard",
+    "github_readonly_connector_snapshot",
+    "phase4_metadata_drift_repair"
+  ],
+  "block_from": 6101,
+  "block_to": 6300,
+  "evidence": [
+    "config/codeforge.json",
+    "evidence/phase5/GITHUB_CONNECTOR_READONLY_COMMIT_EVIDENCE.json",
+    "src/codeforge/connector_evidence.py",
+    "src/codeforge/connector_models.py",
+    "src/codeforge/connector_receipts.py"
+  ],
+  "gate": "GATE_1_SESSION_HEAD_EVIDENCE",
+  "network_writes": 0,
+  "radio_writes": 0,
+  "real_connector_writes": 0,
+  "schema": "codeforge-phase5-gate-checkpoint-v1",
+  "status": "PASS"
+}

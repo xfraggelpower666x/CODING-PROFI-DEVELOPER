@@ -1,0 +1,11 @@
+{
+  "block_from": 6101,
+  "block_to": 7100,
+  "blocks": 1000,
+  "gate_size": 200,
+  "internal_gates": 5,
+  "ledger_sha256": "40467a105ce7e9faefc7f70a297deeb9647781e83c715f32bfbd515b36b9d993",
+  "schema": "codeforge-phase5-block-stats-v1",
+  "semantics": "Each block is one auditable implementation or verification micro-unit tied to concrete package evidence.",
+  "status": "PASS"
+}

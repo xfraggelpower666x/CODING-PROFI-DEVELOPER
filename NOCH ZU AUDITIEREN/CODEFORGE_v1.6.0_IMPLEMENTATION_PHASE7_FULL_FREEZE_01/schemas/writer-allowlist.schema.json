@@ -1,0 +1,17 @@
+{
+  "$id": "codeforge-writer-allowlist-v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "repositories": {
+      "type": "object"
+    },
+    "schema": {
+      "const": "codeforge-writer-allowlist-v1"
+    }
+  },
+  "required": [
+    "schema",
+    "repositories"
+  ],
+  "type": "object"
+}

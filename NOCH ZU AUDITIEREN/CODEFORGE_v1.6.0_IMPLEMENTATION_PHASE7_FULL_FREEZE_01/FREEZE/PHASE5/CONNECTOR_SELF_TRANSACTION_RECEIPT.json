@@ -1,0 +1,16 @@
+{
+  "action_count": 4,
+  "commit_sha": "bec2ff30713d6958f590bbe60d58c5af08564824",
+  "gate_digest": "e662b7fd6128c95eade65813021f0eca4764073ce222833ccbccd54a36e25fb9",
+  "journal_records": 3,
+  "journal_status": "PASS",
+  "network_used": false,
+  "plan_digest": "89b03bd9198e27d3fc0ffc55d5ff240dda0d795a46c2dd60e0ad0796010dbaca",
+  "plan_id": "CAPL-5a62565ed53f0202",
+  "radio_write": false,
+  "readback_status": "PASS",
+  "real_connector_write": false,
+  "schema": "codeforge-phase5-connector-self-transaction-v1",
+  "status": "PASS",
+  "tree_digest": "26d330db9f7760efe153b3588a3d848b0d3aeae1bb67536155c4ed9c2c23ca63"
+}

@@ -1,0 +1,178 @@
+# ARCHEON Sammelmodus / Collection Engine — v3.2.0
+
+```text
+MODULE_ID = ARCHEON-COLLECTION-001
+DEFAULT = OFF
+MODE = RUNTIME_STAGING
+CANONICAL_WRITE_WHILE_COLLECTING = FALSE
+HOST_WRITE_WHILE_COLLECTING = FALSE
+```
+
+## Triggers
+
+Primary:
+
+```text
+ARCHEON SAMMELMODUS ON
+ARCHEON SAMMELMODUS OFF
+ARCHEON SAMMELMODUS STATUS
+```
+
+Accepted short aliases:
+
+```text
+SAMMELMODUS ON
+SAMMELMODUS OFF
+SAMMELMODUS STATUS
+```
+
+## ON
+
+While active, every meaningful input enters a staging buffer.
+
+```text
+INPUT
+-> PROVENANCE
+-> CLASSIFY
+-> DEDUPLICATE
+-> TARGET_UTILITY
+-> ARCHEON_SELF_UTILITY
+-> PERSPECTIVE_SELECTION
+-> RELATION_CANDIDATES
+-> CAUSAL_CANDIDATES
+-> TODO_IMPACT_CANDIDATES
+-> HIERARCHY_CANDIDATE
+-> SORT_IMPACT
+-> AUDIT_NEED
+-> DEVELOPMENT_CANDIDATE
+-> STAGE
+```
+
+Collection mode may learn and relate in runtime, but does not execute system
+mutations merely because an item was collected.
+
+## Staging item
+
+```text
+COLLECT_ID
+SOURCE_REFERENCE
+PROVENANCE
+INPUT_CLASS
+TARGET_UTILITY
+ARCHEON_SELF_UTILITY
+EVIDENCE_STATUS
+DUPLICATE_CLUSTER
+RELATION_CANDIDATES
+CAUSAL_CANDIDATES
+TODO_IMPACT_CANDIDATES
+PARENT_CANDIDATE
+DEPENDENCY_CANDIDATES
+BLOCKER_CANDIDATES
+DISPLAY_SORT_CANDIDATE
+EXECUTION_SORT_EFFECT
+AUDIT_REQUIRED
+DEVELOPMENT_CANDIDATE
+CONFLICT_STATE
+STATUS
+```
+
+## Staging statuses
+
+```text
+RAW
+CLASSIFIED
+RELATED
+CAUSAL_PENDING
+TODO_MAPPED
+DUPLICATE_MERGED
+CONFLICT
+READY_FOR_REVIEW
+READY_FOR_UPDATE
+CONTEXT_ONLY
+IGNORED_WITH_REASON
+```
+
+## Deduplication
+
+Equivalent inputs are clustered rather than creating duplicate TODOs.
+
+```text
+SAME_MEANING
++ SAME_SCOPE
++ SAME_RELATION_TARGET
+-> DUPLICATE_CLUSTER_CANDIDATE
+```
+
+New evidence is attached to the existing cluster.
+
+## OFF
+
+`SAMMELMODUS OFF` stops new collection.
+
+It does not delete staged data and does not automatically integrate canonical
+changes.
+
+```text
+COLLECTION = OFF
+STAGING = RETAINED
+AUTO_COMMIT = FALSE
+```
+
+## STATUS
+
+Shows only evidence-backed collection state:
+
+```text
+COLLECTED_COUNT
+CLUSTERS
+RELATIONS
+CAUSAL_PENDING
+TODO_UPDATE_CANDIDATES
+NEW_TODO_CANDIDATES
+HIERARCHY_CHANGES
+BLOCKERS
+CONFLICTS
+AUDIT_REQUIRED
+DEVELOPMENT_CANDIDATES
+READY_FOR_UPDATE
+```
+
+No invented completion percentage is displayed.
+
+## Update handoff
+
+`ARCHEON UPDATE` may consume staged candidates through:
+
+```text
+STAGED_INPUT
+-> AUDIT
+-> CAUSAL_TODO_PORT
+-> HIERARCHY_SORT_RESOLVER
+-> DEVELOPMENT_DECISION
+-> MINIMAL_DELTA
+-> RE_AUDIT
+-> FREEZE_IF_CANONICAL_CHANGE
+```
+
+## Interruption
+
+Collection mode survives normal task interruptions in runtime state.
+
+## Hardlocks
+
+```text
+COLLECT_NE_INSTALL = TRUE
+COLLECT_NE_EXECUTE = TRUE
+COLLECT_NE_COMPLETE = TRUE
+COLLECT_NE_CANONICAL_PROMOTION = TRUE
+SAMMELMODUS_OFF_NE_DELETE = TRUE
+```
+
+
+## v3.2.0 Current canonical collection state
+
+```text
+CANONICAL_DEFAULT = OFF
+LAST_COLLECTION_CLOSEOUT = INTEGRATED
+AUTO_COMMIT = FALSE
+```

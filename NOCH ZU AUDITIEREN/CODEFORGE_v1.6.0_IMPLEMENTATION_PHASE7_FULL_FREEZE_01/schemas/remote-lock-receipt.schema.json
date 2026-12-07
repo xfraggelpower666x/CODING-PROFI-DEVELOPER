@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "required": [
+    "schema",
+    "lock_id",
+    "target_identity",
+    "observed_head_sha",
+    "evidence_id",
+    "expires_at",
+    "digest"
+  ],
+  "type": "object"
+}

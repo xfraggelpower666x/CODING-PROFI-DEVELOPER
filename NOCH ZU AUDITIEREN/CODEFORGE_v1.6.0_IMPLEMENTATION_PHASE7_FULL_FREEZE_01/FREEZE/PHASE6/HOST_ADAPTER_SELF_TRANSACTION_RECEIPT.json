@@ -1,0 +1,25 @@
+{
+  "base_head": "9e7ddbda965a634a5faecec050400763adfb7538",
+  "commit_sha": "883d4cc3130bf0b35d1cf79c5fae6b38b4fe6208",
+  "digest": "4b72b909e085e03418361e657ce281d866b7e733bc2d4ae2e9ba3abd726fd86d",
+  "invocation_count": 13,
+  "invocation_digest": "5f10372b9221e923f6129c21a4163f6b19aaffc61e580de0c196785017b27c0e",
+  "journal": {
+    "reasons": [],
+    "records": 13,
+    "schema": "codeforge-connector-candidate-journal-verification-v1",
+    "status": "PASS",
+    "tail_digest": "5b4cba0b73a54eac86c6e02a650a0e9dd270e3ea72102711c5b634e98825700c"
+  },
+  "mutation_performed": true,
+  "network_used": false,
+  "permit_id": "RCEP-27933d928d98c32f",
+  "plan_digest": "537ca8f0ebe7e93549887e76b39fccf04587106d4f32c986186a0b61aac6a011",
+  "plan_id": "CAPL-61b09228afef766b",
+  "provider": "github",
+  "repository": "candidate/codeforge",
+  "schema": "codeforge-host-connector-execution-receipt-v1",
+  "status": "PASS",
+  "target_branch": "codeforge/phase5-connector-selftest",
+  "test_mode": true
+}

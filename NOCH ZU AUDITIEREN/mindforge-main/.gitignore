@@ -1,0 +1,45 @@
+# Private directories
+daily-work-item/
+excalidraw-diagram-skill/
+personal-journal/
+
+# Obsidian internals
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+.obsidian/plugins/
+
+# Claude Code
+.claude/
+.mcp.json
+
+# SkillOpt self-evolution tooling (local-only, not vault content)
+/SkillOpt/
+.skillopt-sleep/
+
+# Playwright MCP cache
+.playwright-mcp/
+
+# Local training data (never commit)
+qwen_0318_swift_task.json
+
+# System files
+.DS_Store
+.trash/
+
+# Codex local config with API keys — never commit
+.codex/config.toml
+
+# Codex → Claude Code handoff inbox (raw discussion dumps, may contain unredacted personal info)
+inbox/
+
+# Third-party skill clone (re-clone from github.com/coleam00/excalidraw-diagram-skill)
+.agents/skills/excalidraw-diagram/
+
+# oh-my-claudecode runtime state (tool uninstalled 2026-09; never track)
+.omc/
+**/.omc/
+
+# Python bytecode
+__pycache__/
+*.pyc

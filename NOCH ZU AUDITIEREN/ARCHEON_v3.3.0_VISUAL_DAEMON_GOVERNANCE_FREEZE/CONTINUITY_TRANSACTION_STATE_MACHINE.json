@@ -1,0 +1,27 @@
+{
+  "id": "ARCHEON-CONTINUITY-STATE-MACHINE-001",
+  "version": "1.0.0",
+  "states": [
+    "CAPTURED",
+    "ANALYZED",
+    "AUTHORITY_VALID",
+    "RELATIONSHIPS_MAPPED",
+    "CAUSALITY_CHECKED",
+    "TODO_IMPACT_MAPPED",
+    "WORKING_STATE_UPDATED",
+    "AUDITED",
+    "REPAIRED_IF_REQUIRED",
+    "REAUDITED",
+    "AUTHORITY_REVALIDATED",
+    "CHECKPOINT_COMMITTED",
+    "RESUME_READY",
+    "CURRENT_CHAT_RESUMED",
+    "HOLD",
+    "CONFLICT_QUARANTINE",
+    "INCOMPLETE_EVIDENCE",
+    "WRITE_BLOCKED",
+    "RECOVERY_REQUIRED"
+  ],
+  "terminal_success_state": "CURRENT_CHAT_RESUMED",
+  "automatic_cross_chat_transition": false
+}

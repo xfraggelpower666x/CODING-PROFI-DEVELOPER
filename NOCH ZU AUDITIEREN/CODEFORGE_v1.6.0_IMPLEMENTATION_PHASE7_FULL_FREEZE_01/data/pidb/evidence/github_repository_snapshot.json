@@ -1,0 +1,18 @@
+{
+  "status": "VERIFIED",
+  "repository": "xfraggelpower666x/WebRadio-666SOUNDsDESIGn",
+  "default_branch": "WebRadio-666SOUNDsDESIGn",
+  "head_sha": "acb102383b79f3a7786bb80d51abc872eb2418e3",
+  "package_version": "1.2.22",
+  "package_verify_script": "npm run check && npm test",
+  "permissions_observed": [
+    "admin",
+    "maintain",
+    "pull",
+    "push",
+    "triage"
+  ],
+  "source_type": "github_repository",
+  "authority_rank": 400,
+  "read_method": "GitHub connected read-only inspection during freeze"
+}

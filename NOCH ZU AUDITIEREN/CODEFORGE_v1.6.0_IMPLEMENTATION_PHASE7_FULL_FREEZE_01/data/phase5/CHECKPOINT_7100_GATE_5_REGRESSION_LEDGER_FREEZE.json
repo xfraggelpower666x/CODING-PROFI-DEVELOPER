@@ -1,0 +1,24 @@
+{
+  "actions": [
+    "phase5_core_mode",
+    "connector_candidate_governance",
+    "full_regression",
+    "secret_scan",
+    "portable_freeze"
+  ],
+  "block_from": 6901,
+  "block_to": 7100,
+  "evidence": [
+    "FREEZE/RELEASE_MANIFEST.json",
+    "scripts/verify.py",
+    "src/codeforge/core.py",
+    "src/codeforge/governance.py",
+    "validation/PHASE5_FINAL_VERIFICATION_REPORT.json"
+  ],
+  "gate": "GATE_5_REGRESSION_LEDGER_FREEZE",
+  "network_writes": 0,
+  "radio_writes": 0,
+  "real_connector_writes": 0,
+  "schema": "codeforge-phase5-gate-checkpoint-v1",
+  "status": "PASS"
+}

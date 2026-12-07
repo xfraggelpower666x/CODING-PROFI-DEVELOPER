@@ -1,0 +1,25 @@
+# ARCHEON Sammelmodus Closeout — v3.2.0
+
+```text
+SAMMELMODUS = OFF
+STAGING_BUFFER = CONSUMED
+EXPLICIT_USER_COMMIT = TRUE
+AUTO_COMMIT = FALSE
+UNRESOLVED_STAGED_CANDIDATES = 0
+```
+
+The staged concepts were deduplicated, audited, resolved, and integrated into
+canonical v3.2.0 modules.
+
+Previously conflicted candidates were resolved as follows:
+
+```text
+CRITICAL_TODO_FREEZE_CONFLICT
+-> CLEAN_FREEZE + EXPLICIT ACCEPTED_RISK_FREEZE
+
+FIXED_STORAGE_FIRST_RULE
+-> STORAGE_NEUTRAL VERIFIED SOURCE AUTHORITY
+
+INTEGRATION_MODE_NOVELTY_HOLD
+-> PROFILE LAYER OVER EXISTING ENGINES
+```

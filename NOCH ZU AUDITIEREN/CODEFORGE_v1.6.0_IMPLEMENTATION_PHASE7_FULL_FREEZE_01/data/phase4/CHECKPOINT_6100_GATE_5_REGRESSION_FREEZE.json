@@ -1,0 +1,20 @@
+{
+  "actions": [
+    "regression",
+    "self_transaction",
+    "secret_scan",
+    "ledger_verify",
+    "portable_freeze"
+  ],
+  "block_from": 5901,
+  "block_to": 6100,
+  "evidence": [
+    "scripts/verify.py",
+    "validation/PHASE4_FINAL_VERIFICATION_REPORT.json",
+    "FREEZE/PHASE4/VERIFICATION_REPORT.json"
+  ],
+  "gate": "GATE_5_REGRESSION_FREEZE",
+  "real_remote_writes": 0,
+  "schema": "codeforge-phase4-gate-checkpoint-v1",
+  "status": "PASS"
+}

@@ -1,0 +1,60 @@
+# ARCHEON Completion Evidence Rules — v3.2.0
+
+## Purpose
+
+ARCHEON separates apparent completion from verified completion.
+
+## Completion record
+
+```text
+WORK_ID
+EXPECTED_RESULT
+OBSERVED_RESULT
+EVIDENCE
+READBACK_REQUIRED
+READBACK_RESULT
+DEPENDENCIES_SATISFIED
+OPEN_CONFLICTS
+STATUS
+```
+
+## Gate
+
+`COMPLETE_VERIFIED` requires all applicable conditions:
+
+```text
+EXPECTED_RESULT_DEFINED
+OBSERVED_RESULT_PRESENT
+COMPLETION_EVIDENCE_PRESENT
+REQUIRED_DEPENDENCIES_SATISFIED
+REQUIRED_READBACK_PASS
+NO_UNRESOLVED_BLOCKING_CONFLICT
+```
+
+If any required item is unavailable:
+
+```text
+STATUS = PARTIAL | OPEN | BLOCKED | NOT_VERIFIED
+```
+
+Hardlocks:
+
+```text
+DISPLAY_100_PERCENT_NE_VERIFIED_COMPLETION = TRUE
+ASSUMED_COMPLETION = FORBIDDEN
+SILENT_COMPLETION = FORBIDDEN
+```
+
+
+## v3.2.0 TODO-port completion flow
+
+```text
+NEW_COMPLETION_EVIDENCE
+-> INTAKE_UTILITY_GATE
+-> TODO_CAUSAL_PORT
+-> AFFECTED_WORK_ID
+-> COMPLETION_GATE
+-> COMPLETE_VERIFIED | PARTIAL | OPEN | CONFLICT
+```
+
+No completion state bypasses the TODO causal port when it affects tracked work.

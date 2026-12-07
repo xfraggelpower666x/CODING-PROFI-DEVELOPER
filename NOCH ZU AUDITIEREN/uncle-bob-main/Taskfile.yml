@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+vars:
+  UV: uv run
+  YAML_TARGETS: >-
+    Taskfile.yml .pre-commit-config.yaml .yamllint.yaml .github/workflows/*.yml
+    .agents/skills/ub-governance/references/high-risk-paths.yaml
+
+tasks:
+  sync:
+    desc: Install or update local Python tooling via uv
+    cmd: uv sync
+
+  py:
+    desc: Run repository Python through uv (pass args after --)
+    cmd: "{{.UV}} python {{.CLI_ARGS}}"
+
+  lint-py:
+    desc: Run Ruff
+    cmd: "{{.UV}} ruff check ."
+
+  lint-yaml:
+    desc: Run yamllint in strict mode
+    cmd: "{{.UV}} yamllint --strict {{.YAML_TARGETS}}"
+
+  lint:
+    desc: Run all local lint checks
+    deps:
+      - lint-py
+      - lint-yaml
+
+  test-repo-catalog:
+    desc: Run repository catalog integrity check
+    cmd: "{{.UV}} python scripts/repo-maintenance/check_repo_catalog.py"
+
+  test-package-metadata:
+    desc: Run package metadata integrity check
+    cmd: "{{.UV}} python scripts/repo-maintenance/check_package_metadata.py"
+
+  test-repo-paths:
+    desc: Run repository path and case integrity check
+    cmd: "{{.UV}} python scripts/repo-maintenance/check_repo_paths.py"
+
+  test-skill-schema:
+    desc: Run skill frontmatter and local-reference integrity check
+    cmd: "{{.UV}} python scripts/repo-maintenance/check_skill_schema.py"
+
+  test-governance-integrity:
+    desc: Run governance-surface repo-maintenance checks
+    cmd: "{{.UV}} python scripts/repo-maintenance/check_skill_integrity.py"
+
+  test-integrity:
+    desc: Run repository integrity baseline checks
+    deps:
+      [
+        test-repo-catalog,
+        test-package-metadata,
+        test-repo-paths,
+        test-skill-schema,
+        test-governance-integrity,
+      ]
+
+  test-governance:
+    desc: Run governance script regression tests
+    cmd: >
+      {{.UV}} python -m unittest discover -s tests/skills/ub-governance -p
+      'test_*.py' -v
+
+  test-repo-maintenance:
+    desc: Run repo-maintenance script regression tests
+    cmd: >
+      {{.UV}} python -m unittest discover -s tests/repo_maintenance -p
+      'test_*.py' -v
+
+  test-workflow:
+    desc: Run workflow scaffold regression tests
+    cmd: >
+      {{.UV}} python -m unittest discover -s tests/skills/ub-workflow -p
+      'test_*.py' -v
+
+  docs-sync:
+    desc: Run deterministic documentation drift checks
+    cmd: npm run check:docs-sync
+
+  docs-build:
+    desc: Build the VitePress documentation site
+    cmd: npm run docs:build
+
+  docs-preview:
+    desc: Preview the built VitePress documentation site
+    cmd: npm run docs:preview
+
+  test:
+    desc: Run local test checks
+    deps:
+      - test-integrity
+      - test-governance
+      - test-repo-maintenance
+      - test-workflow
+
+  check:
+    desc: Run lint + test (closest local CI parity)
+    deps:
+      - lint
+      - test
+
+  ci:
+    desc: Alias for check
+    deps:
+      - check
+
+  setup:
+    desc: One-time project setup (install deps + enable pre-commit hooks)
+    cmds:
+      - uv sync
+      - uv run pre-commit install

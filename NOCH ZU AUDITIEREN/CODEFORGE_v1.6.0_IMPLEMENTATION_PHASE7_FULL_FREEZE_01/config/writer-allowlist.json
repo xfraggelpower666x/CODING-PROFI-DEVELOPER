@@ -1,0 +1,102 @@
+{
+  "schema": "codeforge-writer-allowlist-v1",
+  "version": "1.6.0",
+  "mode": "CONTROLLED_LOCAL_MOCK_AND_CONNECTOR_CANDIDATE",
+  "repositories": {
+    "local/codeforge": {
+      "branches": [
+        "implementation-phase5"
+      ],
+      "execution_provider": "local_sandbox",
+      "operations": [
+        "create",
+        "update",
+        "delete"
+      ],
+      "include": [
+        "README.md",
+        "pyproject.toml",
+        "START_CODEFORGE.bat",
+        "VERIFY.bat",
+        "start_codeforge.sh",
+        "verify.sh",
+        "config/**",
+        "docs/**",
+        "schemas/**",
+        "scripts/**",
+        "src/**",
+        "tests/**"
+      ],
+      "exclude": [
+        "**/__pycache__/**",
+        "**/*.pyc",
+        "**/.git/**",
+        "FREEZE/**",
+        "validation/**",
+        "**/.env",
+        "**/.env.*",
+        "**/*secret*",
+        "**/*credential*"
+      ]
+    },
+    "mock/codeforge": {
+      "branches": [
+        "codeforge/phase4-selftest"
+      ],
+      "execution_provider": "mock_github",
+      "operations": [
+        "create",
+        "update",
+        "delete"
+      ],
+      "include": [
+        "README.md",
+        "src/**",
+        "docs/**",
+        "tests/**"
+      ],
+      "exclude": [
+        "**/.env",
+        "**/.env.*",
+        "**/*secret*",
+        "**/*credential*"
+      ],
+      "note": "Deterministic in-memory mock only; no network transport."
+    },
+    "candidate/codeforge": {
+      "branches": [
+        "codeforge/phase5-connector-selftest"
+      ],
+      "execution_provider": "recording_github_connector",
+      "operations": [
+        "create",
+        "update",
+        "delete"
+      ],
+      "include": [
+        "README.md",
+        "src/**",
+        "docs/**",
+        "tests/**"
+      ],
+      "exclude": [
+        "**/.env",
+        "**/.env.*",
+        "**/*secret*",
+        "**/*credential*"
+      ],
+      "note": "Connector candidate test double only; network and real remote execution are forbidden."
+    },
+    "xfraggelpower666x/WebRadio-666SOUNDsDESIGn": {
+      "branches": [
+        "WebRadio-666SOUNDsDESIGn"
+      ],
+      "operations": [],
+      "include": [],
+      "exclude": [
+        "**"
+      ],
+      "note": "Radio remains fully write-blocked in Phase 5. Connector evidence may be read, never mutated."
+    }
+  }
+}

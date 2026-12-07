@@ -1,0 +1,14 @@
+{
+  "name": "666 UNIVERSAL CODEFORGE FRAMEWORK",
+  "version": "1.4.0",
+  "releaseClass": "CLOUDFLARE_GOVERNANCE_AND_SAFE_SUBDOMAIN_AUTOMATION",
+  "parent": "1.3.0",
+  "features": [
+    "registry-first-cloudflare-governance",
+    "automatic-safe-subdomain-planning",
+    "radio-hardlock",
+    "collision-guard",
+    "least-privilege-contract",
+    "live-readback-before-registry-commit"
+  ]
+}

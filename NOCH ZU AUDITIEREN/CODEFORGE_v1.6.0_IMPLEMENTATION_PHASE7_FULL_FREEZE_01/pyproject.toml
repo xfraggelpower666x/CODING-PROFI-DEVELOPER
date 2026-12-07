@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codeforge-engineering-framework"
+version = "1.6.0"
+description = "Evidence-first engineering, continuation and host-bound real connector execution adapter design and evidence framework"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "666SOUNDsDESIGn / CodeForge"}]
+license = {text = "Private project framework"}
+dependencies = []
+
+[project.scripts]
+codeforge = "codeforge.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

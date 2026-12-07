@@ -1,0 +1,36 @@
+{
+  "block_count": 1000,
+  "block_from": 8101,
+  "block_to": 9100,
+  "final_chain_digest": "190ae203bbf2e9d6d2fcb450a52be62cc51ea6ddab8fce67e15fc0da2806e0b5",
+  "gates": [
+    {
+      "from": 8101,
+      "name": "REPOSITORY_SCOPE_AND_UNIVERSAL_CORE",
+      "to": 8300
+    },
+    {
+      "from": 8301,
+      "name": "CONTINUATION_V2_AND_INTERRUPTION_INTEGRATION",
+      "to": 8500
+    },
+    {
+      "from": 8501,
+      "name": "RADIO_SPECIALIZATION_AND_PROTECTED_PATHS",
+      "to": 8700
+    },
+    {
+      "from": 8701,
+      "name": "666PFS_UNIVERSAL_CHILD_CANDIDATE",
+      "to": 8900
+    },
+    {
+      "from": 8901,
+      "name": "REPO_SNAPSHOT_TESTS_FREEZE_READBACK",
+      "to": 9100
+    }
+  ],
+  "production_mutation": false,
+  "repository_root": "engineering/codeforge",
+  "schema": "codeforge-phase7-stats-v1"
+}

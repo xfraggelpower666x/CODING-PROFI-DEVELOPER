@@ -1,0 +1,728 @@
+//! The `entries` table: the transcript of every chat.
+
+use super::model::{Entry, EntryKind, Lane, thread_ids};
+use super::{Store, logged, next_rev, now_ms};
+use crate::LockExt;
+use anyhow::{Result, ensure};
+use rusqlite::{OptionalExtension, params};
+use serde_json::Value;
+use std::fmt::Write as _;
+
+fn row_entry(r: &rusqlite::Row) -> rusqlite::Result<Entry> {
+    let data: String = r.get(6)?;
+    Ok(Entry {
+        seq: r.get(0)?,
+        id: r.get(1)?,
+        bot_id: r.get(2)?,
+        rev: r.get(3)?,
+        kind: r.get(4)?,
+        turn: r.get(5)?,
+        data: serde_json::from_str(&data).unwrap_or(Value::Null),
+        created_at: r.get(7)?,
+        updated_at: r.get(8)?,
+    })
+}
+
+const ENTRY_COLS: &str = "seq, id, bot_id, rev, kind, turn, data, created_at, updated_at";
+/// A bot still winding down after its deletion can't leave lines behind (`?2` is the chat).
+const LIVE_CHAT: &str = "WHERE NOT EXISTS (SELECT 1 FROM bots WHERE id = ?2 AND deleted = 1)";
+/// Leaves out a message the user took back before it went out (`unqueue`): no bot, model or list reads it.
+pub(super) const NOT_REMOVED: &str = "json_extract(data, '$.removed') IS NOT 1";
+/// Leaves out a `/side` question (`chat::side`): an aside no bot, session, memory or room reads.
+const NOT_SIDE: &str = "json_extract(data, '$.side') IS NOT 1";
+/// An approval or choice card still waiting on the user.
+const OPEN_CARD: &str = "(kind = 'permission' AND json_extract(data, '$.status') = 'pending')
+  OR (kind = 'notice' AND json_extract(data, '$.decision') = 1 AND json_extract(data, '$.status') = 'pending')";
+
+/// A request between this computer's bots (no other side named), which `chat::team::restart` settles at start.
+const LOCAL_REQUEST: &str = "kind = 'notice' AND json_extract(data, '$.delegationId') IS NOT NULL
+    AND json_extract(data, '$.botMessage') IS NOT NULL AND json_extract(data, '$.botMessage.peerName') IS NULL";
+
+/// Why a request that was running when the host stopped has no reply.
+pub const INTERRUPTED: &str = "Interrupted by host restart. Partial work may have happened; check before retrying.";
+
+/// What `expire_pending` closed out.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Expired {
+    /// Every card and send it closed.
+    pub closed: usize,
+    /// The choice cards among them.
+    pub decisions: usize,
+}
+
+impl Store {
+    pub fn insert_entry(&self, lane: &Lane, kind: EntryKind, turn: i64, data: &Value) -> Result<Entry> {
+        let c = self.db.locked();
+        let rev = next_rev(&c)?;
+        let now = now_ms();
+        let id = uuid::Uuid::new_v4().to_string();
+        let added = c.execute(
+            &format!(
+                "INSERT INTO entries(id, bot_id, rev, kind, turn, data, created_at, updated_at)
+                 SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7 {LIVE_CHAT}"
+            ),
+            params![id, lane.chat, rev, kind.as_str(), turn, data.to_string(), now],
+        )?;
+        ensure!(added == 1, "the chat was deleted");
+        Ok(Entry {
+            id,
+            seq: c.last_insert_rowid(),
+            bot_id: lane.chat.clone(),
+            rev,
+            kind: kind.as_str().to_owned(),
+            turn,
+            data: data.clone(),
+            created_at: now,
+            updated_at: now,
+        })
+    }
+
+    /// Deterministic IDs make routine transcript publication retryable after a crash.
+    pub fn insert_entry_once(
+        &self,
+        id: &str,
+        lane: &Lane,
+        kind: EntryKind,
+        turn: i64,
+        data: &Value,
+    ) -> Result<(Entry, bool)> {
+        let mut c = self.db.locked();
+        let tx = c.transaction()?;
+        if let Some(entry) =
+            tx.query_row(&format!("SELECT {ENTRY_COLS} FROM entries WHERE id = ?"), [id], row_entry).optional()?
+        {
+            return Ok((entry, false));
+        }
+        let rev = next_rev(&tx)?;
+        let now = now_ms();
+        let added = tx.execute(&format!("INSERT INTO entries(id, bot_id, rev, kind, turn, data, created_at, updated_at) SELECT ?1, ?2, ?3, ?4, ?7, ?5, ?6, ?6 {LIVE_CHAT}"),
+            params![id, lane.chat, rev, kind.as_str(), data.to_string(), now, turn])?;
+        ensure!(added == 1, "the chat was deleted");
+        let entry = tx.query_row(&format!("SELECT {ENTRY_COLS} FROM entries WHERE id = ?"), [id], row_entry)?;
+        tx.commit()?;
+        Ok((entry, true))
+    }
+
+    pub fn update_entry(&self, id: &str, data: &Value) -> Result<Option<Entry>> {
+        self.update_entry_turn(id, None, data)
+    }
+
+    /// [`Self::update_entry`] that also moves the entry into `turn` when given (a queued message on its way out).
+    pub fn update_entry_turn(&self, id: &str, turn: Option<i64>, data: &Value) -> Result<Option<Entry>> {
+        let c = self.db.locked();
+        let rev = next_rev(&c)?;
+        c.execute(
+            "UPDATE entries SET rev = ?2, data = ?3, updated_at = ?4, turn = COALESCE(?5, turn) WHERE id = ?1",
+            params![id, rev, data.to_string(), now_ms(), turn],
+        )?;
+        Ok(c.query_row(&format!("SELECT {ENTRY_COLS} FROM entries WHERE id = ?1"), [id], row_entry).optional()?)
+    }
+
+    /// Updates `entries` (each stamped with the next rev), deletes the `delete` kv rows and saves the `set` ones in one
+    /// transaction, so a crash keeps all of it or none; the entries as updated.
+    pub fn update_entries_kv(
+        &self,
+        entries: &[(String, Value)],
+        delete: &[String],
+        set: &[(String, String)],
+    ) -> Result<Vec<Entry>> {
+        let mut c = self.db.locked();
+        let tx = c.transaction()?;
+        let mut updated = Vec::with_capacity(entries.len());
+        for (id, data) in entries {
+            let rev = next_rev(&tx)?;
+            tx.execute(
+                "UPDATE entries SET rev = ?2, data = ?3, updated_at = ?4 WHERE id = ?1",
+                params![id, rev, data.to_string(), now_ms()],
+            )?;
+            updated.extend(
+                tx.query_row(&format!("SELECT {ENTRY_COLS} FROM entries WHERE id = ?1"), [id], row_entry).optional()?,
+            );
+        }
+        for k in delete {
+            tx.execute("DELETE FROM kv WHERE k = ?1", [k])?;
+        }
+        for (k, v) in set {
+            tx.execute("INSERT INTO kv(k, v) VALUES(?1, ?2) ON CONFLICT(k) DO UPDATE SET v = ?2", params![k, v])?;
+        }
+        tx.commit()?;
+        Ok(updated)
+    }
+
+    /// A rewind (`agent::bot::rewind`): takes back every entry of `bot_id`'s chat from `from_seq` on, in one
+    /// transaction, each stamped with the next rev and marked `removed` (what every client already hides, and no
+    /// bot, model or list reads) and `rewound`. The entries as updated, oldest first.
+    pub fn rewind_entries(&self, bot_id: &str, from_seq: i64) -> Result<Vec<Entry>> {
+        let mut c = self.db.locked();
+        let tx = c.transaction()?;
+        let ids: Vec<String> = {
+            let mut st = tx.prepare(&format!(
+                "SELECT id FROM entries WHERE bot_id = ?1 AND seq >= ?2 AND {NOT_REMOVED} ORDER BY seq"
+            ))?;
+            st.query_map(params![bot_id, from_seq], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?
+        };
+        let mut updated = Vec::with_capacity(ids.len());
+        for id in ids {
+            let rev = next_rev(&tx)?;
+            tx.execute(
+                "UPDATE entries SET rev = ?2, updated_at = ?3,
+                   data = json_set(data, '$.removed', json('true'), '$.rewound', json('true')) WHERE id = ?1",
+                params![id, rev, now_ms()],
+            )?;
+            updated.push(tx.query_row(&format!("SELECT {ENTRY_COLS} FROM entries WHERE id = ?1"), [&id], row_entry)?);
+        }
+        tx.commit()?;
+        Ok(updated)
+    }
+
+    /// Moves an entry back in time, for tests of what happens to old entries.
+    #[cfg(test)]
+    pub fn backdate_entry(&self, id: &str, created_at: i64) {
+        let c = self.db.locked();
+        c.execute("UPDATE entries SET created_at = ?2 WHERE id = ?1", params![id, created_at]).expect("backdate");
+    }
+
+    pub fn entry(&self, id: &str) -> Option<Entry> {
+        let c = self.db.locked();
+        let row = c.query_row(&format!("SELECT {ENTRY_COLS} FROM entries WHERE id = ?1"), [id], row_entry);
+        logged("entry", row.optional()).flatten()
+    }
+
+    pub fn find_by_nonce(&self, bot_id: &str, nonce: &str) -> Option<Entry> {
+        let c = self.db.locked();
+        let row = c.query_row(
+            &format!(
+                "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND kind = 'user' AND json_extract(data, '$.clientNonce') = ?2 ORDER BY seq DESC LIMIT 1"
+            ),
+            params![bot_id, nonce],
+            row_entry,
+        );
+        logged("entry by nonce", row.optional()).flatten()
+    }
+
+    /// What a voice call carried in `bot_id`'s chat (`chat::calls`), oldest first: its messages and final replies.
+    /// The newest `limit` of them.
+    pub fn call_entries(&self, bot_id: &str, call: &str, limit: i64) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st = c.prepare(&format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND json_extract(data, '$.call') = ?2 AND
+               (kind = 'user' OR (kind = 'agent' AND json_extract(data, '$.final') = 1))
+             ORDER BY seq DESC LIMIT ?3"
+        ))?;
+        let mut rows: Vec<Entry> =
+            st.query_map(params![bot_id, call, limit], row_entry)?.collect::<rusqlite::Result<_>>()?;
+        rows.reverse();
+        Ok(rows)
+    }
+
+    pub fn max_turn(&self, bot_id: &str) -> i64 {
+        let c = self.db.locked();
+        let n = c.query_row("SELECT COALESCE(MAX(turn), 0) FROM entries WHERE bot_id = ?1", [bot_id], |r| r.get(0));
+        logged("max turn", n).unwrap_or(0)
+    }
+
+    /// The turn the chat is on: [`Self::max_turn`] without the queued messages, which already hold the turns after
+    /// it. What every client takes as the running turn, so an aside (`chat::side`) stamped with it moves nothing.
+    pub fn live_turn(&self, bot_id: &str) -> i64 {
+        let c = self.db.locked();
+        let n = c.query_row(
+            &format!(
+                "SELECT COALESCE(MAX(turn), 0) FROM entries
+                 WHERE bot_id = ?1 AND json_extract(data, '$.status') IS NOT 'queued' AND {NOT_REMOVED}"
+            ),
+            [bot_id],
+            |r| r.get(0),
+        );
+        logged("live turn", n).unwrap_or(0)
+    }
+
+    /// Whether the agent used a tool in `turn` of `bot_id`'s chat that may have changed something:
+    /// reading, searching, fetching and thinking don't count (ACP tool kinds).
+    pub fn acted_in_turn(&self, bot_id: &str, turn: i64) -> Result<bool> {
+        let c = self.db.locked();
+        Ok(c.query_row(
+            "SELECT EXISTS(SELECT 1 FROM entries WHERE bot_id = ?1 AND turn = ?2 AND kind = 'tool'
+             AND COALESCE(json_extract(data, '$.toolKind'), 'other') NOT IN ('read', 'search', 'fetch', 'think'))",
+            params![bot_id, turn],
+            |r| r.get(0),
+        )?)
+    }
+
+    /// Entries changed after `since`, in the chats clients list: a thread's transcript is fetched by itself
+    /// (`threadEntries`). A fresh client (`since == 0`) only gets the
+    /// newest `cap` entries per bot and pages older ones in with `history`.
+    pub fn entries_since(&self, since: i64, cap: i64) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let threads = thread_ids("bot_id");
+        let sql = if since == 0 {
+            format!(
+                "SELECT {ENTRY_COLS} FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY bot_id ORDER BY seq DESC) AS rn FROM entries
+                   WHERE NOT {threads})
+                 WHERE rn <= ?2 AND rev > ?1 ORDER BY seq"
+            )
+        } else {
+            format!("SELECT {ENTRY_COLS} FROM entries WHERE rev > ?1 AND ?2 > 0 AND NOT {threads} ORDER BY seq")
+        };
+        let mut st = c.prepare(&sql)?;
+        Ok(st.query_map(params![since, cap], row_entry)?.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Older entries of a chat, without the messages taken back: a client hears of those through `entries_since`.
+    pub fn history(&self, bot_id: &str, before_seq: i64, limit: i64) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st = c.prepare(&format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND seq < ?2 AND {NOT_REMOVED}
+             ORDER BY seq DESC LIMIT ?3"
+        ))?;
+        let mut rows: Vec<Entry> =
+            st.query_map(params![bot_id, before_seq, limit], row_entry)?.collect::<rusqlite::Result<_>>()?;
+        rows.reverse();
+        Ok(rows)
+    }
+
+    /// The chat's last `limit` messages with text, the user's and the bot's (narration too), oldest first: what a
+    /// `/side` question is answered from (`chat::side`), without steps or earlier asides.
+    pub fn recent_talk(&self, bot_id: &str, limit: i64) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st = c.prepare(&format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND kind IN ('user', 'agent') AND {NOT_REMOVED}
+               AND {NOT_SIDE} AND TRIM(COALESCE(json_extract(data, '$.text'), '')) <> ''
+             ORDER BY seq DESC LIMIT ?2"
+        ))?;
+        let mut rows: Vec<Entry> = st.query_map(params![bot_id, limit], row_entry)?.collect::<rusqlite::Result<_>>()?;
+        rows.reverse();
+        Ok(rows)
+    }
+
+    /// A chat's messages with files (shared by a bot, attached by the user), newest first: its Library.
+    // ponytail: scans the chat's entries without an index; add one if a long chat's Library gets slow.
+    pub fn file_messages(&self, bot_id: &str, limit: i64) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st = c.prepare(&format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND {NOT_REMOVED}
+               AND (json_array_length(data, '$.files') > 0 OR json_array_length(data, '$.attachments') > 0)
+             ORDER BY seq DESC LIMIT ?2"
+        ))?;
+        Ok(st.query_map(params![bot_id, limit], row_entry)?.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// The user's own messages in `bot_id`'s chat that still wait for their turn (not what the host wrote there, but
+    /// what a thread's chat passed on to it: `relay`), oldest first.
+    pub fn queued_messages(&self, bot_id: &str) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st = c.prepare(&format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND kind = 'user'
+               AND json_extract(data, '$.status') = 'queued'
+               AND (COALESCE(json_extract(data, '$.from'), '') != 'host' OR json_extract(data, '$.relay') = 1)
+             ORDER BY seq"
+        ))?;
+        Ok(st.query_map([bot_id], row_entry)?.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Cards still waiting for the user to sign in to agent `backend`, oldest first.
+    // ponytail: scans notices without an index; sign-ins are rare, add one if it shows up in profiles.
+    pub fn pending_sign_ins(&self, backend: &str) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st = c.prepare(&format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE kind = 'notice'
+               AND json_extract(data, '$.connectionRequest.kind') = 'agent'
+               AND json_extract(data, '$.connectionRequest.status') = 'pending'
+               AND json_extract(data, '$.connectionRequest.backend') = ?1
+             ORDER BY rev"
+        ))?;
+        Ok(st.query_map([backend], row_entry)?.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// The approval and choice cards thread `thread` put in `bot_id`'s chat that still wait on the user, oldest
+    /// first.
+    // ponytail: scans the chat's entries without an index; the watchdog asks every few minutes, only while the thread
+    // works. Add one if it shows up in profiles.
+    pub fn open_cards(&self, bot_id: &str, thread: &str) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st = c.prepare(&format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND ({OPEN_CARD})
+               AND json_extract(data, '$.thread.id') = ?2
+             ORDER BY seq"
+        ))?;
+        Ok(st.query_map([bot_id, thread], row_entry)?.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Chat-visible messages (the user's, final replies) in `bot_id`'s chat that
+    /// contain every term (case-insensitive for ASCII), newest first, from `from` (a `seq`) back.
+    // ponytail: substring scan, no index (CJK needs no tokenizer this way): 0.6 s over 180k messages of one bot.
+    // An FTS5 trigram table once a bot's search passes a second.
+    pub fn search_messages(&self, bot_id: &str, terms: &[String], from: Option<i64>, limit: i64) -> Result<Vec<Entry>> {
+        let mut sql = format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND seq <= ?3 AND {NOT_REMOVED} AND {NOT_SIDE} AND
+               (kind = 'user' OR (kind = 'agent' AND json_extract(data, '$.final') = 1))"
+        );
+        for i in 0..terms.len() {
+            let _ = write!(sql, " AND instr(lower(json_extract(data, '$.text')), ?{}) > 0", i + 4);
+        }
+        sql.push_str(" ORDER BY seq DESC LIMIT ?2");
+        let mut args: Vec<rusqlite::types::Value> =
+            vec![bot_id.to_owned().into(), limit.into(), from.unwrap_or(i64::MAX).into()];
+        args.extend(terms.iter().map(|t| t.to_lowercase().into()));
+        let c = self.db.locked();
+        let mut st = c.prepare(&sql)?;
+        Ok(st.query_map(rusqlite::params_from_iter(args), row_entry)?.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// The newest `limit` bot-to-bot notices in `bot_id`'s main chat that involve `peer_id`, oldest first.
+    pub fn bot_conversation(&self, bot_id: &str, peer_id: &str, limit: i64) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st = c.prepare(&format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND kind = 'notice'
+               AND json_type(data, '$.botMessage') = 'object'
+               AND ?2 IN (json_extract(data, '$.botMessage.sourceBotId'), json_extract(data, '$.botMessage.targetBotId'))
+             ORDER BY seq DESC LIMIT ?3"
+        ))?;
+        let mut rows: Vec<Entry> =
+            st.query_map(params![bot_id, peer_id, limit], row_entry)?.collect::<rusqlite::Result<_>>()?;
+        rows.reverse();
+        Ok(rows)
+    }
+
+    /// Messages in `bot_id`'s chat after `after_seq`, oldest first: the
+    /// user's, final replies and voice calls' transcripts; and in the `groups` it is in, the user's messages, calls'
+    /// transcripts and its own replies (every chat shares one `seq`). Dreaming reads these.
+    pub fn conversation_since(
+        &self,
+        bot_id: &str,
+        groups: &[String],
+        after_seq: i64,
+        limit: i64,
+    ) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st = c.prepare(&format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE seq > ?2 AND {NOT_REMOVED} AND {NOT_SIDE} AND
+               ((bot_id = ?1 AND (kind = 'user' OR (kind = 'agent' AND json_extract(data, '$.final') = 1)
+                  OR (kind = 'notice' AND json_extract(data, '$.transcript') IS NOT NULL)))
+                OR (bot_id IN (SELECT value FROM json_each(?4)) AND (kind = 'user'
+                  OR (kind = 'notice' AND json_extract(data, '$.transcript') IS NOT NULL)
+                  OR (kind = 'agent' AND json_extract(data, '$.final') = 1 AND json_extract(data, '$.author') = ?1))))
+             ORDER BY seq LIMIT ?3"
+        ))?;
+        let groups = serde_json::to_string(groups)?;
+        Ok(st.query_map(params![bot_id, after_seq, limit, groups], row_entry)?.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// The newest entry of a bot's chat.
+    pub fn last_seq(&self, bot_id: &str) -> i64 {
+        let c = self.db.locked();
+        logged(
+            "last seq",
+            c.query_row("SELECT COALESCE(MAX(seq), 0) FROM entries WHERE bot_id = ?1", [bot_id], |r| r.get(0)),
+        )
+        .unwrap_or(0)
+    }
+
+    /// Chat-visible messages (the user's, final replies) in `lane` after `after_seq`, oldest first.
+    pub fn messages_after(&self, lane: &Lane, after_seq: i64, limit: i64) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st = c.prepare(&format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND seq > ?2 AND {NOT_REMOVED} AND {NOT_SIDE} AND
+               (kind = 'user' OR (kind = 'agent' AND json_extract(data, '$.final') = 1))
+             ORDER BY seq DESC LIMIT ?3"
+        ))?;
+        let mut rows: Vec<Entry> =
+            st.query_map(params![lane.chat, after_seq, limit], row_entry)?.collect::<rusqlite::Result<_>>()?;
+        rows.reverse();
+        Ok(rows)
+    }
+
+    /// The newest `limit` tool calls of the work done in `lane` after `after_seq`, newest first: what a handoff's
+    /// ledger reads. Not the bot's own bookkeeping (a message sent, a memory kept), nor turn `except_turn`'s calls.
+    pub fn tools_after(&self, lane: &Lane, after_seq: i64, except_turn: Option<i64>, limit: i64) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st = c.prepare(&format!(
+            "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND seq > ?2 AND {NOT_REMOVED} AND kind = 'tool'
+               AND (?3 IS NULL OR turn != ?3) AND json_extract(data, '$.bookkeeping') IS NOT 1
+             ORDER BY seq DESC LIMIT ?4"
+        ))?;
+        let rows = st.query_map(params![lane.chat, after_seq, except_turn, limit], row_entry)?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// The newest `kind` entry in `lane` after `after_seq`.
+    pub fn last_of_kind(&self, lane: &Lane, kind: EntryKind, after_seq: i64) -> Option<Entry> {
+        let c = self.db.locked();
+        let row = c.query_row(
+            &format!(
+                "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND kind = ?2 AND seq > ?3 AND {NOT_REMOVED}
+                 ORDER BY seq DESC LIMIT 1"
+            ),
+            params![lane.chat, kind.as_str(), after_seq],
+            row_entry,
+        );
+        logged("last entry of kind", row.optional()).flatten()
+    }
+
+    /// The `seq` of `bot`'s last reply in `lane` (0 if it hasn't spoken there).
+    pub fn last_spoke(&self, lane: &Lane, bot: &str) -> i64 {
+        let c = self.db.locked();
+        let n = c.query_row(
+            "SELECT COALESCE(MAX(seq), 0) FROM entries WHERE bot_id = ?1 AND kind = 'agent'
+               AND json_extract(data, '$.final') = 1 AND json_extract(data, '$.author') = ?2",
+            params![lane.chat, bot],
+            |r| r.get(0),
+        );
+        logged("last spoke", n).unwrap_or(0)
+    }
+
+    /// `bot_id`'s newest finished agent reply, however many steps came after it.
+    pub fn last_reply(&self, bot_id: &str) -> Option<Entry> {
+        let c = self.db.locked();
+        let row = c.query_row(
+            &format!(
+                "SELECT {ENTRY_COLS} FROM entries WHERE bot_id = ?1 AND kind = 'agent'
+                   AND json_extract(data, '$.final') = 1 AND {NOT_REMOVED} ORDER BY seq DESC LIMIT 1"
+            ),
+            [bot_id],
+            row_entry,
+        );
+        logged("last reply", row.optional()).flatten()
+    }
+
+    /// Every exchange notice of requests between this computer's bots that one of them shows still open (`queued`,
+    /// `sent`), oldest first, so a request's sender's notice comes before its recipient's. Ended ones too: a host
+    /// that stopped between saving a request's two notices left only one of them ended.
+    pub fn unfinished_requests(&self) -> Result<Vec<Entry>> {
+        self.local_requests(&format!(
+            "json_extract(data, '$.delegationId') IN (SELECT json_extract(data, '$.delegationId') FROM entries
+              WHERE {LOCAL_REQUEST} AND json_extract(data, '$.status') IN ('queued', 'sent'))"
+        ))
+    }
+
+    /// Local senders' exchange notices whose outcome their reply turn never took (`relaying`), oldest first.
+    pub fn unrelayed_replies(&self) -> Result<Vec<Entry>> {
+        self.local_requests("json_extract(data, '$.relaying') = 1")
+    }
+
+    // ponytail: scans notices without an index, once per host start.
+    fn local_requests(&self, condition: &str) -> Result<Vec<Entry>> {
+        let c = self.db.locked();
+        let mut st =
+            c.prepare(&format!("SELECT {ENTRY_COLS} FROM entries WHERE {LOCAL_REQUEST} AND {condition} ORDER BY seq"))?;
+        Ok(st.query_map([], row_entry)?.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Permission and choice cards left `pending` (and sends left `queued`) by a crash or restart
+    /// can never be honored; returns how many were closed out. Requests between this computer's bots are left to
+    /// `chat::team::restart`, which sends them again or tells their senders.
+    pub fn expire_pending(&self) -> Result<Expired> {
+        let ids: Vec<String> = {
+            let c = self.db.locked();
+            let mut st = c.prepare(&format!(
+                "SELECT id FROM entries WHERE {OPEN_CARD}
+                  OR (kind = 'user' AND json_extract(data, '$.status') = 'queued')
+                  OR (kind = 'notice' AND json_extract(data, '$.delegationId') IS NOT NULL
+                      AND json_extract(data, '$.status') IN ('queued', 'sent') AND NOT ({LOCAL_REQUEST}))"
+            ))?;
+            st.query_map([], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?
+        };
+        let mut decisions = 0;
+        for id in &ids {
+            if let Some(mut e) = self.entry(id) {
+                let status = if crate::chat::decision::is_card(&e) {
+                    crate::chat::decision::mark_expired(&mut e.data, crate::chat::decision::Expiry::Restart.text());
+                    self.update_entry(id, &e.data)?;
+                    decisions += 1;
+                    continue;
+                } else if e.kind == EntryKind::Notice.as_str() {
+                    let heading = e.data["heading"].as_str().unwrap_or("Bot request");
+                    e.data["text"] = format!("{heading}\n{INTERRUPTED}").into();
+                    if let Some(message) = e.data.get_mut("botMessage").and_then(Value::as_object_mut) {
+                        message.insert("detail".into(), INTERRUPTED.into());
+                    }
+                    e.data["style"] = "error".into();
+                    "failed"
+                } else if e.kind == EntryKind::User.as_str() {
+                    "failed"
+                } else {
+                    "expired"
+                };
+                e.data["status"] = status.into();
+                self.update_entry(id, &e.data)?;
+                if e.kind == EntryKind::Permission.as_str() {
+                    // Its chat's badge counted the card (`Store::badge`): resync the bot.
+                    self.touch_bot(&e.bot_id)?;
+                }
+            }
+        }
+        Ok(Expired { closed: ids.len(), decisions })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::store::tests::temp_store;
+    use serde_json::json;
+
+    #[test]
+    fn history_search_matches_every_term_in_chat_messages() {
+        let s = temp_store();
+        let main = Lane::main("b1");
+        s.insert_entry(&main, EntryKind::User, 1, &json!({"text": "我們用 Swift 6 寫 Codync"})).unwrap();
+        s.insert_entry(&main, EntryKind::Agent, 1, &json!({"text": "swift narration", "final": false})).unwrap();
+        s.insert_entry(&main, EntryKind::Agent, 1, &json!({"text": "Swift 6 strict mode is on", "final": true}))
+            .unwrap();
+        s.insert_entry(&Lane::main("b2"), EntryKind::User, 1, &json!({"text": "Swift 6 elsewhere"})).unwrap();
+        let texts = |terms: &[&str]| -> Vec<String> {
+            let terms: Vec<String> = terms.iter().map(|t| (*t).to_owned()).collect();
+            s.search_messages("b1", &terms, None, 10)
+                .unwrap()
+                .into_iter()
+                .map(|e| e.data["text"].as_str().unwrap().to_owned())
+                .collect()
+        };
+        assert_eq!(texts(&["SWIFT", "6"]), ["Swift 6 strict mode is on", "我們用 Swift 6 寫 Codync"]);
+        assert_eq!(texts(&["codync", "寫"]), ["我們用 Swift 6 寫 Codync"]);
+        assert_eq!(texts(&["narration"]).len(), 0);
+    }
+
+    #[test]
+    fn history_search_reads_back_from_a_message() {
+        let s = temp_store();
+        let main = Lane::main("b1");
+        let seqs: Vec<i64> = (1..=4)
+            .map(|i| s.insert_entry(&main, EntryKind::User, 1, &json!({"text": format!("note {i}")})).unwrap().seq)
+            .collect();
+        let texts = |terms: &[String], from| -> Vec<String> {
+            let rows = s.search_messages("b1", terms, from, 2).unwrap();
+            rows.into_iter().map(|e| e.data["text"].as_str().unwrap().to_owned()).collect()
+        };
+        assert_eq!(texts(&[], Some(seqs[2])), ["note 3", "note 2"], "starts at the message itself");
+        assert_eq!(texts(&["1".to_owned()], Some(seqs[2])), ["note 1"]);
+        assert_eq!(texts(&[], None), ["note 4", "note 3"]);
+    }
+
+    /// Dreaming reads the groups a bot is in as the user's words and its own replies, not its teammates'.
+    #[test]
+    fn dreaming_reads_the_users_words_and_its_own_replies_in_its_groups() {
+        let s = temp_store();
+        let (main, room, other) = (Lane::main("b1"), Lane::main("g"), Lane::main("g2"));
+        let said = |lane: &Lane, kind, data: Value| s.insert_entry(lane, kind, 1, &data).unwrap().id;
+        let own = said(&main, EntryKind::User, json!({"text": "hi"}));
+        let asked = said(&room, EntryKind::User, json!({"text": "plan the launch"}));
+        let answered = said(&room, EntryKind::Agent, json!({"text": "on it", "final": true, "author": "b1"}));
+        said(&room, EntryKind::Agent, json!({"text": "me too", "final": true, "author": "b2"}));
+        said(&room, EntryKind::Agent, json!({"text": "thinking", "author": "b1"}));
+        said(&other, EntryKind::User, json!({"text": "not its room"}));
+        let ids = |rows: Vec<Entry>| rows.into_iter().map(|e| e.id).collect::<Vec<_>>();
+        assert_eq!(ids(s.conversation_since("b1", &["g".to_owned()], 0, 10).unwrap()), [own.clone(), asked, answered]);
+        assert_eq!(ids(s.conversation_since("b1", &[], 0, 10).unwrap()), [own]);
+    }
+
+    #[test]
+    fn a_message_taken_back_reaches_no_reader() {
+        let s = temp_store();
+        let main = Lane::main("b1");
+        let file = json!([{"name": "a.png", "size": 1}]);
+        let kept = s.insert_entry(&main, EntryKind::User, 1, &json!({"text": "ship it", "attachments": file})).unwrap();
+        let gone = json!({"text": "ship the prod table", "attachments": file, "status": "cancelled", "removed": true});
+        s.insert_entry(&main, EntryKind::User, 2, &gone).unwrap();
+        let ids = |rows: Vec<Entry>| rows.into_iter().map(|e| e.id).collect::<Vec<_>>();
+        let kept = [kept.id];
+        assert_eq!(ids(s.messages_after(&main, 0, 10).unwrap()), kept, "recaps, calls and rooms");
+        assert_eq!(ids(s.conversation_since("b1", &[], 0, 10).unwrap()), kept, "dreaming");
+        assert_eq!(ids(s.search_messages("b1", &["ship".to_owned()], None, 10).unwrap()), kept, "memory search");
+        assert_eq!(ids(s.file_messages("b1", 10).unwrap()), kept, "the Library");
+        assert_eq!(ids(s.recent_talk("b1", 10).unwrap()), kept, "a side question's snapshot");
+        assert_eq!(ids(s.history("b1", i64::MAX, 10).unwrap()), kept, "paging, handoffs and calls");
+        assert_eq!(s.last_message("b1").unwrap().text, "ship it", "the roster");
+    }
+
+    #[test]
+    fn a_side_question_reaches_no_reader_of_the_conversation() {
+        let s = temp_store();
+        let main = Lane::main("b1");
+        let kept = s.insert_entry(&main, EntryKind::User, 1, &json!({"text": "ship it"})).unwrap();
+        s.insert_entry(&main, EntryKind::User, 2, &json!({"text": "/side ship what?", "side": true})).unwrap();
+        let ids = |rows: Vec<Entry>| rows.into_iter().map(|e| e.id).collect::<Vec<_>>();
+        let kept = [kept.id];
+        assert_eq!(ids(s.messages_after(&main, 0, 10).unwrap()), kept, "sessions, calls and rooms");
+        assert_eq!(ids(s.conversation_since("b1", &[], 0, 10).unwrap()), kept, "dreaming");
+        assert_eq!(ids(s.search_messages("b1", &["ship".to_owned()], None, 10).unwrap()), kept, "memory search");
+        assert_eq!(ids(s.recent_talk("b1", 10).unwrap()), kept, "the next side question's snapshot");
+    }
+
+    #[test]
+    fn a_ledger_reads_the_work_of_the_turns_before_the_running_one() {
+        let s = temp_store();
+        let main = Lane::main("b1");
+        let tool = |turn, data: Value| s.insert_entry(&main, EntryKind::Tool, turn, &data).unwrap();
+        let edit = tool(1, json!({"title": "Edit a.rs"}));
+        tool(1, json!({"title": "Edit MEMORY.md", "bookkeeping": true}));
+        let test = tool(2, json!({"title": "cargo test", "bookkeeping": false}));
+        s.insert_entry(&main, EntryKind::User, 3, &json!({"text": "Now the docs"})).unwrap();
+        tool(3, json!({"title": "Edit b.rs"}));
+        let ids = |rows: Vec<Entry>| rows.into_iter().map(|e| e.id).collect::<Vec<_>>();
+        let read = |after, except, limit| ids(s.tools_after(&main, after, except, limit).unwrap());
+        let (edit_id, test_id) = (edit.id.as_str(), test.id.as_str());
+        assert_eq!(read(0, Some(3), 10), [test_id, edit_id], "newest first, no bookkeeping");
+        assert_eq!(read(0, Some(3), 1), [test_id], "the running turn's calls take no place in the limit");
+        assert_eq!(read(edit.seq, Some(3), 10), [test_id]);
+        assert_eq!(read(0, None, 10).len(), 3, "between turns nothing is left out");
+    }
+
+    #[test]
+    fn restart_expires_pending_cards_and_queued_sends() {
+        let s = temp_store();
+        s.insert_entry(&Lane::main("b1"), EntryKind::Permission, 1, &serde_json::json!({"status": "pending"})).unwrap();
+        let q =
+            s.insert_entry(&Lane::main("b1"), EntryKind::User, 2, &serde_json::json!({"status": "queued"})).unwrap();
+        s.insert_entry(&Lane::main("b1"), EntryKind::User, 1, &serde_json::json!({"status": "sent"})).unwrap();
+        assert_eq!(s.expire_pending().unwrap().closed, 2);
+        assert_eq!(s.entry(&q.id).unwrap().data["status"], "failed");
+        assert_eq!(s.expire_pending().unwrap().closed, 0, "idempotent");
+    }
+
+    #[test]
+    fn restart_expires_choice_notices_but_keeps_answered_choices() {
+        let s = temp_store();
+        let card = |status| serde_json::json!({"decision":true,"text":"Choose?\n1. A\n2. B","choices":["A","B"],"status":status});
+        let pending = s.insert_entry(&Lane::main("b"), EntryKind::Notice, 1, &card("pending")).unwrap();
+        let answered = s.insert_entry(&Lane::main("b"), EntryKind::Notice, 1, &card("answered")).unwrap();
+        assert_eq!(s.expire_pending().unwrap(), Expired { closed: 1, decisions: 1 }, "counted for analytics");
+        assert_eq!(s.entry(&pending.id).unwrap().data["status"], "expired");
+        assert!(s.entry(&pending.id).unwrap().data["text"].as_str().unwrap().contains("host restarted"));
+        assert_eq!(s.entry(&answered.id).unwrap().data["status"], "answered");
+        assert_eq!(s.expire_pending().unwrap().closed, 0);
+    }
+
+    #[test]
+    fn bot_conversation_lists_one_peers_notices_oldest_first() {
+        let s = temp_store();
+        let notice = |bot: &str, source: &str, target: &str, text: &str| {
+            let data = json!({"text": text, "sourceBotId": source, "targetBotId": target,
+                "botMessage": {"sourceBotId": source, "targetBotId": target, "text": text}});
+            s.insert_entry(&Lane::main(bot), EntryKind::Notice, 1, &data).unwrap();
+        };
+        notice("a", "a", "b", "first");
+        notice("a", "a", "c", "other peer");
+        notice("a", "b", "a", "second");
+        notice("b", "a", "b", "other chat");
+        s.insert_entry(&Lane::main("a"), EntryKind::Notice, 1, &json!({"text": "plain"})).unwrap();
+        let old = s
+            .insert_entry(
+                &Lane::main("a"),
+                EntryKind::Notice,
+                1,
+                &json!({"text": "Messaged b: old", "heading": "Messaged b: old", "delegationId": "old",
+                "sourceBotId": "a", "targetBotId": "b", "status": "completed"}),
+            )
+            .unwrap();
+        let old_data = old.data.clone();
+        let texts: Vec<_> = s
+            .bot_conversation("a", "b", 10)
+            .unwrap()
+            .into_iter()
+            .map(|e| e.data["text"].as_str().unwrap().to_owned())
+            .collect();
+        assert_eq!(texts, ["first", "second"]);
+        assert_eq!(s.entry(&old.id).unwrap().data, old_data, "existing notice is untouched");
+        assert_eq!(s.bot_conversation("a", "b", 1).unwrap().len(), 1, "limit keeps the newest");
+    }
+}

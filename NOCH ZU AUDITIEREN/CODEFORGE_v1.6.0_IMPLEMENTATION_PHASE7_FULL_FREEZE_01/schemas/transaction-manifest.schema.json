@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodeForge Transaction Manifest",
+  "type": "object",
+  "required": ["schema", "transaction_id", "proposal_id", "authorization_id", "state", "digest"],
+  "properties": {
+    "schema": {"const": "codeforge-transaction-manifest-v1"},
+    "state": {"enum": ["PLANNED", "AUTHORIZED", "PREPARED", "APPLIED", "READBACK_PASS", "COMMITTED", "ROLLBACK_REQUIRED", "ROLLED_BACK", "FAILED"]},
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

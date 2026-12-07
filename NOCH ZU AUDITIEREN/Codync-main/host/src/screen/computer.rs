@@ -1,0 +1,216 @@
+//! Bots operating the computer: the `computer` MCP tools and signing in; who is in control is the computer lock
+//! (`lock.rs`).
+//! Tools run on the computer-use driver (`cua.rs`); on Linux desktops it doesn't support, on
+//! Codync Screen's portal input (`helper_tools.rs`).
+
+#[cfg(target_os = "linux")]
+use super::helper_tools;
+use super::{Screen, cua};
+use crate::hub::Hub;
+use anyhow::{Result, anyhow, bail};
+use serde_json::{Value, json};
+use std::sync::Arc;
+
+const TYPE_LOGIN: &str = "type_login";
+
+/// What runs the tools on this computer.
+#[derive(Clone, Copy)]
+enum Backend {
+    Driver,
+    #[cfg(target_os = "linux")]
+    Helper,
+}
+
+#[cfg(not(target_os = "linux"))]
+fn backend() -> Backend {
+    Backend::Driver
+}
+
+#[cfg(target_os = "linux")]
+fn backend() -> Backend {
+    if cua::linux_session() && cua::executable().is_some() { Backend::Driver } else { Backend::Helper }
+}
+
+impl Screen {
+    /// Whether bots may use the computer here: Windows needs nothing else; macOS and Linux run
+    /// their part through Codync Screen, which runs while Remote screen is on.
+    pub(super) fn computer_use(&self) -> bool {
+        cfg!(windows) || self.enabled()
+    }
+}
+
+/// The `computer` MCP tools on this computer.
+pub async fn computer_tools(hub: &Arc<Hub>) -> Value {
+    let screen = &hub.screen;
+    let mut tools = match backend() {
+        Backend::Driver => cua::tools(screen).await,
+        #[cfg(target_os = "linux")]
+        Backend::Helper => helper_tools::tools(),
+    };
+    if cfg!(not(windows)) {
+        tools.push(type_login_tool());
+    }
+    json!({"tools": tools})
+}
+
+/// `bot`'s config, when it may use the computer now.
+fn allowed(hub: &Hub, bot: &str) -> Result<crate::store::BotConfig> {
+    let row = hub.store.bot(bot)?.filter(|r| !r.deleted).ok_or_else(|| anyhow!("unknown bot"))?;
+    // A thread uses the computer only while its bot does, as `manage::call` checks both.
+    let bot_on = !row.config.is_thread()
+        || hub.store.bot(row.config.owner())?.is_some_and(|owner| !owner.deleted && owner.config.computer);
+    if !(row.config.computer && bot_on) {
+        bail!("Computer use is turned off for this bot.");
+    }
+    if !hub.screen.computer_use() {
+        bail!("Remote screen is turned off on this computer. Turn it on in Codync's menu there.");
+    }
+    Ok(row.config)
+}
+
+/// `bot`'s switches again once `call` has the computer, as they may have been turned off while it waited: one turned
+/// off gives the computer back.
+fn recheck<'a>(hub: &Hub, bot: &str, call: super::lock::Call<'a>) -> Result<super::lock::Call<'a>> {
+    if let Err(error) = allowed(hub, bot) {
+        drop(call);
+        hub.screen.release(bot);
+        return Err(error);
+    }
+    Ok(call)
+}
+
+/// Runs one `computer` tool for `bot`: `{content, isError?}` for the agent.
+pub async fn computer(hub: &Arc<Hub>, bot: &str, name: &str, args: Value) -> Result<Value> {
+    let cfg = allowed(hub, bot)?;
+    let screen = &hub.screen;
+    let backend = backend();
+    let read_only = match backend {
+        _ if name == TYPE_LOGIN => false,
+        Backend::Driver if !cua::offered(name) => bail!("unknown computer tool `{name}`"),
+        Backend::Driver => cua::read_only(name),
+        #[cfg(target_os = "linux")]
+        Backend::Helper => helper_tools::read_only(name),
+    };
+    let _call = recheck(hub, bot, super::lock::take(hub, &cfg, read_only).await?)?;
+    if name == TYPE_LOGIN {
+        return type_login(hub, bot, backend, args).await;
+    }
+    match backend {
+        Backend::Driver => cua::call(screen, bot, name, args).await,
+        #[cfg(target_os = "linux")]
+        Backend::Helper => helper_tools::run(screen, name, args).await,
+    }
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum LoginField {
+    Username,
+    Password,
+}
+
+#[derive(serde::Deserialize)]
+struct LoginArgs {
+    login: String,
+    field: LoginField,
+    pid: Option<i64>,
+}
+
+fn type_login_tool() -> Value {
+    json!({
+        "name": TYPE_LOGIN,
+        "description": "Type a saved login (see list_logins / request_login) into an app's focused sign-in field: click the field first, then pass that app's `pid`. Works only when the field belongs to the login's website or app; `password` only into a password field. You never see the value.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "login": {"type": "string", "description": "The login's id."},
+                "field": {"type": "string", "enum": ["username", "password"]},
+                "pid": {"type": "integer", "description": "The app with the sign-in field (from list_windows); the frontmost app when left out."},
+            },
+            "required": ["login", "field"],
+        },
+    })
+}
+
+/// Types a saved login only into its own site or app, and a password only into a password
+/// field, so a misled bot can't paste it into a page or chat that would show it. Codync Screen
+/// checks the focused field (accessibility): which app, which web page, whether it's secure.
+/// Windows has no Codync Screen to check it yet.
+async fn type_login(hub: &Arc<Hub>, bot: &str, backend: Backend, args: Value) -> Result<Value> {
+    if cfg!(windows) {
+        bail!("type_login isn't available on Windows yet. Ask the user to sign in themselves.");
+    }
+    let a: LoginArgs = serde_json::from_value(args).map_err(|e| anyhow!("invalid type_login call: {e}"))?;
+    let login = crate::market::logins::get(&hub.store, &a.login)?;
+    let screen = &hub.screen;
+    let focus = screen.link()?.request("focusedField", json!({"pid": a.pid})).await?;
+    let app = focus["app"].as_str().unwrap_or_default();
+    let url = focus["url"].as_str();
+    if !crate::market::logins::matches(&login.site, url, app) {
+        bail!(
+            "The focused field is in {}, not {}. Open {} and click its sign-in field first.",
+            url.unwrap_or(app),
+            login.site,
+            login.site
+        );
+    }
+    let text = match a.field {
+        LoginField::Username => login.username,
+        LoginField::Password => {
+            if focus["secure"] != true {
+                bail!("Click into the password field first; type_login types a password only into a password field.");
+            }
+            crate::market::passwords::resolve(&hub.store, &login.password).await?
+        }
+    };
+    match backend {
+        Backend::Driver => {
+            // macOS: into the checked app, in the background; Linux: the active window it checked.
+            let args = if cfg!(target_os = "macos") {
+                json!({"pid": focus["pid"], "text": text})
+            } else {
+                json!({"scope": "desktop", "text": text})
+            };
+            // The driver's answer may quote what it typed: the agent gets only the outcome.
+            let res = cua::call(screen, bot, "type_text", args).await?;
+            if res["isError"] == true {
+                bail!("Couldn't type into {app}'s field. Click it again and retry.");
+            }
+            Ok(
+                json!({"content": [{"type": "text", "text": format!("Typed the saved value into {app}. Take a fresh look to check it landed.")}]}),
+            )
+        }
+        #[cfg(target_os = "linux")]
+        Backend::Helper => helper_tools::type_text(screen, text).await,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn a_call_whose_computer_use_was_turned_off_while_it_waited_gives_the_computer_back() {
+        let dir = std::env::temp_dir().join(format!("codync-computer-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let store = crate::store::Store::open(std::path::Path::new(":memory:")).unwrap();
+        let identity = crate::remote::identity::Identity::load_or_create(&dir).unwrap();
+        let hub = Hub::new(store, "computer-test".into(), identity, "t".into(), 0);
+        let mika: crate::store::BotConfig =
+            serde_json::from_value(json!({"id": "mika", "name": "Mika", "backend": "claude", "cwd": "/tmp"})).unwrap();
+        hub.store.save_bot(&mika).unwrap();
+        let call = super::super::lock::take(&hub, &mika, false).await.unwrap();
+        assert_eq!(hub.screen.state()["agentBot"], "mika");
+        let refused = recheck(&hub, "mika", call).err().expect("refused").to_string();
+        assert_eq!(refused, "Computer use is turned off for this bot.");
+        assert!(hub.screen.state()["agentBot"].is_null(), "it gave the computer back");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn type_login_names_its_target() {
+        let t = type_login_tool();
+        assert_eq!(t["inputSchema"]["required"], json!(["login", "field"]));
+        assert!(t["inputSchema"]["properties"]["pid"].is_object());
+    }
+}

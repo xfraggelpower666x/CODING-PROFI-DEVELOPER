@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "required": [
+    "schema",
+    "source_repository",
+    "source_commit",
+    "production_origin",
+    "identity_path",
+    "execution_enabled",
+    "status",
+    "digest"
+  ],
+  "type": "object"
+}

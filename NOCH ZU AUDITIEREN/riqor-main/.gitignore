@@ -1,0 +1,41 @@
+.runs/
+work/
+dist/
+.DS_Store
+*.pending-*
+*.backup
+.skill-curation-stage.*/
+__pycache__/
+*.pyc
+.agent-kernel/project.json
+
+# Isolated implementation worktrees & state
+.worktrees/
+.riqor/
+
+# Development & evaluation docs / benchmarks
+BASELINE.md
+FINAL_EVALUATION.md
+PLUGIN_EVALUATION.md
+SKILL_CURATION.md
+baseline-results.*
+final-results.*
+docs/preview/
+graphify-out/
+holdouts/
+graders/
+04-projects/
+
+
+# Local planning, evaluation, and generated development artifacts
+docs/superpowers/
+.planning/
+graphify-out/
+BASELINE.md
+FINAL_EVALUATION.md
+EVOLUTION_LOG.md
+PLUGIN_EVALUATION.md
+SKILL_CURATION.md
+baseline-results.*
+final-results.*
+packages/riqor/*.tgz

@@ -1,0 +1,122 @@
+# Composer behavior and regression checks
+
+The Electron composer keeps the draft behavior previously fixed in `080b602`
+(per-conversation drafts) and `f0abd80` (Shift-Return). Drafts also survive restarting
+the client.
+
+## Text and keyboard
+
+- Desktop: Return sends; Shift-Return and Option/Alt-Return insert a newline.
+  Confirming a CJK input-method candidate or holding Return does not send.
+- The desktop field (`views/chat/ComposerField.tsx`) is a plain-text `contenteditable`
+  that CSS sizes from one to eight lines, then it scrolls internally; it steps a line at
+  a time, without a growth animation. The draft stays plain text: Shift-Return inserts a
+  `\n` into it rather than a block, a paste goes in as plain text, and copying or cutting
+  gives the draft's text. A `/<skill id>` word of a skill the bot has on draws as a chip
+  ([commands](../features/marketplace.md#commands)) that copies as its `/<id>`. Drawing a
+  chip replaces the element's children, which the browser's undo can't follow, so the
+  field keeps its own undo and redo (`composer-history.ts`: ⌘Z / Ctrl+Z, ⇧⌘Z,
+  Ctrl+Shift+Z / Ctrl+Y and the Edit menu; letters typed in a row are one step).
+- The call, send, stop and interrupt actions share one button. Its symbol and
+  colors transition without replacing the button or losing keyboard focus.
+- Attachment rows, mention suggestions and the conversation inspector animate
+  both opening and closing. Rapid toggles cancel pending reveal callbacks.
+  Reduced Motion removes these transitions.
+- iOS keeps its native multiline field, keyboard and existing Motion animations.
+  Programmatic draft replacements clear the previous `TextSelection` before changing
+  the string; iOS 18 can otherwise trap while converting stale indices to UTF-16.
+  Keyboard edits bind directly to the local text and selection to preserve IME input.
+  With a hardware keyboard (iPhone/iPad), Return inserts a newline at the cursor
+  and ⌘↩ sends (send state only); on Android, Enter inserts a newline and
+  Ctrl/Meta+Enter sends (send state only).
+  The terminal uses immediate text layout, with Shift/Alt-Enter (where supported)
+  or Ctrl+J for a newline; it has no voice button or graphical inspector animation.
+
+## Attachments
+
+iPhone and the desktop app show local image attachments as thumbnails above the text field,
+with a remove button in the upper-right corner. The entire image fits inside the
+preview; its original data remains the attachment sent to the host. On iPhone,
+ImageIO creates display-sized thumbnails off the main actor; the desktop app
+(`views/chat/ComposerAttachment.tsx`) lets the browser decode the image. Invalid image data falls
+back to the filename chip, as do non-image files. Multiple attachments scroll
+horizontally and remain removable individually.
+
+On the iPhone a copied image goes in through the field's own Paste (its edit
+menu, ⌘V) or **Paste** in the + menu. To offer Paste, the composer only checks
+whether the clipboard holds an image (`hasImages`, and `changeCount` while the
+field edits: no content read, no paste notice); it never suggests the clipboard
+on its own and attaches nothing until the user pastes. Picking a photo or image file uses the same preview.
+A draft containing only attachments shows Send, including when another reply is
+running (the message is queued).
+
+The terminal UI keeps its filename row and backspace removal: its text renderer does
+not implement terminal image protocols. Sending and limits: [file attachments](../features/file-attachments.md).
+
+While replying to a message, the composer shows its quote on top: `text.bubble`, “text”
+on one line and an X that cancels (the terminal UI: `↳ “…”`, esc cancels). The
+placeholder reads "Reply…", and leaving the chat cancels the reply. See
+[replies](../features/groups-and-replies.md).
+
+## Queued messages
+
+While the bot works anywhere (its own chat, a room, a routine), the user's queued messages leave the transcript and
+wait above the box, oldest first, one line each: the desktop's tray tucked under the composer's top edge
+(`views/chat/QueuedMessages.tsx`), the phones' card over the box (`Chat/QueuedMessages.swift`,
+`QueuedMessages.kt`), the terminal's band over its input (`view/queue.rs`). An idle bot takes the next message at once,
+so the chat keeps showing that one.
+
+A long queue stays bounded, so the chat keeps its room. The desktop's tray stops at about four and a half rows and the
+phones' card at 190 pt/dp, and they scroll, staying where they are with the oldest row (next to go) in view, except
+that a message sent from that device scrolls to its new row. The terminal shows at most three rows and counts the rest.
+
+Each row has icon-only Send now (`arrow.turn.down.right`) and Remove (`trash`); the terminal has `S` (send the oldest
+now) and `D` (take back the newest). A host older than 2.39.0 has neither, so the rows only show. Remove hides the
+message at once and brings it back if the host refuses. What each does on the host:
+[turns](../features/context-and-memory.md#turns).
+
+## Draft lifetime
+
+Text is saved exactly, including leading/trailing whitespace, blank lines and emoji.
+Each chat has its own draft. Switching chats or reopening the client restores its
+text. Deleting a bot removes its drafts.
+
+Desktop stores text in a versioned localStorage record per account context and
+computer, independently of transcript caches. iOS uses its account-scoped
+SharedStore defaults with a separate map per computer. Start over and Delete account on iOS erase
+these values with the rest of the account data; signing out keeps them. Retired desktop/iOS stores cannot
+write late edits over a newly opened store.
+
+The terminal saves text under `CODYNC_HOME` (normally `~/.codync`), in a private,
+atomically replaced `tui-drafts-<URL hash>.json` file for each host endpoint.
+Its existing send flow keeps a draft until delivery succeeds and preserves newer
+text if an earlier send finishes later. Save failures leave text in the session
+and display an error. Desktop/iOS submission transfers the text to their existing
+message/outbox flow and clears only that destination's draft.
+
+Drafts are local to each client, not synchronized between devices. Attachment
+bytes are not persisted across restarts.
+
+## Verification
+
+Run desktop type checking and unit tests, the iOS package tests, and host CI checks
+as described in [development](development.md#component-checks). Regression tests
+cover exact-text restoration, independent destinations, selective clearing,
+retired stores, and send acknowledgements arriving after new text is entered.
+
+The desktop's `e2e/skill-chips.spec.ts` walks the `/` list mid-text, picking, stepping over
+and removing a chip, undo, Shift-Return and sending.
+
+For a host-free visual check using the actual Electron renderer components:
+
+```sh
+cd apps/desktop
+node tools/composer-check/serve.mjs
+# Open http://127.0.0.1:5198/tools/composer-check/
+```
+
+The fixture never connects to the host or sends to a real bot. Check typing,
+chips, undo, Shift-Return, CJK composition, eight-line overflow, width changes, bot switching,
+replies (Toggle reply), reload restoration, offline sending, call/send/stop/interrupt changes,
+attachment removal, inspector opening/closing and Reduced Motion. The fixture's
+sent-message log and drafts are separate from real account data.

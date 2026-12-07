@@ -1,0 +1,11 @@
+{
+  "crc": "PASS",
+  "digest": "af3f7f9ef0f78f16a238b633c061fb4af1e09e51265c205c13ed6e085540b104",
+  "parent_archive": "CODEFORGE_v1.3.0_IMPLEMENTATION_PHASE4_FREEZE_01.zip",
+  "parent_checkpoint": "IMPLEMENTATION_PHASE4_6100",
+  "parent_entries": 233,
+  "parent_sha256": "e45c6be7b70d0179a63429c264fb3379a46fbf706d935f019adc79844b21821f",
+  "parent_version": "1.3.0",
+  "schema": "codeforge-parent-freeze-receipt-v1",
+  "status": "VERIFIED"
+}

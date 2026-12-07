@@ -1,0 +1,12 @@
+{
+  "available_as_verified_host_action": false,
+  "digest": "aa5d277a47e96be1901ebec3c09369a880fd09705a7b9c9f04a3161b9d4e01ac",
+  "fallback_for_real_write": "FORBIDDEN",
+  "impact": "REAL_CONNECTOR_EXECUTION_WRITE_BLOCKED",
+  "provider": "github",
+  "radio_write": false,
+  "required_action": "GitHub.read_branch_head",
+  "schema": "codeforge-host-action-gap-evidence-v1",
+  "status": "OPEN",
+  "test_double_available": true
+}

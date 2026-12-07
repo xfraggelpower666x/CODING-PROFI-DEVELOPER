@@ -1,0 +1,24 @@
+{
+  "actions": [
+    "connector_policy",
+    "connector_candidate_gate",
+    "protected_branch_guard",
+    "allowlist_binding",
+    "real_network_write_fail_closed"
+  ],
+  "block_from": 6301,
+  "block_to": 6500,
+  "evidence": [
+    "config/connector-adapter-policy.json",
+    "config/writer-allowlist.json",
+    "src/codeforge/branch_policy.py",
+    "src/codeforge/connector_gate.py",
+    "src/codeforge/connector_policy.py"
+  ],
+  "gate": "GATE_2_POLICY_SCOPE_CANDIDATE_GATE",
+  "network_writes": 0,
+  "radio_writes": 0,
+  "real_connector_writes": 0,
+  "schema": "codeforge-phase5-gate-checkpoint-v1",
+  "status": "PASS"
+}

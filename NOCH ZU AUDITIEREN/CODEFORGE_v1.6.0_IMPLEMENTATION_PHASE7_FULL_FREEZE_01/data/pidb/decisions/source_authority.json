@@ -1,0 +1,6 @@
+{
+  "status": "VERIFIED",
+  "decision": "CURRENT_GITHUB_REPOSITORY_OVERRIDES_APRIL_ARCHIVES",
+  "reason": "Repository package version 1.2.22 and July deployment/readback commits are newer than April archive snapshots.",
+  "mutation_performed": false
+}

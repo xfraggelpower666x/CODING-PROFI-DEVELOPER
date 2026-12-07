@@ -1,0 +1,12 @@
+{
+  "block_from": 4701,
+  "block_to": 4900,
+  "blocks": 200,
+  "digest": "4cf4441eab026cb7349a35280abda98fb974500d6e0a60e6399b443be27e7164",
+  "gate": "GATE_4_RECOVERY_PROVIDERS_RELEASE",
+  "ledger_head": "3b68cb20ccdec7212dbddb46ca12847368220720d85cc78897f54ded0c7719e7",
+  "radio_writes": 0,
+  "remote_writes": 0,
+  "schema": "codeforge-internal-gate-checkpoint-v1",
+  "status": "PASS"
+}

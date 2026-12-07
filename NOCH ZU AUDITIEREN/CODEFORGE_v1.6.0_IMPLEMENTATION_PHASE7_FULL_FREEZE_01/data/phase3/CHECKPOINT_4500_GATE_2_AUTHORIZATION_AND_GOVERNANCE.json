@@ -1,0 +1,12 @@
+{
+  "block_from": 4301,
+  "block_to": 4500,
+  "blocks": 200,
+  "digest": "f97535f6d64d6222db3670b280d571bdd9197c6404496c74c29ebb90ec3872b1",
+  "gate": "GATE_2_AUTHORIZATION_AND_GOVERNANCE",
+  "ledger_head": "f130f2c4daf0f9956eb8f0cb60a1d87f49b61dc615de37fe3855124d59f6579a",
+  "radio_writes": 0,
+  "remote_writes": 0,
+  "schema": "codeforge-internal-gate-checkpoint-v1",
+  "status": "PASS"
+}

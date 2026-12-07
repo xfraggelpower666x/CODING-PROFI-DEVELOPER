@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodeForge Execution Authorization",
+  "type": "object",
+  "required": ["schema", "authorization_id", "proposal_id", "proposal_digest", "expires_at", "consumed", "digest"],
+  "properties": {
+    "schema": {"const": "codeforge-execution-authorization-v1"},
+    "authorization_id": {"type": "string"},
+    "proposal_id": {"type": "string"},
+    "proposal_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "consumed": {"type": "boolean"},
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

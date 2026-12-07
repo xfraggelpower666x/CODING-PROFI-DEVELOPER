@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "example": true,
+  "project": "UCA-DEMO",
+  "lineage_id": "demo-parser",
+  "checkpoint_id": "demo-002",
+  "base_commit": "0000000000000000000000000000000000000000",
+  "scope": "Event-Schema in lokalen Fixtures",
+  "approved_work": [
+    "Event-Parser prüfen",
+    "Doku-Links prüfen"
+  ],
+  "open_work": [
+    "Event-Fixture mit revidiertem Feld ausführen"
+  ],
+  "supersedes": "demo-001",
+  "interruption": "Nutzer korrigiert Feldname auf eventId",
+  "strands": [
+    {
+      "id": "event-parser",
+      "depends_on": [],
+      "write_targets": [
+        "fixtures/event.json"
+      ],
+      "status": "PARTIAL",
+      "evidence": [],
+      "return_anchor": "Fixture an die bestätigte Eingabe anpassen"
+    },
+    {
+      "id": "bridge-tests",
+      "depends_on": [
+        "event-parser"
+      ],
+      "write_targets": [],
+      "status": "BLOCKIERT",
+      "evidence": [],
+      "return_anchor": "Nach Parser-Readback Bridge-Test ausführen"
+    },
+    {
+      "id": "docs",
+      "depends_on": [],
+      "write_targets": [],
+      "status": "OFFEN",
+      "evidence": [],
+      "return_anchor": "Doku-Links unabhängig prüfen"
+    }
+  ]
+}

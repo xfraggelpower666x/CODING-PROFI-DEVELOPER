@@ -1,0 +1,36 @@
+{
+  "execution": {
+    "automatic_rollback_required": true,
+    "cloudflare_write_enabled": false,
+    "connector_candidate_test_execution_enabled": false,
+    "connector_head_receipt_required": true,
+    "connector_network_write_enabled": false,
+    "connector_session_receipt_required": true,
+    "exact_authorization_required": true,
+    "exact_head_read_action_required": true,
+    "github_write_enabled": false,
+    "host_adapter_test_execution_enabled": false,
+    "local_sandbox_enabled": false,
+    "mock_remote_execution_enabled": false,
+    "mode": "HOST_BOUND_CONNECTOR_ADAPTER_DESIGN",
+    "readback_required": true,
+    "real_connector_execution_enabled": false,
+    "real_remote_execution_enabled": false,
+    "real_target_allowlist": [],
+    "real_target_allowlist_empty": true,
+    "remote_head_recheck_required": true,
+    "single_use_authorization_required": true
+  },
+  "framework_version": "1.6.0",
+  "mode": "REPOSITORY_INTEGRATED_RADIO_CODING_AGENT_PHASE_7",
+  "output_mode": "MINIMAL",
+  "repository_integration": {
+    "branch": "codeforge/framework-v1.6.0-phase7",
+    "continuation_schema": "codeforge-continuation-v2",
+    "production_branch_write": false,
+    "radio_specialization": "plugins/radio_intelligence",
+    "repository": "xfraggelpower666x/WebRadio-666SOUNDsDESIGn",
+    "root": "engineering/codeforge"
+  },
+  "schema": "codeforge-config-v1"
+}

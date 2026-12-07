@@ -1,0 +1,16 @@
+{
+  "archive": "CODEFORGE_v1.5.0_IMPLEMENTATION_PHASE6_FULL_FREEZE_01.zip",
+  "archive_sha256": "ac1c4874cef755c2d089f15c3b2f9506ef6091d46ef23ff8f38f6963cd7d89ef",
+  "classification": "FULL_FREEZE",
+  "deterministic_double_freeze": true,
+  "release_verification": {
+    "archive": "/mnt/data/CODEFORGE_v1.5.0_IMPLEMENTATION_PHASE6_FULL_FREEZE_01.zip",
+    "crc": "PASS",
+    "entries": 252,
+    "errors": [],
+    "schema": "codeforge-release-verification-v1",
+    "status": "PASS"
+  },
+  "schema": "codeforge-portable-package-verification-v1",
+  "status": "PASS"
+}

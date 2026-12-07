@@ -1,0 +1,26 @@
+{
+  "schema": "codeforge-connector-adapter-policy-v1",
+  "version": "1.0.0",
+  "candidate_mode": true,
+  "real_connector_execution": false,
+  "connector_network_write": false,
+  "isolated_branch_prefixes": ["codeforge/"],
+  "protected_branches": ["main", "master", "production", "WebRadio-666SOUNDsDESIGn"],
+  "providers": {
+    "github": {
+      "candidate_enabled": true,
+      "required_permissions": ["read", "contents_write", "branch_write"],
+      "required_methods": ["GET", "POST", "PUT", "DELETE"],
+      "real_execution_enabled": false,
+      "network_write_enabled": false
+    },
+    "cloudflare": {
+      "candidate_enabled": true,
+      "required_permissions": ["read"],
+      "required_methods": ["GET"],
+      "real_execution_enabled": false,
+      "network_write_enabled": false,
+      "write_transport": "NOT_IMPLEMENTED"
+    }
+  }
+}

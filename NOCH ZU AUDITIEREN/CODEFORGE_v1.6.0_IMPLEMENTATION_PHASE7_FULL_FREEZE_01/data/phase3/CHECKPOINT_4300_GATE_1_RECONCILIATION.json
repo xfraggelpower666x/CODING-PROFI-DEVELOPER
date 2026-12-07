@@ -1,0 +1,12 @@
+{
+  "block_from": 4101,
+  "block_to": 4300,
+  "blocks": 200,
+  "digest": "87152c6bfdde4a69ca85d14c233a3f75efe57c025c69135eee264ca3571f9f27",
+  "gate": "GATE_1_RECONCILIATION",
+  "ledger_head": "b023dfaf648ff7dcbc6cc1e337acc0b737cf3250836800ddcdd8cf8dca4dc443",
+  "radio_writes": 0,
+  "remote_writes": 0,
+  "schema": "codeforge-internal-gate-checkpoint-v1",
+  "status": "PASS"
+}

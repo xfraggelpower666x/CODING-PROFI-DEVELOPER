@@ -1,0 +1,70 @@
+# ARCHEON Interruption Transaction Ledger — v3.2.0
+
+```text
+MODULE_ID = ARCHEON-INTERRUPTION-TRANSACTION-001
+ORDERED_DELTA_LEDGER = ACTIVE
+APPEND_ONLY_HISTORY = TRUE
+```
+
+## Interruption record
+
+Each interruption is retained as an evidence event:
+
+```text
+INTERRUPTION_ID
+SEQUENCE_NUMBER
+PARENT_TASK_ID
+INTERRUPTED_STEP_ID
+ORIGINAL_INPUT_REFERENCE
+CLASSIFICATION
+AFFECTED_COMPONENTS
+RELATIONS
+CAUSAL_STATUS
+SUPERSEDES
+SUPERSEDED_BY
+CHECKPOINT_BEFORE
+STATUS
+```
+
+Later corrections do not erase earlier events.
+
+```text
+EARLIER_DELTA -> SUPERSEDED
+LATER_DELTA -> CORRECTS -> EARLIER_DELTA
+```
+
+## Transaction state machine
+
+```text
+CAPTURED
+-> ANALYZED
+-> AUTHORITY_VALID
+-> RELATIONSHIPS_MAPPED
+-> CAUSALITY_CHECKED
+-> TODO_IMPACT_MAPPED
+-> WORKING_STATE_UPDATED
+-> AUDITED
+-> REPAIRED_IF_REQUIRED
+-> REAUDITED
+-> AUTHORITY_REVALIDATED
+-> CHECKPOINT_COMMITTED
+-> RESUME_READY
+-> CURRENT_CHAT_RESUMED
+```
+
+Failure states:
+
+```text
+HOLD
+CONFLICT_QUARANTINE
+INCOMPLETE_EVIDENCE
+WRITE_BLOCKED
+RECOVERY_REQUIRED
+```
+
+## Manager separation
+
+Capture does not imply integration.
+Integration does not imply audit PASS.
+Audit PASS does not imply completion.
+Checkpoint commit does not imply background execution.

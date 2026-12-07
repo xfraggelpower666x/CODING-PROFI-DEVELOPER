@@ -1,0 +1,52 @@
+{
+  "package": "666_CODE_REVIEWER_INTEGRATION_REPAIR_FREEZE",
+  "version": "v1.0.0",
+  "created": "2026-09-04T20:24:37+02:00",
+  "files": [
+    {
+      "path": "00_ORIGINAL/ORIGINAL_CODE_REVIEWER_PROMPT.md",
+      "bytes": 999,
+      "sha256": "b34e08c85c425c8c7c8d8c8fd6252fb85911459a3d76a0dc879685f0507cdda6"
+    },
+    {
+      "path": "01_INTEGRATED_SYSTEM/CODE_REVIEWER_AUDIT_REPAIR_AGENT_v1_0_0.md",
+      "bytes": 10133,
+      "sha256": "225fc8abad75945df152d2b671bc9aa17fa6dd2b6a362fef2bbd57b7b41e7153"
+    },
+    {
+      "path": "02_AUDIT/INTEGRATION_AUDIT_REPORT_v1_0_0.md",
+      "bytes": 2956,
+      "sha256": "98f73f1d9d60af021c3a2f30224d5c05a10fd5f6f92e546c1a4b601a12119408"
+    },
+    {
+      "path": "03_REPAIR/REPAIR_LOG_v1_0_0.md",
+      "bytes": 1620,
+      "sha256": "352079337f6898ffe8cda6c905b14226231058bd7c7cd5f2576057a9af34ea5c"
+    },
+    {
+      "path": "04_FREEZE/FREEZE_STATE_v1_0_0.md",
+      "bytes": 770,
+      "sha256": "80c9cf2eb6c777daa81b6e931b223384a43ec440e78244ff188fdaac1f9b7c8a"
+    },
+    {
+      "path": "05_BACKUP/SYSTEMSICHERUNG_666_BACKUP_v1_0_0.md",
+      "bytes": 2825,
+      "sha256": "b0bbb49ba810dee962cfbd6deea0965a57095cd66bfaca5c2eb15e6f33cfddc2"
+    },
+    {
+      "path": "99_MANIFEST/MANIFEST.md",
+      "bytes": 824,
+      "sha256": "da21d03726f0e7a643fefd823c2998589e27d83136bb90534ac636670a0ddd2a"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 867,
+      "sha256": "1cb36f1350bc597820ee59976e91ff13ed67295913a088e7981d54ddfbbc90d9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1309,
+      "sha256": "305f7e169ee10052415018709445a1938098ff2119702a6c2bf0ea4b62af717c"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "archive": "CODEFORGE_v1.5.0_IMPLEMENTATION_PHASE6_FULL_FREEZE_01.zip",
+  "classification": "FULL_FREEZE",
+  "detected_freeze_profile": "FULL_FREEZE",
+  "freeze_profile_history_valid": true,
+  "report_status": "PASS",
+  "returncode": 0,
+  "schema": "codeforge-extracted-package-verification-v1",
+  "secret_signals": 0,
+  "status": "PASS",
+  "tests": 207
+}

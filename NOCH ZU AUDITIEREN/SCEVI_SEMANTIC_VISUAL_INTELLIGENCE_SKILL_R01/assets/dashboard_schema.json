@@ -1,0 +1,46 @@
+{
+  "schema_version": "scevi.dashboard.1",
+  "system_id": "CHAOS-MASTER-PRO-2.0",
+  "system_version": "v.sEx 69.69.69.666.69.69",
+  "language": "en-US",
+  "mode": "triple",
+  "evidence_status": "PROPOSED",
+  "clock": {
+    "berlin": {
+      "timezone": "Europe/Berlin",
+      "iso_time": null,
+      "source_status": "OPEN"
+    },
+    "chicago": {
+      "timezone": "America/Chicago",
+      "iso_time": null,
+      "source_status": "OPEN"
+    }
+  },
+  "monitors": {
+    "semantic": {
+      "text": "User requested a chat-native visual skill",
+      "status": "VERIFIED"
+    },
+    "causal": {
+      "text": "Request → source audit → skill package",
+      "status": "INFERRED"
+    },
+    "relational": {
+      "text": "Retains the Chaos Master identity without replacing it",
+      "status": "PROPOSED"
+    },
+    "emergent": {
+      "text": "Offer dashboard / audit / user-defined reply",
+      "status": "PROPOSED"
+    }
+  },
+  "active_user": null,
+  "savegames": [],
+  "suggested_replies": [
+    "SCEVI DASHBOARD",
+    "SCEVI AUDIT",
+    "SCEVI HELP"
+  ],
+  "free_response_enabled": true
+}

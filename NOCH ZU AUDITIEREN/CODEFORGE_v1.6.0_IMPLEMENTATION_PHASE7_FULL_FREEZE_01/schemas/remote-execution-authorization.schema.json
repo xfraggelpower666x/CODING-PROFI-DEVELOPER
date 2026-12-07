@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "required": [
+    "schema",
+    "authorization_id",
+    "contract_id",
+    "contract_digest",
+    "single_use",
+    "consumed",
+    "expires_at",
+    "digest"
+  ],
+  "type": "object"
+}

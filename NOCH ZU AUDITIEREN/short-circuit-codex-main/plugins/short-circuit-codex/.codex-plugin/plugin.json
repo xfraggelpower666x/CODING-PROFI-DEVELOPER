@@ -1,0 +1,20 @@
+{
+  "name": "short-circuit-codex",
+  "version": "0.2.0",
+  "description": "Codex plugin wrapper for the Short Circuit engineering operating-mode skill.",
+  "author": {
+    "name": "Mert Sirakaya"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Short Circuit",
+    "shortDescription": "Short Circuit engineering workflow for Codex.",
+    "longDescription": "Short Circuit Codex packages the Short Circuit skill for Codex: planning, phase execution, fresh judgement, Python quality gates, agentic engineering, and cost-aware orchestration.",
+    "developerName": "Mert Sirakaya",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Use Short Circuit for this coding task.",
+    "composerIcon": "./logo.jpg",
+    "logo": "./logo.jpg"
+  }
+}
