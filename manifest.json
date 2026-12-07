@@ -1,0 +1,1682 @@
+{
+  "plugin_id": "plugins_6af753996b5c81918daadc40df266ce7",
+  "base_version": "0.89.0",
+  "base_release": null,
+  "target_version": "0.90.0",
+  "files": [
+    {
+      "group": "overlay",
+      "path": ".app.json",
+      "bytes": 88,
+      "sha256": "a552ec2f759e058f5bb8427a359a4e413bde4d997891112bf58990258f79b344"
+    },
+    {
+      "group": "overlay",
+      "path": ".codex-plugin/plugin.json",
+      "bytes": 2381,
+      "sha256": "023831839d69cd56785ebc7d38223173c05706eb3d704f485c2fcd4d000efb6d"
+    },
+    {
+      "group": "overlay",
+      "path": "CHANGELOG.md",
+      "bytes": 19537,
+      "sha256": "6463335887a9aaf08f96c525f1ee0d29ff5809c8d2fd67ffce35a2d63462738b"
+    },
+    {
+      "group": "overlay",
+      "path": "README.md",
+      "bytes": 8009,
+      "sha256": "ff508f2a171242145edd2eac2ddf673ed78fbdd7d606a9c92e24dd5ed600d1ea"
+    },
+    {
+      "group": "overlay",
+      "path": "plugin.json",
+      "bytes": 2536,
+      "sha256": "f258c3b940c0da3c89282f6a6851bb6f83dceed6f7a0c7ea8c58f6c5cb90a065"
+    },
+    {
+      "group": "overlay",
+      "path": "references/adaptive-cognitive-system-engineering.md",
+      "bytes": 7808,
+      "sha256": "58f92194d5d30459218b5cff5366adec9a7f26d540a0cf1ffee4afb96ce95050"
+    },
+    {
+      "group": "overlay",
+      "path": "references/adaptive-source-audit-089.md",
+      "bytes": 3776,
+      "sha256": "6681e199e4917a95812a5752b87fe035cd9792f38f6660c6967232a3ab03acea"
+    },
+    {
+      "group": "overlay",
+      "path": "references/agentenlauf-abnahme.md",
+      "bytes": 11963,
+      "sha256": "c27c0a9157eb0f879e36eb3fa277269b64dfe6e37df8fb39cc600ef83b3ba737"
+    },
+    {
+      "group": "overlay",
+      "path": "references/agentenlauf-quellmatrix.md",
+      "bytes": 11790,
+      "sha256": "b38cbd7445cd73947298e4c824bde73921cc2e2dcbe8bd112d81cc50a989c5cc"
+    },
+    {
+      "group": "overlay",
+      "path": "references/architekturaudit-074.md",
+      "bytes": 1793,
+      "sha256": "c68b7749e0e75dd9ea37de6033426768ec659885596947e4f38558c495161d16"
+    },
+    {
+      "group": "overlay",
+      "path": "references/build-control.md",
+      "bytes": 14639,
+      "sha256": "4941ca080047884185a1b9b0013017c06a95ec3a538ffd1bb954b6b14a95860b"
+    },
+    {
+      "group": "overlay",
+      "path": "references/character-memory-multicircle.md",
+      "bytes": 3412,
+      "sha256": "32678cba568cc82fd695247c8060e492f003730978d0257f0f4ba7ba7a123f33"
+    },
+    {
+      "group": "overlay",
+      "path": "references/chat-abnahme.md",
+      "bytes": 19862,
+      "sha256": "12174352d6e32c5c5c9a3ccfb0eb689e1bdc98868b337b9b46b7ae63851be8b6"
+    },
+    {
+      "group": "overlay",
+      "path": "references/chat-arbeitsvorlagen.md",
+      "bytes": 1849,
+      "sha256": "d854f1874481bc669718b27e6d8d2936e869e56a4caf97144f8a8d63fa676d2f"
+    },
+    {
+      "group": "overlay",
+      "path": "references/chat-betriebsmodell.md",
+      "bytes": 6887,
+      "sha256": "8aa1edcd72435a210611a47ac7caf6a204838d3f4150ddb31153a35bc07dce31"
+    },
+    {
+      "group": "overlay",
+      "path": "references/chat-framework-evidence.md",
+      "bytes": 7214,
+      "sha256": "8442320ae7d71e89a75444208bf8bb11b5ed299dc6ff05fbd7061b24383c11d1"
+    },
+    {
+      "group": "overlay",
+      "path": "references/chat-kompatibilitaetsaudit.md",
+      "bytes": 1329,
+      "sha256": "598489d97e9d4b56e5f808c0351a7649a672e4735df4630539b8a0b42d36910e"
+    },
+    {
+      "group": "overlay",
+      "path": "references/chat-navigation.md",
+      "bytes": 8514,
+      "sha256": "cdcfbab4a8583c058fb925404903774e6eae4a91d0fe639e6e30f7370f64c8f4"
+    },
+    {
+      "group": "overlay",
+      "path": "references/checkpoint.md",
+      "bytes": 8935,
+      "sha256": "3ab89056a19979cd14e0be29ebf67d50ab8b92b798a808129e2b337d099dd3cf"
+    },
+    {
+      "group": "overlay",
+      "path": "references/code-delivery.md",
+      "bytes": 8724,
+      "sha256": "68e95b8e384030d96ff47c322291db5868cfb273dc4f0be2fb1f0d81d575a576"
+    },
+    {
+      "group": "overlay",
+      "path": "references/code-review-control-center.md",
+      "bytes": 8297,
+      "sha256": "eb78f4655313f072e01107838dcb0887983b7afdd88ad07a628aa192bf777da1"
+    },
+    {
+      "group": "overlay",
+      "path": "references/coding-external-capabilities-r02.md",
+      "bytes": 2408,
+      "sha256": "afe483da7e1f450b933ffce8e14cd1c9226dcc716607aad0c33e450583f3b625"
+    },
+    {
+      "group": "overlay",
+      "path": "references/coding-multisystem-capability-gate.md",
+      "bytes": 3309,
+      "sha256": "e231b342ac3514d0f6e68524c6043272deca8feab00393b75ef957228c5d3b4e"
+    },
+    {
+      "group": "overlay",
+      "path": "references/coding-operations-center.md",
+      "bytes": 5169,
+      "sha256": "6ab29f1f901b161a7efc30c93b6f961fa398d5abcdb184172b67e817fa775045"
+    },
+    {
+      "group": "overlay",
+      "path": "references/coding-peer-sources.md",
+      "bytes": 7813,
+      "sha256": "360c91aa26ecd00c863e6ad08e412be8305c1bcd5109aa561a58e0a701ee0463"
+    },
+    {
+      "group": "overlay",
+      "path": "references/coding-profi-development.md",
+      "bytes": 9796,
+      "sha256": "bda78796531eb771cd9a348fe8ae414abc6fe11590fa41fc1cd7af7f3e33b7d9"
+    },
+    {
+      "group": "overlay",
+      "path": "references/coding-profi-live-backup.md",
+      "bytes": 4304,
+      "sha256": "e753aa345763f00e9e40e315415b26b0aba44873fa39dc3b504a5bc3943d9790"
+    },
+    {
+      "group": "overlay",
+      "path": "references/coding-profi-livecircle.md",
+      "bytes": 4495,
+      "sha256": "aedab3e73e3da9ed99d88c8b0eb64d93933c622e951eb08434eea17c26d299cb"
+    },
+    {
+      "group": "overlay",
+      "path": "references/coding-profi-zusammenspiel.md",
+      "bytes": 15299,
+      "sha256": "8ca1d41d09abb0f058331a029a0e69aea66481171422134cb932abce04a64012"
+    },
+    {
+      "group": "overlay",
+      "path": "references/coding-workflows.md",
+      "bytes": 9557,
+      "sha256": "57345614c4958f76f9a2bcf61ad4c7e2304a49b108fae988178c2f41464f8fda"
+    },
+    {
+      "group": "overlay",
+      "path": "references/community-skills-livecircle-audit.md",
+      "bytes": 5967,
+      "sha256": "6081834c658fbfc52bf7b7366a2d0420638ac71d0379cfd76d444130ce031ea7"
+    },
+    {
+      "group": "overlay",
+      "path": "references/engineering-entscheidungshierarchie.md",
+      "bytes": 6808,
+      "sha256": "5e169992feb23f560344bccf1d5a68390ede4b878cebfbfc834243202fdb3b0f"
+    },
+    {
+      "group": "overlay",
+      "path": "references/engineering-zyklus.md",
+      "bytes": 12393,
+      "sha256": "8a29be7efd9aa6a73ca3287343396ff9099aed5a3b20e1948baea53b5e9d89a1"
+    },
+    {
+      "group": "overlay",
+      "path": "references/facetten.md",
+      "bytes": 3365,
+      "sha256": "e5d25b6133b2c94a0549982f8753617764752d541a15af5d8fba1d3d7a5cc0fa"
+    },
+    {
+      "group": "overlay",
+      "path": "references/facettenindex.md",
+      "bytes": 26297,
+      "sha256": "0f73608d18bdf14da0cf2e655b8d0df5493f683c8e1d997270b783762251c588"
+    },
+    {
+      "group": "overlay",
+      "path": "references/freeze-v029.md",
+      "bytes": 1211,
+      "sha256": "208cf8d85663c945bf06c269ed5f597b47f4ee14d23a1baae54997b6419ce7cc"
+    },
+    {
+      "group": "overlay",
+      "path": "references/github-arbeitsablauf.md",
+      "bytes": 5647,
+      "sha256": "716ffd09035abace100683b1ce263e48080d2098de483984e9d1d2da87171239"
+    },
+    {
+      "group": "overlay",
+      "path": "references/herkunft.md",
+      "bytes": 9632,
+      "sha256": "6c94c33688c3e0b0e9ba6374a846682d805ba77ddd958cafc3d7c03eb34a225b"
+    },
+    {
+      "group": "overlay",
+      "path": "references/integration-v035.md",
+      "bytes": 3412,
+      "sha256": "0748dbfd25fc66ba2d40d9271dbd88a1466abdbcf2353010b0e00d1a075ab430"
+    },
+    {
+      "group": "overlay",
+      "path": "references/integrationsaudit-073.md",
+      "bytes": 1681,
+      "sha256": "6cb91435f99e0372e752863162cdb274c027757cebec37b2f21522b297406233"
+    },
+    {
+      "group": "overlay",
+      "path": "references/metacognitive-source-audit-090.md",
+      "bytes": 6018,
+      "sha256": "46a0e64afe565a9b48a71f52de0cf60b87a65767a9c4cd6bccf9d61c7f8f1f97"
+    },
+    {
+      "group": "overlay",
+      "path": "references/metacognitive-system-engineering.md",
+      "bytes": 5173,
+      "sha256": "474d77b7e5a31de9725ec9b35849b7fec3c6ed00ee8c0d23b765dc2efe035273"
+    },
+    {
+      "group": "overlay",
+      "path": "references/nlp-integrationspruefung.md",
+      "bytes": 4434,
+      "sha256": "1263ffb9efeeca8fb273db3caa949075fc28ca2db1990c490961a43dae14537a"
+    },
+    {
+      "group": "overlay",
+      "path": "references/nlp-koordination.md",
+      "bytes": 6872,
+      "sha256": "1991e90a881817f4d6b829bd5444d39306d7ba1dc84d38e2622b0334d76d5a3a"
+    },
+    {
+      "group": "overlay",
+      "path": "references/parser-und-repair.md",
+      "bytes": 2407,
+      "sha256": "f112bd35c0de13662e766c831c5b6ed8dd7fec5ce19b040058ef0efa119f6e58"
+    },
+    {
+      "group": "overlay",
+      "path": "references/produktplanung-und-engineering-handoff.md",
+      "bytes": 6947,
+      "sha256": "86c6300d22382ce92039d0d140485695a4afd60a77edf78d560d56bd7d673dc6"
+    },
+    {
+      "group": "overlay",
+      "path": "references/projektkarten-vorlage.json",
+      "bytes": 2068,
+      "sha256": "ee5b310414e1e23e6ae41d3951c220ce9ee606a20481afaf38e13003b0ecc193"
+    },
+    {
+      "group": "overlay",
+      "path": "references/projektkarten.md",
+      "bytes": 1702,
+      "sha256": "1377873a83b223fa2771c791ddee200d010e3d76d66d7a58ee20c42c85dc65fb"
+    },
+    {
+      "group": "overlay",
+      "path": "references/quellenintegration-070.md",
+      "bytes": 3280,
+      "sha256": "82e59686282e243b03f5a88cfe3621f7a376b3209ac79dc9e0cd4ac5a4e02a99"
+    },
+    {
+      "group": "overlay",
+      "path": "references/quellenintegration-072.md",
+      "bytes": 5468,
+      "sha256": "a97178eea580e26e9f27772763a1cfa46d8d16a315f7f9d85050d0ad0b717290"
+    },
+    {
+      "group": "overlay",
+      "path": "references/scevi-evidenz-und-interaktion.md",
+      "bytes": 3004,
+      "sha256": "bfa2d3463be80e9b98378f1eb49e977c53e4bb837a5f32745ac7c48746afcb17"
+    },
+    {
+      "group": "overlay",
+      "path": "references/scevi-visual-contract.json",
+      "bytes": 2701,
+      "sha256": "88130b5c2f4a2cb7e62710acc52ee05e058e7a0c81b7d2bab389c704c037948e"
+    },
+    {
+      "group": "overlay",
+      "path": "references/scevi-visual-contract.md",
+      "bytes": 14458,
+      "sha256": "279aebab326fe19335dd1a06158f7e00e481485a446731702340a9386578d660"
+    },
+    {
+      "group": "overlay",
+      "path": "references/sprachwahl-und-build.md",
+      "bytes": 6995,
+      "sha256": "dadf0fc6fdd829e8611ce21db777d1491cdc03eefc96c3e8ee20420d3e9ddbdd"
+    },
+    {
+      "group": "overlay",
+      "path": "references/sweep-arbeitsablaeufe.md",
+      "bytes": 2621,
+      "sha256": "45488b066da82c51d45bf609b72a9d3c76ffea736568632685248ad36ebb28d0"
+    },
+    {
+      "group": "overlay",
+      "path": "references/uca-r02-nachweise.md",
+      "bytes": 1453,
+      "sha256": "5dea654eb96913efe0cd69b6e7f0845630402ba9533418c1aa4552e4a4c8607b"
+    },
+    {
+      "group": "overlay",
+      "path": "references/ui-varianten-und-asset-abnahme.md",
+      "bytes": 2805,
+      "sha256": "084601da72daf5d6e847cdab7a757a7486a9fa204461d3e7b966fb8be66cb6e1"
+    },
+    {
+      "group": "overlay",
+      "path": "references/unified-system-engineering.md",
+      "bytes": 8580,
+      "sha256": "fbf88ba0718469296fed963c0e9ea8032f1aea767c014a54e0c2919b27256347"
+    },
+    {
+      "group": "overlay",
+      "path": "references/unified-system-regression.md",
+      "bytes": 4384,
+      "sha256": "937a37fa2690eedfe3bacf4bdbff772a9bd4a0e0521b7d41443b5d59ff6fbdd4"
+    },
+    {
+      "group": "overlay",
+      "path": "references/unified-system-source-decisions.md",
+      "bytes": 2194,
+      "sha256": "44379624bb6e6f15213f05899009ac3692840da574f0b97711072c04b315b324"
+    },
+    {
+      "group": "overlay",
+      "path": "references/visual-formats.md",
+      "bytes": 2314,
+      "sha256": "a459951cfd0a5371d497ec0d806adf1a29859c3c3b5bda2a8f23b78c5c3a4a62"
+    },
+    {
+      "group": "overlay",
+      "path": "references/visuelle-audit-abnahme.md",
+      "bytes": 3794,
+      "sha256": "8b1cc5bf3f47b05265899e7c0540fd322cf43969677798346af8e5b82a1ce99a"
+    },
+    {
+      "group": "overlay",
+      "path": "references/visuelle-quellenintegration-071.md",
+      "bytes": 2988,
+      "sha256": "c6df72f24133e6aef3a520bdefc523d3695493ad31c019835b7982ff74c9daa2"
+    },
+    {
+      "group": "overlay",
+      "path": "references/vollstaendigkeitspruefung.md",
+      "bytes": 13392,
+      "sha256": "72974df9e10c7996eba4e149a243a41825bf9ca546bd57ebebfec6bdfe7dbbd4"
+    },
+    {
+      "group": "overlay",
+      "path": "references/wiederaufnahme-pruefung.md",
+      "bytes": 3682,
+      "sha256": "c3a75a96ea2ea125c058b5887869db7b9114e8776624b76215c9bfd48cd1be19"
+    },
+    {
+      "group": "overlay",
+      "path": "references/windows-auslieferungsprofile.md",
+      "bytes": 6523,
+      "sha256": "3cf3e9a69a87aa8c9ade4e78e0f6baad42b09d11dbc9b0335ce44e73651cfe8d"
+    },
+    {
+      "group": "overlay",
+      "path": "references/windows-lieferabnahme.md",
+      "bytes": 8510,
+      "sha256": "22e7d87863132c3e0c2ce4dd01210f3b31fae2a712f9ae91c6070bc30963ce96"
+    },
+    {
+      "group": "overlay",
+      "path": "references/windows-starten-build.md",
+      "bytes": 4422,
+      "sha256": "bfb2138dd3c713290580190b90252a81f770aefe61d196320dbe979e78a4655d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/app-code/SKILL.md",
+      "bytes": 6796,
+      "sha256": "e6b6ca61731b45a1a4f1c6b92a9737bcd6fdd44a923762019d5bdea4efe054f4"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/app-code/references/app-entwicklung.md",
+      "bytes": 8865,
+      "sha256": "ac54fb715dcfff79af5c78d205453d90e7aee7001b9973fb1848ce91cb34c419"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/coding-lyvra/SKILL.md",
+      "bytes": 6522,
+      "sha256": "95d465aeb806a0231143079806faac34b5035171972ae21e16435de82a9e26f1"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/coding-lyvra/agents/openai.yaml",
+      "bytes": 287,
+      "sha256": "05b0fc56bb774923249944937c2b8a027bc5b5fa00fccc66a2b4e4c88ea865db"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/coding-lyvra/references/praxisprofile.md",
+      "bytes": 2612,
+      "sha256": "5092979a9571336a4b1d3f7b2cd63f63918f6f4fce9daa6c67093414e1875fda"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-agent-repo-init/SKILL.md",
+      "bytes": 1808,
+      "sha256": "7e214e1cd7e9f75dcc2ccaf0c514c8706ac857e2ce3fe75aa40ba7dc63221bba"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-agent-runtime-debug/SKILL.md",
+      "bytes": 1577,
+      "sha256": "2e088c416c63d610700b82f5d5c989b2d806a83e800ed12640959f3cfad975cc"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-agentenlauf-chat/SKILL.md",
+      "bytes": 5660,
+      "sha256": "6c62ee83939ae33e1496680d31b5c810125128c316c5420c6fb0ee4263ad9f77"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-agentenlauf-chat/scripts/check_run_evidence.py",
+      "bytes": 5586,
+      "sha256": "963e8b38072ca8e683fc637d8add77b1cba7f8929b2beac6aa582f8da677d384"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-agentenlauf-chat/tests/test_check_run_evidence.py",
+      "bytes": 3535,
+      "sha256": "7d4e4e293250cf88d126c85a70c1dda21901273adc2adb1633fa23623e9939e0"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-ai-coding-prompts/SKILL.md",
+      "bytes": 3038,
+      "sha256": "4b29afaecc4cc3492e8d9ec0f5d22075e5e34a0bb8dbb1e829a6c365dba8c9a2"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-ai-coding-prompts/references/prompt-contract.md",
+      "bytes": 867,
+      "sha256": "880ca29c19238d80b94a9f474601c9c0de8b2e51737a2ef9d96d9188291d3012"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-alembic-migrations/SKILL.md",
+      "bytes": 1239,
+      "sha256": "06959542bcb74f68839ecc3fc0ea0fd429e40646528fb74fed68f8467ec1a705"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-algorithms-and-data-structures/SKILL.md",
+      "bytes": 1837,
+      "sha256": "6770cbe39f5d038baa08168a6c6e6079f00206bf2adce63eafe933d89f53e2a8"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-architecture-and-design-patterns/SKILL.md",
+      "bytes": 3216,
+      "sha256": "a21b4df32a244d10e7d296806f8272f9a160fdfe9feaa6f092919f3f3b837b8d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-backend-and-apis/SKILL.md",
+      "bytes": 1853,
+      "sha256": "a0c0be50078625334c956ade668d2c6509f786f93ff079a5b060917f77035927"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-background-jobs-boundaries/SKILL.md",
+      "bytes": 1113,
+      "sha256": "462e1c91aaf4cc28c45994e5fd4e11a208c314f20df8a28c6d43025c2c406199"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-bildbearbeitung/SKILL.md",
+      "bytes": 821,
+      "sha256": "607817dddf22ad1d912ece63d198df6d69e9750d9530e23ecba2d8a6994c833c"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-brand-identity/SKILL.md",
+      "bytes": 2412,
+      "sha256": "6c01b55b6a47748887ecb2e948b139a6729903a2e0b81e149229c71bbf12fb50"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-c-cpp-engineer/SKILL.md",
+      "bytes": 1039,
+      "sha256": "1aa12e98c3f09f5d220c402c362aa2ee44f5d937de82a1997b907eda5a13eda7"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-capability-evolution-gate/SKILL.md",
+      "bytes": 5158,
+      "sha256": "15fd2557954bfc76c73285cf43bcdba3d76db2002a88b924f44b8655b926bd25"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-causal/SKILL.md",
+      "bytes": 2206,
+      "sha256": "a88ad29551879dfd57835cbc61d270456c4f67e956d4b30a830a66e06cd940fb"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-character-memory-multicircle/SKILL.md",
+      "bytes": 7633,
+      "sha256": "a260740cf2bb51b5008c7ba06091bc4c080f0b35c0588ecff1c4b3f506cab3e2"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-click-cli-review/SKILL.md",
+      "bytes": 746,
+      "sha256": "47d71d80784b5864c50bde5c88a13295f3fdf172bb3261e9aca1b9280cb41362"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-click-cli/SKILL.md",
+      "bytes": 1056,
+      "sha256": "b9f8178182883fca793f6e17989e05957f49d06d65cf59fcd7c7a7d15c7b69be"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-code-assistant/SKILL.md",
+      "bytes": 18409,
+      "sha256": "6f13cc86c3e7f6e0bdb032d1c3cc64a20ad3b3accc6dfd22a43395a3a91d7486"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-code-converter/SKILL.md",
+      "bytes": 3162,
+      "sha256": "47662066f3d5575ca3f42adef89e1e2bbbdba0538385fc46f6f354df89ccd394"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-code-converter/scripts/compare_trx.py",
+      "bytes": 3720,
+      "sha256": "3ea8a5c4170765b2c1b5c73eb0f581371f03c3d0fa5de5b10cd0409b296be69f"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-code-converter/tests/test_compare_trx.py",
+      "bytes": 2284,
+      "sha256": "5a7192ce7d6ca3b0bb112534a8c32de8a6fb96889d19d00ebe684f726e670679"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-code-engineering/SKILL.md",
+      "bytes": 5057,
+      "sha256": "6f46fc25ef3992c991903021dd86eb8857dd086882fe8b9b57bfb3cbdc894a5d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-code-engineering/scripts/engineering_decision.py",
+      "bytes": 2232,
+      "sha256": "b932a98413c53814446aff246c080ac7a6622ec188427a7a404c0254f3591281"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-code-engineering/tests/test_engineering_decision.py",
+      "bytes": 2512,
+      "sha256": "fd37564a8722af3be09c6627b53c3258a676f3e0ede8c614945081ad1f5a733b"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-code-explainer/SKILL.md",
+      "bytes": 1282,
+      "sha256": "2360d08c38c36adbc779432fd369a96ec9066e5db85cebc6529893c340bc74bd"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-code-quality/SKILL.md",
+      "bytes": 898,
+      "sha256": "f8244f058443bda6c638e9ce758ca74415073b237884f272f08931752b9312e9"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-code-review-and-refactor/SKILL.md",
+      "bytes": 6247,
+      "sha256": "ffcaa486db86622456341e793d7eac9e1a0f2b360d934da2432f291dfd4f48b7"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-code-writer/SKILL.md",
+      "bytes": 3779,
+      "sha256": "870df9a40fbb8c1f35e9e1f0f2ea6ea65335285f1c9bb1b390c0400b6d8bbdd8"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-coding-multisystem-orchestrator/SKILL.md",
+      "bytes": 6212,
+      "sha256": "8e5d47fd531860b786ed42ac6acc6e39ca9e3802530db7fdc85e1a6c7c902546"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-coding-profi-chat/SKILL.md",
+      "bytes": 18099,
+      "sha256": "8d2fc6e10be6062f11a78fb1ac50337142adfb126da28b1816778c316d4d728b"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-coding-profi-livecircle/SKILL.md",
+      "bytes": 8334,
+      "sha256": "87e17138e85f06ce7726ccf5bb414243065b7a6cfeb34be906e6c8006886374c"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-coding-profi-livecircle/scripts/checkpoint_review.py",
+      "bytes": 11377,
+      "sha256": "213b370d85d5f9b43c9ed93448682ff44b9f14e96822d0ec54f9cd45e5ddd54a"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-coding-profi-livecircle/tests/test_git_rehydration.py",
+      "bytes": 7207,
+      "sha256": "ab8f88503e657f381f3d2300aa11c167aecce4cddfcf4779753657d665f4c328"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-coding-uebung/SKILL.md",
+      "bytes": 3815,
+      "sha256": "fb841becf72d7ca26ab3ae0e213135c0b7a5f5be8af97922c0bf6a2785a38a80"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-continuity/SKILL.md",
+      "bytes": 1048,
+      "sha256": "48d24299595983d4542cf67a20cee1cc0b4dbd509bbd9b59ecb3950658abfc49"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-dart-flutter/SKILL.md",
+      "bytes": 1007,
+      "sha256": "41d17ae13b872779a0295eb3790c8603dc1864a877665dea6c3dd995889c2c30"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-datenanalyse/SKILL.md",
+      "bytes": 1241,
+      "sha256": "8c422614fe947dabb1d58f44a46486a650072702c88ca607bef7ef28301281b5"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-debugger/SKILL.md",
+      "bytes": 2126,
+      "sha256": "1b8e8dfc041948e751f2473f8fef9536d9f38ee0dbe060ffba0041aca249bedd"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-developer-productivity/SKILL.md",
+      "bytes": 2288,
+      "sha256": "88d3c2905ba813928c3bdf71bc5aee272aec5dc09f5d75668d3d13a4fc501aed"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-dockerize-service/SKILL.md",
+      "bytes": 1265,
+      "sha256": "d261cbaa08525647860dd585b05e1edd61da665f8ae99d12152cbeffbe920c1b"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-dokumentkonvertierung/SKILL.md",
+      "bytes": 901,
+      "sha256": "0ccdd6a2820d18e01cba3a452bc0ef31b576924cea9f01bf5a40affdfb9000dc"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-dotnet-engineer/SKILL.md",
+      "bytes": 1336,
+      "sha256": "a7997460008f37a6ad07e97fef41ff351a48c0ba132c7ad65d4586b0a5b64d52"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-effect-typescript/SKILL.md",
+      "bytes": 782,
+      "sha256": "af345fc5be85d27a91be1bd2564fe00af65210dc2a06da73318ce73951dc6038"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-electron/SKILL.md",
+      "bytes": 2487,
+      "sha256": "f0aea11db75cba5e407850baf6cefa347e660015dbfc6f1a1f653805bc235049"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-emergence/SKILL.md",
+      "bytes": 2454,
+      "sha256": "7464441cdc3a4efa9adffcea76bd2f3da38095a65354783478269af7ba8ee85a"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-evidence-parity/SKILL.md",
+      "bytes": 2349,
+      "sha256": "fa3392645bf928290db58b7ca737abdce9632880dd9deaa6e9409b3e49b9a94d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-evidence/SKILL.md",
+      "bytes": 2449,
+      "sha256": "0ac1edaca2b89dd84a0d6fbc6859514991b4ba9e56a258717dc8901599bba266"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-evidence/scripts/acceptance_ledger.py",
+      "bytes": 2615,
+      "sha256": "1648a6e9a3e3e9e29663b15eb1f90803da590cb081a64ccc757f6d2eb997f680"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-evidence/tests/test_acceptance_ledger.py",
+      "bytes": 1966,
+      "sha256": "6ba546f9b2bc4cbd41ce115fee528ab10297ce1118b546c7cc6da024efaf9aef"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-facetten-entwurf/SKILL.md",
+      "bytes": 1551,
+      "sha256": "137b374676e4d04ea4bdfe7145edaddbab5fd3d449eb32c225be09f6af7ac3c7"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-fastapi-errors/SKILL.md",
+      "bytes": 1107,
+      "sha256": "8e9426ce5512556b50857e52674b1fc717b9d2857ed29aa53cb116de107d58bd"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-fastapi-init/SKILL.md",
+      "bytes": 1185,
+      "sha256": "80c232e8559980df40cced5b95a63cb67c6410a30f05b683572ed926a86cf8b6"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-ffmpeg/SKILL.md",
+      "bytes": 2185,
+      "sha256": "e66406e81caa45c58104a991b8c5ac4f17f3b907f17e360ab411d6ca0aca03a6"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-finanzmodellierung/SKILL.md",
+      "bytes": 888,
+      "sha256": "44825fb2b4317d8f1a901e88d4a5ee125d2ce9e56190f440fc4a12becbdbfae3"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-geodaten/SKILL.md",
+      "bytes": 776,
+      "sha256": "90128a1ca66adce7dfa4ab8fc22799f31a9f5b3ef91317697a1863110f107174"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-go-engineer/SKILL.md",
+      "bytes": 994,
+      "sha256": "70bb6112a160aa20a3dab2b048094c501ce733e9c8ac2d803744a9c5debaa5c4"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-graph-benchmark/SKILL.md",
+      "bytes": 967,
+      "sha256": "53179bd895b37b1594104858944b4d9e341c348c913a56e828bf44a0a9838658"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-graph-retrieval/SKILL.md",
+      "bytes": 2236,
+      "sha256": "efe876b6bc0bd9f24844e6719b3151bf1331dc91fa0796672a7beb4283a74cb4"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-http-client-integration/SKILL.md",
+      "bytes": 1120,
+      "sha256": "f28c3bde4664815105e986b2c5d7d9dc7fd57005c19ed93eaea3793d42751d2d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-incident-response/SKILL.md",
+      "bytes": 1285,
+      "sha256": "b7325b90fce1843b2163e33cdf51f5ea8f54e30f30c97d79de3ee45d03773157"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-intelligent-charts/SKILL.md",
+      "bytes": 1785,
+      "sha256": "e5efcbedd4e7c9ad7f6b9af16bb79dc5a453c0fd2e78f2182ace539b6d7e1efb"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-intelligent-menus/SKILL.md",
+      "bytes": 1580,
+      "sha256": "32a4b78e793bbc32bd7eb2570345bd440c1f9d77760f2cf8cc3581eb37b32599"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-intelligent-ui-template/SKILL.md",
+      "bytes": 2146,
+      "sha256": "9791603555b545980b277c692b7b6d8ef1c5c43660609479ae4879cd0fe1fbd6"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-intelligent-visualize/SKILL.md",
+      "bytes": 1550,
+      "sha256": "6cd28f1d9a636ad84c8a6bfb8da02b1b2c67fca3b15d19273d2c5153b7fa3536"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-java-engineer/SKILL.md",
+      "bytes": 1336,
+      "sha256": "77ebfbb1bb6e3c6b590a1f50c9a96e9da428159dbe6c3727b6672688c252faa3"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-knowledge-layer/SKILL.md",
+      "bytes": 3090,
+      "sha256": "856c5ec03ebbd5789bd1edcccacfb741a63b122396b094efa992f5b47311e05c"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-kotlin-engineer/SKILL.md",
+      "bytes": 996,
+      "sha256": "36a7e7392ec354e13e7478fdf40387a6febff62314aef8803472aa695059429b"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-linguistic-programming/SKILL.md",
+      "bytes": 8118,
+      "sha256": "8af6b67200a3aefa4941b9ee5063f7c5d495c1a846d92f9acfb5470cfe703c42"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-local-project-independence/SKILL.md",
+      "bytes": 1146,
+      "sha256": "060da58bc80f318136b0f72fede8e7e72c49e0e1a2f54404303a671a4b9ba7a8"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-marktindikatoren/SKILL.md",
+      "bytes": 814,
+      "sha256": "4df109a1b1dc25ac53a9b241720954991c30b57ada011a2465f40ea3ba627654"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-mcp-entwurf/SKILL.md",
+      "bytes": 832,
+      "sha256": "3e5d2f24b5b28c8e8b7a12bdc2b80631d7dd3fa02622f3e3240a4742a5ea799a"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-medienbearbeitung/SKILL.md",
+      "bytes": 948,
+      "sha256": "25d03b2aa2fac5e7b3834ccd546e32798e6bdee77b777ca394b5d28a4f469bcd"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-nlp-engineering/SKILL.md",
+      "bytes": 5166,
+      "sha256": "08fe71ab788a258e61586627d38a50aa390cf9cc278396951f2ea959e8bbf85c"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-ocr/SKILL.md",
+      "bytes": 747,
+      "sha256": "95e14bf703ce98eb557463e672178a6a752b7b7a11f7985f9db470f249ce3bef"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-openspec-change-lifecycle/SKILL.md",
+      "bytes": 2129,
+      "sha256": "0e6c02d8aeea95cb479640bff9e410d2bbc4e8242a6b657c915a73366e10b1d4"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-orchestrator/SKILL.md",
+      "bytes": 2775,
+      "sha256": "d172369536398afc6a0523b7f9bfe3bc0d66df3af6b72614778600ceed973045"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-orchestrator/references/workflow.md",
+      "bytes": 767,
+      "sha256": "0149172c4c810943878b2aa9919570b6203a1d9c5ebca5d690a74987b294bbcf"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-parallel-handoff/SKILL.md",
+      "bytes": 3271,
+      "sha256": "7c1feece44c302c0c771c1c6ab1adf2f2b0bcd6c6a55ebb4c654f238d3c88bb1"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-patch-first-delivery/SKILL.md",
+      "bytes": 1422,
+      "sha256": "1a27671c6917b9628503a445881a67544d2102c032ed97585d9378d7aafdd0f5"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-php-engineer/SKILL.md",
+      "bytes": 1270,
+      "sha256": "0d33aada2dc7b29fb1dbab7c4d882fc044799bbb6bb69c477a3ed42fd5e75514"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-powershell-git/SKILL.md",
+      "bytes": 3104,
+      "sha256": "17c34c52cd6ae9c5bd6a3d798cdda67c6118d11e6d7f6a5ff447878089ccda70"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-powershell-git/assets/Git-Workflow.ps1",
+      "bytes": 8460,
+      "sha256": "28a63d756055bf9c8d298efd9a8b5ab514a4147e429054452de6348939df543d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-powershell-git/assets/STARTEN.bat",
+      "bytes": 659,
+      "sha256": "59b28c789a656dd186eaea5e53cde3198b3be4e0dc6d588c969257247465f86e"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-powershell-git/assets/Toolchain.ps1",
+      "bytes": 9703,
+      "sha256": "e956434e623a3d632954fd811e04ceb842f192f3b4d36cc3c8da6379ec639f5a"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-powershell-git/references/windows-git.md",
+      "bytes": 5408,
+      "sha256": "d3324c24912d03ab657e35dc2a05fcb5bf405792680750513a52b8cb190f9dc5"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-powershell-scripting/SKILL.md",
+      "bytes": 2408,
+      "sha256": "8f789a1bcec5e4a6c052c23ef543159a4298cc4be8fe93bbe0dd4e8e92292451"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-powershell-scripting/references/windows-laufzeitprofil.md",
+      "bytes": 2462,
+      "sha256": "40fafdc4d9ccea8733813ca815e705a8a0b7ac66355a35fdf08b7953053a0800"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-project-workspaces/SKILL.md",
+      "bytes": 2956,
+      "sha256": "2f65da95b7a7375abe8ae86cf40575d0220f27141961ea30d8ca98200d268358"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-projektsprachen/SKILL.md",
+      "bytes": 3365,
+      "sha256": "ef4dc464aa03619a032119fa54b52292bd5d91f3cf2ad72d21900f0003185277"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-prompt-safety/SKILL.md",
+      "bytes": 2254,
+      "sha256": "15e1a26df474ef322b8088c5cf1e822aa0540db497b2e8ab46de6bf7467ffef7"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-provider-integration-acceptance/SKILL.md",
+      "bytes": 943,
+      "sha256": "6990866c3110a1fe92fbfe7d45bba04fd4ebbd0c60f5b8dc81cbe71f409acbdc"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-pydantic-schemas/SKILL.md",
+      "bytes": 957,
+      "sha256": "c2c4636249d9e2967a7e696dc750bf8dc0af84952fd9fef5a6e66032523662c6"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-pytest-service/SKILL.md",
+      "bytes": 1013,
+      "sha256": "f50b213b086ef2e50bf566190c7eed2fdaa7ce2bbce343f6dcd4c36d0902f8c8"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-python-engineer/SKILL.md",
+      "bytes": 4536,
+      "sha256": "32a72a5d04ae869322f1771fb279714eb4f43af18963ff3a2d3d9c7185743374"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-python-engineer/references/codex-desktop.md",
+      "bytes": 947,
+      "sha256": "a2246c102c1fea4f47fd9df0eea8bef603f43224fa4648c3425e1f514a1779fb"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-python-engineer/references/engineering-contract.md",
+      "bytes": 957,
+      "sha256": "7f08465880ac9ffb4c0d08379ea02f37f55a90e6ddfeefda6694c73754ddae70"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-python-performance/SKILL.md",
+      "bytes": 1992,
+      "sha256": "73523a586dc7edbad25bb5afc6295b3ea63f0f59b8e8d66d79df9a070e4bf5b0"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-python-project-checks/SKILL.md",
+      "bytes": 1848,
+      "sha256": "661be933f83457c8ab45156c132991f0a271d84eba3d99952a84b3deb66d16bc"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-python-repair-workflow/SKILL.md",
+      "bytes": 2179,
+      "sha256": "2ce51cc077a81ad7dcfe2fee8a1221b6dc7b192d276e255ccedc14eb4901588e"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-qr-code/SKILL.md",
+      "bytes": 697,
+      "sha256": "20a7a9f7b3a7afbe71531a20bd2e73d20729a875509c24817e2eb556e229029d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-quality-gates/SKILL.md",
+      "bytes": 1187,
+      "sha256": "7ee5785a2fb7c32cd4f0f57f1065cb9fadb12556bdb100fd29c6692452aeb5ea"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-relational/SKILL.md",
+      "bytes": 1744,
+      "sha256": "0818dd8c85e8ac100f3f1c3aeca4efc107dadb77ce4c53c0ea7253c609752f0a"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-release-readiness/SKILL.md",
+      "bytes": 2014,
+      "sha256": "78903a2307c81ee8773848780c309a85d86178054ac31fef16bc366854717737"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-repository-intelligence/SKILL.md",
+      "bytes": 3286,
+      "sha256": "0b65e08480e5e48b1122e5b631a4deaaa8032a45c2d1b92d06818eec261d60c3"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-repository-intelligence/scripts/cognitive_graph.py",
+      "bytes": 3231,
+      "sha256": "72331f4b5530ee509508f961ca66a181eb7dec74934f1230575025bf104c168a"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-repository-intelligence/tests/test_cognitive_graph.py",
+      "bytes": 2456,
+      "sha256": "55bb4d9cefa4f4f35934a59c15bca39437f9df5afe4237edc481eea09feaa538"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-request-correlation/SKILL.md",
+      "bytes": 973,
+      "sha256": "1afc7eb314d42ee2c23fff1b6194397b899b37b8507867c09419027150551d19"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-research/SKILL.md",
+      "bytes": 8257,
+      "sha256": "64a80772627e3138cf76e9324a8deb4e28ea7b569d52fb5e21f36835ecad0d7a"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-rtl-entwicklung/SKILL.md",
+      "bytes": 684,
+      "sha256": "d2a9e935531a52e33b4c5860582faf1bad0fc98a4e8fb2fad7cf7dd11c57068f"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-ruby-engineer/SKILL.md",
+      "bytes": 909,
+      "sha256": "587cf424232d1e03f7eca76f26dfcd1e6e44cff6a84cc46d5a3db6dc69bf7ec5"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-rust-engineer/SKILL.md",
+      "bytes": 1012,
+      "sha256": "933efdd9f52e7970ce1a199131b5d17186311da60e4f35d80cca2979b12a1cbd"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-scevi-visual-intelligence/SKILL.md",
+      "bytes": 10132,
+      "sha256": "52e3a0c394ffd9558fe760256bbb78375dc56a1831d3afb6e2faaa015a70e440"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-scevi-visual-intelligence/scripts/audit_summary.py",
+      "bytes": 3442,
+      "sha256": "a1a0a8beb64ef174f5c6b53bf11e58648f158027c3ec4a93b75e7d98b52c1bdb"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-scriptable-ios/SKILL.md",
+      "bytes": 2027,
+      "sha256": "286c6924297019568901f81c84565dcb9cb4ed027b0a16097cd0e3b12fe6e914"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-scriptable-ios/references/laufzeitprofil.md",
+      "bytes": 2689,
+      "sha256": "762ef51de3fd0e47de3fef4668dcaf8614d332fd0aec43c58cdee94b5b39e2f7"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-seitencheck/SKILL.md",
+      "bytes": 2035,
+      "sha256": "4092c57e1608206c13bef8f6e0f547969f1497c5c86337080f08eced91f246ca"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-self-healing/SKILL.md",
+      "bytes": 4891,
+      "sha256": "b9d2872f1df1646d713969f4fb641583d3cfb94d10bf433eef4351ffc3b74b88"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-semantic/SKILL.md",
+      "bytes": 1794,
+      "sha256": "5f1fffd4d75876a0fc5576116544d05a1bba95efc0d6fcd220c62691b25367a3"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-settings-config/SKILL.md",
+      "bytes": 954,
+      "sha256": "a8fba62617f20cc8e4a8dd7f4d55333f9affd0a68938076ee04461d4a29a2b30"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-shell-scripting/SKILL.md",
+      "bytes": 998,
+      "sha256": "884927bd2a962bbb953212b2d6921756d029a11e690334918c1c5be741562cff"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-sprachassistent/SKILL.md",
+      "bytes": 1549,
+      "sha256": "0c98b0c20db2a99b8e0cc65e80d925f6c9a1928c329bbec5d0ab5e09c66e539f"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-sprachprofile/SKILL.md",
+      "bytes": 1626,
+      "sha256": "19f87cd39e77eea82f20367dc50cab83d969ed0451d2d45db24828139221317d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-sql-engineer/SKILL.md",
+      "bytes": 1053,
+      "sha256": "c20e5e2dff7d738ecb678cf3e952d479b6e44c908a8199a47959256944a5401f"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-sqlalchemy-models/SKILL.md",
+      "bytes": 1014,
+      "sha256": "af5e090a0a1b51ce3b10809cf4686e835cc0284cb6d8272bbdc0659b5d2ee76d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-standup/SKILL.md",
+      "bytes": 883,
+      "sha256": "70e234aeaf541a8941491a40695a69a0092385542bfc0acb09637b0a8d96cdab"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-svg-praezision/SKILL.md",
+      "bytes": 722,
+      "sha256": "bdab9320d76ef8a9d1295e815f2eb639341803275d47cd6363d2a06c9e032d34"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-swift-engineer/SKILL.md",
+      "bytes": 1509,
+      "sha256": "685d9cbc549de4396749e8ba4a6ee2d7fd3509d40a0f34bc3eb53117b42622f9"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-swift-engineer/references/xcodegen.md",
+      "bytes": 3289,
+      "sha256": "77599d122afd3437d9b585004f60d3a333079127aa945ecee4aa84788b9a00a6"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-tech-debt/SKILL.md",
+      "bytes": 1040,
+      "sha256": "530b822464fe6286d689c1099cbec10a64c8185e4d94e47ec8ec2d2bcc70e37e"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-technical-documentation/SKILL.md",
+      "bytes": 1359,
+      "sha256": "1fbc589bab7236a882ca08a343f15793605c70c3f130c66178eb38894130b5a0"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-temporal-semantics/SKILL.md",
+      "bytes": 2586,
+      "sha256": "2182e2539608dac023260c3375f7489551596ba38d117527cb99da70da13e54d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-testing/SKILL.md",
+      "bytes": 4012,
+      "sha256": "561a3f90de783b2c76ab20a3c5764c5475e4145ecfc5ed7f3bf45462ec159544"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-transmutation/SKILL.md",
+      "bytes": 2296,
+      "sha256": "1a56f508d1a03e0244b38811b31378ee53356016719988bb2b9b5f60cf894a03"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-typescript-node/SKILL.md",
+      "bytes": 1135,
+      "sha256": "961c8e5f835d03019312b1d5c565fd86f6dba8d289bdef4062566aad513cb9eb"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-uca-r02-integration/SKILL.md",
+      "bytes": 2018,
+      "sha256": "84da7958f061556ea9e14f6eb355b64ce5ac81227354754dc9ffb6dc2fd09865"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-ui-test-stabilitaet/SKILL.md",
+      "bytes": 1407,
+      "sha256": "beee9ed7be180184f767d5bc932e5417b483bdc380d952302b71f0883ee33410"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-uv/SKILL.md",
+      "bytes": 969,
+      "sha256": "957d62141b933f97163e240e0061c7d6b052ef386ecdcf12903cff9c4726fc4c"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-verkaufsdaten/SKILL.md",
+      "bytes": 990,
+      "sha256": "6eb4d7c8d3cf0afc08e94a1016163c464bcc4369e06a3492021b61c725404d2c"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-canvas/SKILL.md",
+      "bytes": 2246,
+      "sha256": "a744541e51e5bd3058fe450c2afa421736f7a3b759da08e03f48f315c86fe98f"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-cycle/SKILL.md",
+      "bytes": 2179,
+      "sha256": "821286f6a043930689d904e6d0d13fbd4033cbc7461fcb5681987cc6e723fbb0"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-daemon/SKILL.md",
+      "bytes": 1784,
+      "sha256": "e1a2908df15172665c95077b43172b94dc6bbdb0aac781a039305432d9721ad6"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-decision-matrix/SKILL.md",
+      "bytes": 2312,
+      "sha256": "d8a7f2a41ea8ad6d3b260c51572259c9c10693a6ff940c40d57ccf2d4aa41717"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-diagramm/SKILL.md",
+      "bytes": 2267,
+      "sha256": "d83c185fd36575da46ad4901ba2576a6ec4cbec6167b205e99c1e357e4fdd9c9"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-handwritten/SKILL.md",
+      "bytes": 2320,
+      "sha256": "2137ff9a8745cdd169812b92a4acc6b1cff8156cd900e6eb1760ec7a60de56aa"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-iceberg/SKILL.md",
+      "bytes": 2311,
+      "sha256": "b80f0a00f1bdf410afbb9fa19d5b111547ade64c8f145cb8c817c733fa39b74d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-infographic/SKILL.md",
+      "bytes": 2234,
+      "sha256": "9fb81d8b966fafb00bb85aa20d107dbabc90bd53e778e8d8d79ac17ca9e08b56"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/SKILL.md",
+      "bytes": 6248,
+      "sha256": "f5d1b8230de31298d50782a5c15687da11c2b5a55b276d5773f6ce4ba2b1acb3"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/assets/charts.html",
+      "bytes": 14567,
+      "sha256": "673cecff5d640a93894ab8ed4b317bb6e569c60e789a375d4c3ca2010ee57b31"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/assets/companion.js",
+      "bytes": 12965,
+      "sha256": "79772b256b2e4c150f2ee751192561c4dac54089d6479943478486c1799391b9"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/assets/ui-template.html",
+      "bytes": 9730,
+      "sha256": "2a3adb23ac89f3080e6efb9fb27881f7b02d8f65dc36f05976091571118939f4"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/assets/visual-daemon.html",
+      "bytes": 3807,
+      "sha256": "e915390ef6a1b22087ae9006c3e28787899cbfc83c6d9afefcd09437b751ec83"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/assets/visualform-menu.html",
+      "bytes": 24672,
+      "sha256": "8decf1988ae32c031e8ebd489f51d53d00d93d9528e0c01b11a99bd0065666bc"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/references/ui-contract.md",
+      "bytes": 5531,
+      "sha256": "4b41ce9c85cb4c435d83b6b86dfa996eb32fbae4d0f9bacb2673d1d3b6420975"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/references/visual-companion.md",
+      "bytes": 2697,
+      "sha256": "7b40854f755f8a1fe05c902a118ee72a8a79a74b7e5274dcabb77132bbfd9c62"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/references/visualform-menu.md",
+      "bytes": 2806,
+      "sha256": "6c0a9dd528a83b75e6226a34b12a5b13ac566255a6079858502059628076dc46"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/scripts/export_template.py",
+      "bytes": 1551,
+      "sha256": "7ce9c10028442d16a36cfe4f82913b6d572973ee39065b4a14492d84d6a79f28"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/scripts/render_ui.py",
+      "bytes": 13047,
+      "sha256": "8b110e2ec9ad29bb8384e40e123324161c23f6ca6a7a965e7c0543a7f0e8d7b4"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/template/README.md",
+      "bytes": 5211,
+      "sha256": "2be7fb9e5763df1c6555464bb1ca0066ab367a73cf203e70260ccc2d746e0455"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/template/view.example.json",
+      "bytes": 1613,
+      "sha256": "de8177157799c936ada7673533308d96734b4aff0211ba77aee35025a0ff9bb7"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-intelligent-ui/tests/test_render_ui.py",
+      "bytes": 9090,
+      "sha256": "280095966f280fcc38eada845d1cfcb7157ea862e359aa9aaa315ca2d2098e5b"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-layers/SKILL.md",
+      "bytes": 2207,
+      "sha256": "a6b5d6930368dfcbb176dc9b84a8f0a265852991cb07aa53f09be69dda8f5766"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-roadmap/SKILL.md",
+      "bytes": 2285,
+      "sha256": "314ed70f2d1166d19d12f8a6639948a5244d03dbe340dce3464def25be422116"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-visual-sketch-notes/SKILL.md",
+      "bytes": 2200,
+      "sha256": "e8fb627ea3f9d0215644061df55c64a9ee264f96a7c5af91f9a3f922be31b9df"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-web-engineer/SKILL.md",
+      "bytes": 1173,
+      "sha256": "18476adab69526333af61cb1f699eac0f06c8068ed303592fee83441ed62654b"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-webprojekt-briefing/SKILL.md",
+      "bytes": 2248,
+      "sha256": "6aed5bfae6f675898cd36cd257107283052acdaf837c9ed2b6af7c027b671c24"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-webtexte-launch/SKILL.md",
+      "bytes": 1974,
+      "sha256": "727e119b0860736c2b3e1a045859c69a3955a0ec4932870286b5c3bddc2b04b7"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-windows-batch-build/SKILL.md",
+      "bytes": 2334,
+      "sha256": "021060c76cc9e99081af6ae84e340ddf858d1a4272d630fbfbecf70274d1eacc"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-windows-projektstarter/SKILL.md",
+      "bytes": 3957,
+      "sha256": "783c27c3db526ba757e001301847ae53125b94fd89ae4564a10e54311f3c23f7"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/sceeri-workbench-host-acceptance/SKILL.md",
+      "bytes": 2112,
+      "sha256": "3ea3d79fa3d9eb4d9504d8da728cccdec605d4c5c8e44e1ec93c3860700d49fe"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/SKILL.md",
+      "bytes": 6183,
+      "sha256": "308f36b61de3a7fc937df9a5512d8d4d5c3948d96b2349fe2f9f8ae248ed7ad2"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/agents/openai.yaml",
+      "bytes": 326,
+      "sha256": "24dfc7d4411bc03e95c219cfdd0efabdbe726d52c436e6aebb0eec863911e84b"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/assets/icon.svg",
+      "bytes": 1738,
+      "sha256": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/assets/toolstarter/HANDOFF.md",
+      "bytes": 8393,
+      "sha256": "9da214e8e0e6956164b3bca05436acd34e126049cd56fa092463b748a5d6e6cc"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/assets/toolstarter/README.md",
+      "bytes": 9046,
+      "sha256": "03ee48bda39d3b56d2cc75e6952ee24bb489078bbf54ae9d003acfba24e9719f"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/assets/toolstarter/STARTEN.bat",
+      "bytes": 245,
+      "sha256": "5eb1156a55a68709841d70c0b971bdc0d10973aba48fe782e07cd681c9362be4"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/assets/toolstarter/STARTEN.ps1",
+      "bytes": 8677,
+      "sha256": "cb2aeff4eaa20739f8dbb66e6a6fc7eb3591e6d8c1cd228e46c5d035d02a57e5"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/assets/toolstarter/examples/audio.example.json",
+      "bytes": 162,
+      "sha256": "b289a2195b98e7c62bbd00760ef43437717927446ba6483b5d90c7d403a746b8"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/assets/toolstarter/examples/electron.example.json",
+      "bytes": 359,
+      "sha256": "c1f6ee4355d43cce6d71e72ee680d1e18e38e8af878dbe5683d86cdc9fdf10c6"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/assets/toolstarter/examples/package.example.json",
+      "bytes": 997,
+      "sha256": "b09a5bf87e2f6362777a6fd6508b5cc9d0315be8c8d5529059cbe0a877a6243b"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/assets/toolstarter/packaging_tools.py",
+      "bytes": 20544,
+      "sha256": "527a989bf4cbd745c8c2da56a25485e02e1023d05e611d6e871a62afea1ee83e"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/assets/toolstarter/tools.json",
+      "bytes": 101,
+      "sha256": "d341d67e290f5aa6417f8a32df3eba2ab7a1ada1934d002281a9717b44bea689"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/assets/toolstarter/toolstarter.py",
+      "bytes": 33687,
+      "sha256": "df8a89d53ebb8e1c31537a7a2f3554346f68c67dc16977c7d9c137f9deeec3a0"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/audio-video.json",
+      "bytes": 934,
+      "sha256": "1ab0d35635ee4d32621e8f7625a9b99eda6ccecf102fad52c068c2a97a8385fd"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/containers.json",
+      "bytes": 681,
+      "sha256": "10026ebdecbed7ce39d3b9e96acdc12e1f7c07a42d277f1acff0e7a36778460f"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/data-tools.json",
+      "bytes": 751,
+      "sha256": "da8930bcd9ebce7275a3b46aaca89764b698a5f0f0cf4fe4bc04259414c67f4b"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/dotnet.json",
+      "bytes": 712,
+      "sha256": "ce5e936e4f27b50aaa4559c5af6b0f4fc8e55ff6202a32ca52404b34297aeb6b"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/electron.json",
+      "bytes": 894,
+      "sha256": "4e617d6dce5bed9d394f769b58a26091f79e88355a1054b654a9ddfbdd7ea6c1"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/git.json",
+      "bytes": 692,
+      "sha256": "8fa8095da0c5b005c69e20b8362f570d9a4055002e406ce930e18209e401a246"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/graphics.json",
+      "bytes": 877,
+      "sha256": "b4af9b2e6ff344995b4e79b7ca86c68fe0eff3aada18e6741b6d34052e0f7e48"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/gui.json",
+      "bytes": 882,
+      "sha256": "4839804a6b22920c6c99e5b1ee28c3c5dd44772e4826534affe23c0e63fb0bd6"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/java.json",
+      "bytes": 698,
+      "sha256": "d922eb823bdffac27b5cef2759f755f9c5de16debc98e8a5f5e879d5e8a7b17a"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/native-build.json",
+      "bytes": 714,
+      "sha256": "736053893ff7c5361171e297137e2e4aef5946fbd8214021ba5084008676325f"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/node-npm.json",
+      "bytes": 859,
+      "sha256": "e3212380011450083d7f5ac7881faad8319c8d4c93c7685fa44f8356003a660c"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/packaging.json",
+      "bytes": 777,
+      "sha256": "fad4199cd92c4a0e711a97ea6b976088a8d6918d6ea5809e33d8610496719579"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/python.json",
+      "bytes": 919,
+      "sha256": "1861712d35db70d2237852d402be90ea6b1313a0e8ea8de50df9ce64432ef3aa"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/quality.json",
+      "bytes": 708,
+      "sha256": "58761ab895b000a69602cdedeb49807fee5d57da0fdd3e029680d3974187c85d"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/rust-go.json",
+      "bytes": 653,
+      "sha256": "249ec1bc5031cd00d2875c3bd3ae0b1e32c0235ee755b56af09b8b1163200a8f"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/toolstarter.json",
+      "bytes": 680,
+      "sha256": "47ca5a7a47f922739a53bf0477ee900b77859b6309c0ade9d95191b941178f57"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/cards/windows-tools.json",
+      "bytes": 745,
+      "sha256": "7974d5a1d7ed090c0c9dbd20f6d3431dc451a324927d48b49e4ce11b2eaf048a"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/catalog.md",
+      "bytes": 2945,
+      "sha256": "9f4b2c71d02f11fdf4dfcf0cfcddd64fabcb3db1046b5c2b7ccd72a05ead583f"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/references/integration.md",
+      "bytes": 6402,
+      "sha256": "0cf711b063889527e08b1d14e274d2b9e6a13466bd93714d938125a024a3e931"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/tests/test_packaging_publication.py",
+      "bytes": 5119,
+      "sha256": "3186b4d689d9e9d5b87b5cba799ea2b43ac406c3f84ed7af5bf26ec3641d2d97"
+    },
+    {
+      "group": "overlay",
+      "path": "skills/toolstarter-coding/tests/test_windows_starter_contract.py",
+      "bytes": 2506,
+      "sha256": "dd44ab38b26ee85ebe832a4de8dd5f32edd8bfa4fbecda66e95cd6ddc7949a0e"
+    }
+  ]
+}
