@@ -1,0 +1,86 @@
+{
+  "schema": "coding-profi-native-registry-v1",
+  "identity": "CODING PROFI",
+  "identity_basis": "direct creator namespace 2026-12-10; existing plugin ID retained; no new opaque system ID assigned",
+  "historical_name": "L.Y.V.R.A. CODING PROFI",
+  "repository": "xfraggelpower666x/CODING-PROFI-DEVELOPER",
+  "branch": "candidate/coding-profi-0.92.0",
+  "version": "0.92.0",
+  "authority_scope": "development candidate only",
+  "production": "HOLD",
+  "plugin": {
+    "id": "plugins_6af753996b5c81918daadc40df266ce7",
+    "name": "sceeri-intelligence",
+    "installed_release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
+    "installed_version": "0.91.1",
+    "parity": "PARTIAL; candidate not published",
+    "source_mirror": {
+      "path": "plugin_source/",
+      "receipt": "native-system/PLUGIN_SOURCE_RECEIPT.json",
+      "release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
+      "status": "PARTIAL",
+      "files": 279,
+      "original_files": 280,
+      "active_skill_discovery": false
+    },
+    "lifecycle": "Every approved plugin-relevant evolution requires guarded original release update, readback, own mirror and parity; HOLD blocks publication"
+  },
+  "triggers": [
+    {
+      "command": "CODING PROFI SYSTEMSTART",
+      "route": "skills/sceeri-coding-profi-livecircle/SKILL.md"
+    },
+    {
+      "command": "CODING PROFI REHYDRATION",
+      "route": "skills/sceeri-coding-profi-livecircle/SKILL.md"
+    },
+    {
+      "command": "CODING PROFI DASHBOARD",
+      "route": "skills/sceeri-coding-profi-livecircle/SKILL.md"
+    },
+    {
+      "command": "CODING PROFI STATUS",
+      "route": "skills/sceeri-coding-profi-livecircle/SKILL.md"
+    },
+    {
+      "command": "CODING PROFI HELP",
+      "route": "skills/sceeri-coding-profi-livecircle/SKILL.md"
+    },
+    {
+      "command": "CODING PROFI AUDIT",
+      "route": "skills/sceeri-coding-profi-livecircle/SKILL.md"
+    },
+    {
+      "command": "CODING PROFI WEITER",
+      "route": "skills/sceeri-coding-profi-livecircle/SKILL.md"
+    },
+    {
+      "command": "CODING PROFI NEW CHAT",
+      "route": "skills/sceeri-coding-profi-livecircle/SKILL.md"
+    },
+    {
+      "command": "CODING PROFI NEXT CHAT",
+      "route": "skills/sceeri-coding-profi-livecircle/SKILL.md"
+    },
+    {
+      "command": "CODING PROFI UPDATE",
+      "route": "skills/sceeri-coding-profi-livecircle/SKILL.md"
+    }
+  ],
+  "legacy": "Existing long-prefix and project short-form semantics retained",
+  "entrypoints": {
+    "chat": "skills/sceeri-coding-profi-chat/SKILL.md",
+    "livecircle": "skills/sceeri-coding-profi-livecircle/SKILL.md",
+    "contract": "references/coding-profi-livecircle.md",
+    "creator": "references/metacognitive-system-engineering.md",
+    "linguistic": "skills/sceeri-linguistic-programming/SKILL.md",
+    "orchestration": "skills/sceeri-orchestrator/SKILL.md",
+    "competencies": "references/facettenindex.md",
+    "dashboard": "references/coding-operations-center.md",
+    "evidence": "references/chat-framework-evidence.md",
+    "backup": "references/coding-profi-live-backup.md"
+  },
+  "skill_count": 138,
+  "own_runtime": "ChatGPT native linguistic framework; no required external runtime",
+  "foreign_authority": false
+}

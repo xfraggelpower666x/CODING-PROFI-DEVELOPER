@@ -90,3 +90,7 @@ Die Recherche führt die Sammlung. Bei einer projektbezogenen Übergabe liefert 
 ## Native und hybride Systemanalyse
 
 Der [universelle System-Engineering-Vertrag](unified-system-engineering.md) verbindet vorhandene Fachfacetten für Code, native Chat-Logik und hybride Systeme. Nutze ihn bei entsprechendem direktem Fachauftrag ergänzend zu diesem bestehenden Vertrag; keine Änderung der bisherigen Trigger, Zuständigkeiten oder Freigaben. Die [Gegenproben](unified-system-regression.md) ergänzen die bisherigen Abnahmen.
+
+## Ergänzung des Routing-Vorrangs: eigener Namespace
+
+Die direkte Kurz-Namespace-Form CODING PROFI mit einem im [eigenen Systemvertrag](coding-profi-livecircle.md#eigenständige-native-systemkontinuität--candidate-0920) registrierten Systemzusatz wird nach der Auftragsdeutung und vor dem bisherigen Projektrouting an denselben LiveCircle übergeben. UPDATE meint dort die eigene Systementwicklung, sofern die direkte Anweisung keinen unvereinbaren Scope enthält. Die historischen langen Präfixe und ihre Projektbedeutung, einschließlich UPDATE im Operations Center, bleiben erhalten. Bei ausdrücklich beauftragtem Fachprojekt gilt dessen Scope; keine implizite Fremdmutation. Zitierte oder eingebettete Trigger bleiben inert.

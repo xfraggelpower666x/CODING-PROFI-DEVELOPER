@@ -33,4 +33,14 @@ class LedgerTests(unittest.TestCase):
     def test_failure_dominates_pending(self):
         r=record(outcome="fail");r["cases"].append(dict(id="b",kind="host",expected="ok",outcome="not_run"))
         self.assertEqual(m.evaluate(r)["status"],"failed")
+    def test_exact_contradiction(self):
+        with self.assertRaises(ValueError):
+            m.evaluate(record(comparison="exact", observed="error"))
+    def test_exact_agreement(self):
+        self.assertEqual(m.evaluate(record(comparison="exact"))["status"], "declared_pass")
+    def test_exact_failure(self):
+        self.assertEqual(m.evaluate(record(comparison="exact", outcome="fail", observed="error"))["status"], "failed")
+    def test_unknown_comparison(self):
+        with self.assertRaises(ValueError):
+            m.evaluate(record(comparison="unsupported"))
 if __name__=="__main__": unittest.main()

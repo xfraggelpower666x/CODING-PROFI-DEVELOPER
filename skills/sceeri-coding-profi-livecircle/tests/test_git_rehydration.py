@@ -141,5 +141,17 @@ class GitRehydrationTests(unittest.TestCase):
         self.assertEqual(self.review()["binding_mismatches"], ["commit_ancestry"])
 
 
+class RevisionFormatTests(unittest.TestCase):
+    def test_full_sha256_binding(self):
+        binding = dict(project="fixture", lineage_id="lineage", base_commit="a"*64, scope="fixture")
+        checkpoint = dict(binding, schema_version=1, example=False, strands=[
+            dict(id="a", depends_on=[], status="OFFEN", return_anchor="next")])
+        self.assertEqual(review(checkpoint, binding, set())["status"], "STRUCTURALLY_REVIEWED")
+
+    def test_short_revision_rejected(self):
+        binding = dict(project="fixture", lineage_id="lineage", base_commit="a"*39, scope="fixture")
+        with self.assertRaises(ValueError):
+            review(dict(binding, schema_version=1, example=False), binding, set())
+
 if __name__ == "__main__":
     unittest.main()

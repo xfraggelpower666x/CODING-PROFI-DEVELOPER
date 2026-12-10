@@ -1,0 +1,63 @@
+{
+  "schema": "coding-profi-native-state-v1",
+  "identity": "CODING PROFI",
+  "version": "0.92.0",
+  "scope": "own development; no target project selected",
+  "production": "HOLD",
+  "base_before_evolution": "00795e19ed064143eed5d44a1df602b68a61b1be1af88cfcc3414381f30bca64",
+  "production_head": "6de4049eb26135116893b18b6db24016f9f0c1c46e43d0717e20f4c9622e4655",
+  "plugin_release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
+  "creator_synthesis": "retained",
+  "own_line": "native-live-evolution",
+  "project_line": null,
+  "host_acceptance": "OPEN",
+  "next_open": "Resolve private host-file backup destination and independent native host acceptance; full candidate parity and release separately gated",
+  "handoff": {
+    "goal": "Native live system evolution",
+    "scope": "Candidate only",
+    "previous": "00795e19ed064143eed5d44a1df602b68a61b1be1af88cfcc3414381f30bca64",
+    "backup": "backup/coding-profi-0.92.0-pre-native-live",
+    "pending": [
+      "independent host trigger and rehydration cases",
+      "full plugin candidate parity",
+      "CG/CS/WB behavioral acceptance",
+      "remaining Uncle Bob source audit",
+      "private .app.json exact backup and raw archive byte verification"
+    ]
+  },
+  "cost_policy": "ZERO-ZERO-ZERO",
+  "plugin_source": {
+    "release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
+    "status": "PARTIAL",
+    "mirror_files": 279,
+    "original_files": 280,
+    "excluded": [
+      ".app.json"
+    ],
+    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT.json"
+  },
+  "adaptive_causal_continuity": {
+    "base": "18d9838c57ce92c536b134faa6f4f56400deb05e5924297d74c8747443d7e346",
+    "backup": "backup/coding-profi-0.92.0-pre-adaptive-causal-continuity",
+    "contracts": [
+      "references/chat-framework-evidence.md",
+      "references/checkpoint.md",
+      "skills/sceeri-repository-intelligence/SKILL.md",
+      "references/coding-profi-livecircle.md"
+    ],
+    "historical_evidence": {
+      "CP_A004": "reported partial iPhone host evidence 0.91.1; original export and current host acceptance open",
+      "CP_A011": "static 40/64 repair verified at base; dynamic recheck not run"
+    },
+    "host_acceptance": "OPEN"
+  },
+  "causal_engineering_evidence": {
+    "base": "a844c7df92bf4dfe5eb1985bf8dd37fb43c4eb31868c9559df551e7fd19be91a",
+    "backup": "backup/coding-profi-0.92.0-pre-causal-engineering",
+    "register": "references/chat-framework-evidence.md",
+    "historical_regression": "47/47 reported; 6/6 source blob match; raw process log OPEN",
+    "CP_A010": "native prioritization; conservative graph unchanged",
+    "CP_A012": "explicit lease and ancestry guard; local Git primitive checks G1-G5 PASS; PowerShell host OPEN",
+    "production": "HOLD"
+  }
+}
