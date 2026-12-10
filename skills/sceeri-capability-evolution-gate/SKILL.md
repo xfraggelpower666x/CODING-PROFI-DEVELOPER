@@ -45,3 +45,7 @@ Fähigkeitslücken durch konkrete Fehlersignatur und Gegenprobe begründen; vorh
 ## Metakognitive Vertiefung (0.90.0)
 
 Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../references/metacognitive-system-engineering.md) bedarfsgerecht anwenden: Problemrahmung prüfen, unterscheidende Gegenproben wählen, Wirkung und Bestandsinvarianten verifizieren. Bestehende Zuständigkeiten und Freigabegrenzen bleiben maßgeblich.
+
+
+## NLP-first fachliche Quellensynthese
+Bei Inspirationsquellen für die eigene Entwicklung führt der [NLP-Primat](../../references/nlp-koordination.md#nlp-primat-bei-eigener-kompetenzentwicklung) die fachliche Auswahl und Adaption. Die vorhandenen Sicherheits-, Herkunfts-, Lizenz-, Scope-, Backup-, Readback- und Release-Gates bleiben verbindlich; sie sind keine alternative Denkautorität. Die per-candidate Felder dokumentieren bei relevantem Update die bereits erschlossene Entscheidung, nicht eine Pflicht, jede Idee mechanisch zu modellieren. Nutze vorhandene, belegte externe Quellen im auftragsrelevanten Umfang; keine fremde Aktivierung oder unautorisierte Ausführung. Ist eine vorhandene native Kombination ausreichend, verwende sie statt zusätzlichem Code oder redundantem Skill. Eine echte deterministische Funktionslücke kann weiterhin eine geeignete optionale mechanische Verbesserung begründen. Belege beobachtbare Kompetenzwirkung getrennt von Quellintegration und Toolfunktion.
