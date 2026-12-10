@@ -1,0 +1,27 @@
+{
+  "schema": "coding-profi-native-current-v1",
+  "identity": "CODING PROFI",
+  "repository": "xfraggelpower666x/CODING-PROFI-DEVELOPER",
+  "branch": "candidate/coding-profi-0.92.0",
+  "version": "0.92.0",
+  "authority_scope": "development candidate only",
+  "production": "HOLD",
+  "snapshot_commit": "85be131137c462e26ebbc27ff14a20eadd1756a97deeaa713d8d227550baa052",
+  "snapshot_tree": "1104f7bf650ee3ae5c980ebf8d6af82dc4f6506ec3d46fc3ec57021b88ee1d2a",
+  "registry": {
+    "path": "native-system/REGISTRY.json",
+    "blob": "581132892814154fbbca46d8647895652f54badd42f102e2f6a1735b975de628"
+  },
+  "state": {
+    "path": "native-system/STATE.json",
+    "blob": "8d3b16d4a209f23ffabae99dfc48163fc6bf3c02d2f97c1af4d4d7b2f857342d"
+  },
+  "integrity": {
+    "commit": "a142886f00550d11788e4582960212fd85ddce82f0c07239e09a4c4c9c924e6b",
+    "path": "candidate-integrity-092.json",
+    "blob": "bd2afcf645dcfd1056ffca484cd224b4e98eab1314b5a29caea0ddb5e7107b50"
+  },
+  "previous_candidate": "00795e19ed064143eed5d44a1df602b68a61b1be1af88cfcc3414381f30bca64",
+  "installed_release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
+  "host_acceptance": "OPEN"
+}
