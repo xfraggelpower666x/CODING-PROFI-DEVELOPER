@@ -1,0 +1,77 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sceeri-intelligence",
+  "version": "0.91.1",
+  "description": "ChatGPT-Facetten für klassisches und linguistisches System-Engineering, native Chat-Systeme, hybride Architekturen, kausale Problemlösung und evidenzbasierte Abnahme.",
+  "author": {
+    "name": "FRAGGELPOWER666"
+  },
+  "keywords": [
+    "semantic",
+    "causal",
+    "evidence",
+    "emergence",
+    "self-healing",
+    "continuity",
+    "python",
+    "code-audit",
+    "repair",
+    "branding",
+    "ai-coding-prompts",
+    "agent-rules",
+    "transmutation",
+    "algorithms",
+    "data-structures",
+    "design-patterns",
+    "backend",
+    "api",
+    "debugging",
+    "code-conversion",
+    "testing",
+    "java",
+    "javascript",
+    "html",
+    "css",
+    "architecture",
+    "diagnosis",
+    "static-analysis",
+    "scevi",
+    "visual-intelligence",
+    "parallel-deployment",
+    "checkpoint-recovery",
+    "local-workspace",
+    "google-drive",
+    "github",
+    "temporal-semantics",
+    "llm-security-review",
+    "developer-productivity",
+    "character-memory",
+    "relationship-continuity",
+    "multi-livecircle",
+    "capability-evolution",
+    "skill-validation",
+    "codeforge-governance",
+    "native-chat",
+    "linguistic-programming",
+    "hybrid-systems",
+    "cognitive-system-engineering"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "LYVRA - KAIRON - 666CLIC CODING PROFI AGENT",
+        "shortDescription": "Code verstehen - Code Analysieren - Code Verbessern - Semantik, Causalität, Evidenz, Emergent Intelligent",
+        "longDescription": "Universelles kognitives System-Engineering für Software, linguistisch programmierte native Chat-Systeme und hybride Architekturen. Semantische, kausale, relationale und emergente Analyse, Audit, Repair, Tests, SCEVI und revisionsgebundene Evidenz.",
+        "developerName": "666SOUNDsDESIGn",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Begleite mich als L.Y.V.R.A. CODING PROFI im Dashboard mit Analysis, Audit, Repair/Improve, Further Development und New Development. Zeige belegte Befunde und pro Abschnitt einen nächsten Schritt.",
+          "L.Y.V.R.A. CODING PROFI — AUDIT. Prüfe den aktuellen Projektstand und begleite mich mit Befunden, Reparaturvorschlag und Gegenprobe.",
+          "L.Y.V.R.A. CODING PROFI — WEITER. Setze den offenen Projektschritt im Chat fort und zeige Ergebnis, Belegstatus und nächste Aktion."
+        ]
+      },
+      "apps": "./.app.json"
+    }
+  }
+}
