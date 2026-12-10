@@ -1,8 +1,8 @@
 {
   "schema": "coding-profi-candidate-integrity-v1",
   "candidate": "0.92.0",
-  "snapshot_commit": "13040a000f1df207e9900cdad14ed3befce8b8b7fb952eb7d7e32ca72a1bf102",
-  "snapshot_tree": "26cc839279ef0a01dff649750beed8925c2511f2fdc969bfd421a1d5a1e50105",
+  "snapshot_commit": "0357318fbee88640479de59ae33bda630920b9a78a3e84b76a5fc1742cd31341",
+  "snapshot_tree": "c0a50db9292b2de2976336d6f9153f174373ea3f691696eed806239d862c4da7",
   "scope": "native source snapshot; not release package or independently calculated file SHA256",
   "historical_manifest": "manifest.json",
   "host_only_pending": [
@@ -53,8 +53,8 @@
     },
     {
       "path": "native-system/STATE.json",
-      "bytes": 2189,
-      "git_blob_id": "fa5af38d982e67799cc52baae78e3093b30fc9ad6191f9a464f66d8ad33a908e"
+      "bytes": 2733,
+      "git_blob_id": "0b851d2d782d33ed89fc8bdc57bb2d58fb58a4840a967c8fbd20b23e5a79ef46"
     },
     {
       "path": "plugin.json",
@@ -1508,8 +1508,8 @@
     },
     {
       "path": "references/chat-framework-evidence.md",
-      "bytes": 12103,
-      "git_blob_id": "9f68f2701189b04351182c2c14254b764ca2e38b4440c22d875979eba00412ab"
+      "bytes": 15127,
+      "git_blob_id": "bdad8a13fbcfb90239bc36f95ccffd2478df61e6cda28f83d6a523a49d0845f8"
     },
     {
       "path": "references/chat-kompatibilitaetsaudit.md",
@@ -1568,8 +1568,8 @@
     },
     {
       "path": "references/coding-profi-livecircle.md",
-      "bytes": 10872,
-      "git_blob_id": "222e72d743dfd6dc770ffb912063cd38b1bc1f0b462660178035ed3f2bc49452"
+      "bytes": 11462,
+      "git_blob_id": "841d0e8020ee41f0bf67ad1d76c5384d8689092ffe0571323672fdce450af4ab"
     },
     {
       "path": "references/coding-profi-zusammenspiel.md",
@@ -2228,8 +2228,8 @@
     },
     {
       "path": "skills/sceeri-powershell-git/assets/Git-Workflow.ps1",
-      "bytes": 8460,
-      "git_blob_id": "f2f365363df2766e8a618a4b1623c3951efd857d2c761b6a3e280341454c2cc0"
+      "bytes": 9010,
+      "git_blob_id": "74b0536a0fad8b03dcc06e89a4a85c75d81f8ffd0cb49c2ffddb97fa0af9d615"
     },
     {
       "path": "skills/sceeri-powershell-git/assets/STARTEN.bat",
@@ -2338,8 +2338,8 @@
     },
     {
       "path": "skills/sceeri-repository-intelligence/SKILL.md",
-      "bytes": 5544,
-      "git_blob_id": "9df0ad6f4833fef28ca4cec4033ecd9a58eea707429c383848d6eb128b136afb"
+      "bytes": 6581,
+      "git_blob_id": "40e902fdc8c2d3f25e0ad969902c3d16d33e88dd465d56ff8b79c81fe6ba8dbc"
     },
     {
       "path": "skills/sceeri-repository-intelligence/scripts/cognitive_graph.py",
@@ -2883,6 +2883,32 @@
     "creator_synthesis": "unchanged blob",
     "historical_CP_A004": "reported partial, original export not independently read",
     "historical_CP_A011": "static repair verified; dynamic test not rerun",
+    "production": "HOLD"
+  },
+  "causal_engineering_evidence": {
+    "base": "a844c7df92bf4dfe5eb1985bf8dd37fb43c4eb31868c9559df551e7fd19be91a",
+    "backup": "backup/coding-profi-0.92.0-pre-causal-engineering",
+    "changed_files": 5,
+    "new_files": 0,
+    "deleted_files": 0,
+    "readbacks": "5/5 preservation and direct readback",
+    "static_predicates": "6/6",
+    "historical_regression": "47/47 reported, 6/6 blob identity preserved, independent original process log OPEN",
+    "CP_A010": "native prioritization, affected() unchanged",
+    "CP_A012": {
+      "git_version": "2.47.3",
+      "environment": "isolated temporary local Git repositories, no production remotes",
+      "primitive_checks": {
+        "G1": "stale expected ancestor rejected, remote unchanged",
+        "G2": "exact lease plus fast-forward",
+        "G3": "rewind rejected by ancestry guard",
+        "G4": "create-only lease rejects concurrent creation",
+        "G5": "remote preserved after rejection"
+      },
+      "result": "5/5 PASS; shell primitive checks, not PowerShell script execution",
+      "powershell_host": "OPEN; pwsh unavailable"
+    },
+    "host_acceptance": "OPEN",
     "production": "HOLD"
   }
 }
