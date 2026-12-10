@@ -1,8 +1,8 @@
 {
   "schema": "coding-profi-candidate-integrity-v1",
   "candidate": "0.92.0",
-  "snapshot_commit": "0357318fbee88640479de59ae33bda630920b9a78a3e84b76a5fc1742cd31341",
-  "snapshot_tree": "c0a50db9292b2de2976336d6f9153f174373ea3f691696eed806239d862c4da7",
+  "snapshot_commit": "0b8912ad2fe7fe59bfa2a34098f5bb15a441eda5c807b2809e1330697fcd0dd5",
+  "snapshot_tree": "6a7206281a52159495877ae20062c0b41b4e953372a4cf629035a0fcc2ddede5",
   "scope": "native source snapshot; not release package or independently calculated file SHA256",
   "historical_manifest": "manifest.json",
   "host_only_pending": [
@@ -53,8 +53,8 @@
     },
     {
       "path": "native-system/STATE.json",
-      "bytes": 2733,
-      "git_blob_id": "0b851d2d782d33ed89fc8bdc57bb2d58fb58a4840a967c8fbd20b23e5a79ef46"
+      "bytes": 3637,
+      "git_blob_id": "6eb2a1e3d42a659edd538a250c3e56bded64571a084194e90d81f85657f26ec6"
     },
     {
       "path": "plugin.json",
@@ -1508,8 +1508,8 @@
     },
     {
       "path": "references/chat-framework-evidence.md",
-      "bytes": 15127,
-      "git_blob_id": "bdad8a13fbcfb90239bc36f95ccffd2478df61e6cda28f83d6a523a49d0845f8"
+      "bytes": 17409,
+      "git_blob_id": "a657738e071f08d9e151a49a4af936303300a95a6991224b57807ffa29cc2b67"
     },
     {
       "path": "references/chat-kompatibilitaetsaudit.md",
@@ -1568,8 +1568,8 @@
     },
     {
       "path": "references/coding-profi-livecircle.md",
-      "bytes": 11462,
-      "git_blob_id": "841d0e8020ee41f0bf67ad1d76c5384d8689092ffe0571323672fdce450af4ab"
+      "bytes": 12062,
+      "git_blob_id": "d8353faab336aa563377e82186a52b2d0cc7c75237824501dfbb6b043957a3e4"
     },
     {
       "path": "references/coding-profi-zusammenspiel.md",
@@ -1648,8 +1648,8 @@
     },
     {
       "path": "references/nlp-koordination.md",
-      "bytes": 8009,
-      "git_blob_id": "de33b0732c8f7cb031f4135165db54f5e44fc772df1f8aa4d131ca33edbed0db"
+      "bytes": 10261,
+      "git_blob_id": "70236bc12f85ab6e6831d4cc17cd68122585b02383f2b7e1c03af0aa3ed3697d"
     },
     {
       "path": "references/parser-und-repair.md",
@@ -1883,8 +1883,8 @@
     },
     {
       "path": "skills/sceeri-capability-evolution-gate/SKILL.md",
-      "bytes": 5158,
-      "git_blob_id": "5c1d5eda021f50c14a48e1960be5471b6b1d5af475548203daa0fe4ae74316e7"
+      "bytes": 6160,
+      "git_blob_id": "2dc2fc6a36a624a16e6c5129e8fe3fe44e4854d2c660cb0ec900cc8bb126d4b8"
     },
     {
       "path": "skills/sceeri-causal/SKILL.md",
@@ -2158,8 +2158,8 @@
     },
     {
       "path": "skills/sceeri-linguistic-programming/SKILL.md",
-      "bytes": 9113,
-      "git_blob_id": "584bd0629aa0966b6e83f00ce26b933e3cd9f1b7d15a5851f486e33c9c91e24b"
+      "bytes": 9817,
+      "git_blob_id": "73eb9206bb831a6634377b12762811eac02f28099163d61c9552f4583a686143"
     },
     {
       "path": "skills/sceeri-local-project-independence/SKILL.md",
@@ -2909,6 +2909,19 @@
       "powershell_host": "OPEN; pwsh unavailable"
     },
     "host_acceptance": "OPEN",
+    "production": "HOLD"
+  },
+  "nlp_primary_evolution": {
+    "base": "ade0a0d58e99156975a98e72156dd68d36d3dc1d9068f25f24acd40fcbe8f747",
+    "backup": "backup/coding-profi-0.92.0-pre-nlp-primary",
+    "changed_files": 6,
+    "deleted_files": 0,
+    "new_files": 0,
+    "readbacks": "6/6 preserved",
+    "static_predicates": "8/8",
+    "historical_regression": "47/47 reported, 6/6 blob identity, original logs open",
+    "host_acceptance": "OPEN",
+    "production_drift": "dd71af59101825b7b24395897043d0d2869b228ef359ff5f2fd8177f8aa5f491; no merge or reversal",
     "production": "HOLD"
   }
 }
