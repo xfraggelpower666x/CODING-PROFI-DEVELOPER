@@ -59,5 +59,22 @@
     "CP_A010": "native prioritization; conservative graph unchanged",
     "CP_A012": "explicit lease and ancestry guard; local Git primitive checks G1-G5 PASS; PowerShell host OPEN",
     "production": "HOLD"
+  },
+  "nlp_primary_evolution": {
+    "base": "ade0a0d58e99156975a98e72156dd68d36d3dc1d9068f25f24acd40fcbe8f747",
+    "backup": "backup/coding-profi-0.92.0-pre-nlp-primary",
+    "authority": "linguistic programming first professional development competence; no override of user, evidence, technical scope or release authority",
+    "contracts": [
+      "references/nlp-koordination.md",
+      "skills/sceeri-linguistic-programming/SKILL.md",
+      "skills/sceeri-capability-evolution-gate/SKILL.md",
+      "references/chat-framework-evidence.md",
+      "references/coding-profi-livecircle.md"
+    ],
+    "prior_evolutions": "retained",
+    "observed_production_head": "dd71af59101825b7b24395897043d0d2869b228ef359ff5f2fd8177f8aa5f491",
+    "production_drift": "Whitebox source deletion commit; no merge or reversal; promotion reconciliation OPEN",
+    "host_acceptance": "OPEN",
+    "production": "HOLD"
   }
 }

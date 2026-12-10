@@ -74,3 +74,6 @@ Bei ausdrücklich übergebenen ChatBackups den vorhandenen [Evidenzvertrag](chat
 
 ## Self-Audit-Rückkehranker (0.92.0 Candidate)
 Für eigene Entwicklungsfortsetzung nutze das [revisionsgebundene Befundregister](chat-framework-evidence.md#revisionsgebundenes-self-audit-lernen-0920-candidate) CP-A001 bis CP-A013. Halte historisch berichtete Ausführung, unveränderte Quellidentität und aktuelle Abnahme getrennt. Übernimm gültige Erkenntnisse, nicht alte Arbeitsaufträge; offene CP-A012 PowerShell-Hostabnahme, unabhängige Dialog-/Hostabnahme, Paketparität und Schutz-/CI-Entscheidung bleiben gezielt erreichbar. Keine fremde Mutation oder Production-Promotion.
+
+
+Bei eigener Capability-Evolution und relevanten historischen Inspirationsquellen bleibt der [NLP-Primat](nlp-koordination.md#nlp-primat-bei-eigener-kompetenzentwicklung) fachlicher Einstieg. Rehydriere die tatsächlich benötigten vorhandenen Kompetenzen und ihre Beziehungen; keine zusätzliche Pflichtfacette oder erneute Vollinventur. Die [NLP-Kompetenz-Synthese](chat-framework-evidence.md#nlp-primat-rückblickende-kompetenz-synthese) bindet die bisherigen Erkenntnisse. Produktionsdrift separat erfassen, niemals ohne Auftrag rückgängig machen, in Candidate mergen oder Candidate promoten.
