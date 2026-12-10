@@ -25,3 +25,7 @@ description: "Prüft Zeitsemantik in Python, JavaScript, TypeScript und Systemve
 ## Ergänzende Vertragsprüfung
 
 Prüfe relevante Fixtures sowie Regeln für Ablauffristen, wiederkehrende Termine, Geschäfts- und Berichtstage. Lies vorhandene Hinweise zu Zeitzonen und Zeittypen, bevor du einen Befund hochstufst. Prüfe bei explizit geplanter Kalenderarithmetik die Absicht am Aufrufer. Eine dokumentierte Ausnahme nennt Feld, Regel, Pfad, zulässige Annahme und passenden Grenzfall. Lege zum Schluss eine kurze Inventartabelle der Zeitfelder und verbleibenden Testlücken vor.
+
+
+## Zeitsemantik von Evidenz und Systemwirkungen
+Bei relevanten verzögerten Ergebnissen, Zustandswechseln oder Wiederaufnahme unterscheide fachlich Ereigniszeit, Empfangs-/Beobachtungszeit, Gültigkeitsintervall, betroffene Revision und gegebenenfalls wirksamen Zeitpunkt. Leite den aktuellen Zustand nicht allein aus der zuletzt eingetroffenen Nachricht ab. Prüfe veraltete Rückgaben, abgelaufene Voraussetzungen und verspätete Seiteneffekte am tatsächlichen Verbraucher. Verknüpfe bei Bedarf mit dem epistemischen und zeitlich-kausalen Vertrag in ../../references/adaptive-cognitive-system-engineering.md. Keine erfundenen Zeitstempel oder obligatorische Scanner-Runtime; bestehende technische Zeitprüfungen bleiben erhalten.

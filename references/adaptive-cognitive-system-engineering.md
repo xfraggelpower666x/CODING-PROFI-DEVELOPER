@@ -56,3 +56,7 @@ JSON-Objekt mit `nodes` und `edges` als Listen. Knoten: id, kind, scope, source,
 ## Metakognitives Engineering 0.90.0
 
 Siehe [Systemvertrag](metacognitive-system-engineering.md) für Strategieprüfung, linguistische Gegenproben, Rot-Grün-Regression und revisionsgebundene Abschlussnachweise.
+
+
+## Epistemische und zeitlich-kausale Differenzierung
+Unterscheide bei einem entscheidungsrelevanten fehlenden Befund: belegte Abwesenheit innerhalb einer nachgewiesenen Suchgrenze, nicht zugängliche Quelle, unlesbarer/beschädigter Zustand, unpassende oder veraltete Evidenz und materieller Widerspruch. Nichtzugriff beweist keine Abwesenheit; Ungewissheit ist ein Befund über die Erkenntnislage, kein Beweis einer konkreten Ursache. Bei unklarem Mutationsausgang bleibt die betroffene Freigabe offen; Zielreadback vor Retry, unabhängige gültige Arbeit erhalten. Wähle die nächste Gegenprobe aus der jeweiligen Wissenslücke statt dieselbe Suche blind zu wiederholen. Unterscheide Ereigniszeit, Beobachtungs-/Empfangszeit, gültigen Zustandsbezug und zeitliche Wirkungsgrenze. Ein später empfangener Bericht kann einen älteren Zustand beschreiben; eine zeitliche Reihenfolge beweist keine Kausalität. Prüfe bei verzögerter Wirkung den tatsächlich betroffenen Zustand und die Bedingungen am Verbraucher. Siehe Temporal Semantics; keine zusätzliche Statusontologie oder mechanische Graphänderung.

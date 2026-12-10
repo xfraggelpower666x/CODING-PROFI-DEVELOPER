@@ -76,5 +76,25 @@
     "production_drift": "Whitebox source deletion commit; no merge or reversal; promotion reconciliation OPEN",
     "host_acceptance": "OPEN",
     "production": "HOLD"
+  },
+  "adaptive_nlp_emergence": {
+    "base": "13670b5378aa7f1a4f943a74659f0d79af49a05667375f0873b2889601fb99fc",
+    "backup": "backup/coding-profi-0.92.0-pre-adaptive-nlp-emergence",
+    "source_revision": "dd71af59101825b7b24395897043d0d2869b228ef359ff5f2fd8177f8aa5f491",
+    "contracts": [
+      "references/nlp-koordination.md",
+      "references/metacognitive-system-engineering.md",
+      "references/adaptive-cognitive-system-engineering.md",
+      "references/character-memory-multicircle.md",
+      "skills/sceeri-temporal-semantics/SKILL.md",
+      "skills/sceeri-scevi-visual-intelligence/SKILL.md",
+      "references/chat-framework-evidence.md"
+    ],
+    "fields": 10,
+    "source_audit": "PARTIAL; selected documents; no foreign code imported",
+    "behavioral_acceptance": "OPEN",
+    "observed_production_head": "8b71b0be846f58731bdcae1c38d234d0fc567e2e3f85c8afa65d88e3c662ef84",
+    "production_observation": "PR #4 merge observed; no promotion or merge by this transaction; installed release unchanged",
+    "production": "HOLD"
   }
 }
