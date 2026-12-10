@@ -1,8 +1,8 @@
 {
   "schema": "coding-profi-candidate-integrity-v1",
   "candidate": "0.92.0",
-  "snapshot_commit": "0b8912ad2fe7fe59bfa2a34098f5bb15a441eda5c807b2809e1330697fcd0dd5",
-  "snapshot_tree": "6a7206281a52159495877ae20062c0b41b4e953372a4cf629035a0fcc2ddede5",
+  "snapshot_commit": "721f288908babf2f85c9a74f1658766d3cf2859aeb39973261dbe5172e1234b5",
+  "snapshot_tree": "f43a7ce0876a90becda2f4a39fdc333b998608941f8fd39aa99299c6f025702f",
   "scope": "native source snapshot; not release package or independently calculated file SHA256",
   "historical_manifest": "manifest.json",
   "host_only_pending": [
@@ -53,8 +53,8 @@
     },
     {
       "path": "native-system/STATE.json",
-      "bytes": 3637,
-      "git_blob_id": "6eb2a1e3d42a659edd538a250c3e56bded64571a084194e90d81f85657f26ec6"
+      "bytes": 4687,
+      "git_blob_id": "f84883fb7cbf9eed7f3a8cc6a4bdb05daa8e844f62b4c535ec476a6c9de5614d"
     },
     {
       "path": "plugin.json",
@@ -1458,8 +1458,8 @@
     },
     {
       "path": "references/adaptive-cognitive-system-engineering.md",
-      "bytes": 11176,
-      "git_blob_id": "412e4e21fc2ca636edbf4633fcf6c012d399a375802b6e395d45ef5e82591385"
+      "bytes": 12287,
+      "git_blob_id": "c212b500e2db359575d73e620d4852c0ad9871ef14a11fc6df0a47b615626c05"
     },
     {
       "path": "references/adaptive-source-audit-089.md",
@@ -1488,8 +1488,8 @@
     },
     {
       "path": "references/character-memory-multicircle.md",
-      "bytes": 3412,
-      "git_blob_id": "bb088e6114f6b4c499ce4033e81d1aabce4ee7a048a31114193418cb36440cee"
+      "bytes": 4343,
+      "git_blob_id": "4022b3ece0c4e37ff5262320bad8cf769e04dce54e6c36a1d1c6f4f918d4f226"
     },
     {
       "path": "references/chat-abnahme.md",
@@ -1508,8 +1508,8 @@
     },
     {
       "path": "references/chat-framework-evidence.md",
-      "bytes": 17409,
-      "git_blob_id": "a657738e071f08d9e151a49a4af936303300a95a6991224b57807ffa29cc2b67"
+      "bytes": 20810,
+      "git_blob_id": "084cc1c9bc25b8b0e5b227cf5bb2cb93b54607dd4284409c51cd26086c071e8e"
     },
     {
       "path": "references/chat-kompatibilitaetsaudit.md",
@@ -1638,8 +1638,8 @@
     },
     {
       "path": "references/metacognitive-system-engineering.md",
-      "bytes": 17905,
-      "git_blob_id": "604f8fdacdb8943aec85bba2f8eced370bca808b7d66df9113c7c02d748971ad"
+      "bytes": 19064,
+      "git_blob_id": "641bea9632f331369bef2b14de96abbd4fbaca721db484d2a3d1adbe1e45f551"
     },
     {
       "path": "references/nlp-integrationspruefung.md",
@@ -1648,8 +1648,8 @@
     },
     {
       "path": "references/nlp-koordination.md",
-      "bytes": 10261,
-      "git_blob_id": "70236bc12f85ab6e6831d4cc17cd68122585b02383f2b7e1c03af0aa3ed3697d"
+      "bytes": 11347,
+      "git_blob_id": "5bbdc32a9e733f2748dbcfd5aad9e0231792e64290a960e96dfdb5c24523732b"
     },
     {
       "path": "references/parser-und-repair.md",
@@ -2378,8 +2378,8 @@
     },
     {
       "path": "skills/sceeri-scevi-visual-intelligence/SKILL.md",
-      "bytes": 10812,
-      "git_blob_id": "a63fbb76ee7ca268f2c28d95ac5e72b6a8b606338ce8ee881a3a6a3c07a4d4d9"
+      "bytes": 11727,
+      "git_blob_id": "c61b0aa9969b59a4ef94e72ddbf4d10f40434397656d523ff249bbe213c87b8c"
     },
     {
       "path": "skills/sceeri-scevi-visual-intelligence/scripts/audit_summary.py",
@@ -2473,8 +2473,8 @@
     },
     {
       "path": "skills/sceeri-temporal-semantics/SKILL.md",
-      "bytes": 2586,
-      "git_blob_id": "b60478e2b24803db7fb68e0e81e93f3304178954d7e038e16278a83da9d47a7d"
+      "bytes": 3322,
+      "git_blob_id": "aba18f958682da70079aa025cbddeb7f26505137a7ec8b4daf2689ab6c57c257"
     },
     {
       "path": "skills/sceeri-testing/SKILL.md",
@@ -2922,6 +2922,18 @@
     "historical_regression": "47/47 reported, 6/6 blob identity, original logs open",
     "host_acceptance": "OPEN",
     "production_drift": "dd71af59101825b7b24395897043d0d2869b228ef359ff5f2fd8177f8aa5f491; no merge or reversal",
+    "production": "HOLD"
+  },
+  "adaptive_nlp_emergence": {
+    "base": "13670b5378aa7f1a4f943a74659f0d79af49a05667375f0873b2889601fb99fc",
+    "backup": "backup/coding-profi-0.92.0-pre-adaptive-nlp-emergence",
+    "changed_files": 8,
+    "deleted_files": 0,
+    "new_files": 0,
+    "readbacks": "8/8 original prefixes or JSON fields preserved",
+    "static_predicates": "12/12; not behavior tests",
+    "historical_regression": "47/47 reported, 6/6 blob identity, original logs open",
+    "host_acceptance": "OPEN",
     "production": "HOLD"
   }
 }
