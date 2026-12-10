@@ -6,22 +6,22 @@
   "version": "0.92.0",
   "authority_scope": "development candidate only",
   "production": "HOLD",
-  "snapshot_commit": "13040a000f1df207e9900cdad14ed3befce8b8b7fb952eb7d7e32ca72a1bf102",
-  "snapshot_tree": "26cc839279ef0a01dff649750beed8925c2511f2fdc969bfd421a1d5a1e50105",
+  "snapshot_commit": "0357318fbee88640479de59ae33bda630920b9a78a3e84b76a5fc1742cd31341",
+  "snapshot_tree": "c0a50db9292b2de2976336d6f9153f174373ea3f691696eed806239d862c4da7",
   "registry": {
     "path": "native-system/REGISTRY.json",
     "blob": "0bc8f2bb38209c9b1515d587e4326a7f106b100969fb3f7863849e9e61498078"
   },
   "state": {
     "path": "native-system/STATE.json",
-    "blob": "fa5af38d982e67799cc52baae78e3093b30fc9ad6191f9a464f66d8ad33a908e"
+    "blob": "0b851d2d782d33ed89fc8bdc57bb2d58fb58a4840a967c8fbd20b23e5a79ef46"
   },
   "integrity": {
-    "commit": "ccb9c87369aa7968882081443f7ee68477b53c70c7312be56d16642ba8993e52",
+    "commit": "5979e5964867255a6d834e67d9272835a0aa68e934fd121ae727ed746cea2cfc",
     "path": "candidate-integrity-092.json",
-    "blob": "496c47a5db950116d4d5656b9798de5cbafd0f1a77842ae72eeab377e5fec203"
+    "blob": "01854a71547061e80bb3155546ac0b7de35087b577ca03f51ff8635b0b7db66f"
   },
-  "previous_candidate": "18d9838c57ce92c536b134faa6f4f56400deb05e5924297d74c8747443d7e346",
+  "previous_candidate": "a844c7df92bf4dfe5eb1985bf8dd37fb43c4eb31868c9559df551e7fd19be91a",
   "installed_release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
   "host_acceptance": "OPEN",
   "plugin_source": {
