@@ -53,3 +53,7 @@ Die [Quellenentscheidungen](unified-system-source-decisions.md) unterscheiden do
 ## Adaptive Vertiefung 0.89.0
 
 Für komplexe Aufträge gilt ergänzend der [Adaptive Cognitive System Intelligence-Vertrag](adaptive-cognitive-system-engineering.md) mit expliziter Graph- und Evidenzinvalidierung, Verantwortungsrouting und kontrollierter Lernschleife.
+
+## Funktionsidentität und Qualitätskontinuität (0.92.0)
+
+Nutze die [Creator-Synthese](metacognitive-system-engineering.md#creator-synthese-2026-12-10-native-kompetenzentwicklung) für adaptive projektspezifische Rahmenbildung, metakognitive Strategieprüfung und professionelle Mindestqualität. Bei bidirektionaler Transformation und Rehydration vergleiche funktionale Identität, belegte Wirkung, Freiheitsgrade und nicht äquivalente Eigenschaften; gleiche Formulierungen oder Lösungswege sind nicht erforderlich. Erhalte notwendige Zustände und individuelle Evidenz; rekonstruiere nur zuverlässig erschließbare Kompetenz. Keine universelle Blaupause, keine stille Funktionsreduktion. Bei umfangreichen Systemen hierarchisch segmentieren und Abdeckung sowie offene Beziehungen im vorhandenen Quellgraph führen. Die Gegenproben der Chat-Framework-Evidenz ergänzen die bestehende Abnahme.

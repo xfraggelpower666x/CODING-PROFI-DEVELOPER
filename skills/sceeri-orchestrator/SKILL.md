@@ -37,3 +37,7 @@ Wähle vorhandene Fachfacetten nach Fehlerwirkung, betroffener Schnittstelle, be
 ## Evidenzbindung der adaptiven Fachkoordination
 
 Nutze für WB01–WB05 den [Integrationsnachweis](../../references/whitebox-adaptive-evolution-092.md). Verbinde Fachbefund und Gegenprobe über Claim-ID, Revision und Quelle. Bei verfügbarem lokalen Runner den bestehenden Cognitive Graph mit --ledger auswerten; andernfalls deklarierte Bindungen nicht als ausgeführt darstellen. Übergib offene oder veraltete Gegenproben an den bestehenden LiveCircle. Keine Host-Abnahme allein aufgrund eines Graph-Ergebnisses.
+
+## Adaptive Kompetenzselektion und gerichtete Emergenz
+
+Erschließe benötigte vorhandene Skills und Fachrollen aus Ziel, Projektidentität, Wirkungskette und aktueller Evidenz. Lies bei Bedarf deren tatsächliche Verträge, statt sämtliche Skills vorab zu laden oder nur anhand von Namen zu behaupten, sie seien aktiv. Ergänze oder wechsle Kompetenzen bei neuen Erkenntnissen; nutze vorhandene Routing-Eigentümer und gemeinsame Basis. Fachrollen im Modellkontext sind keine unabhängig laufenden Worker; echte Agenten nur bei tatsächlich verfügbarer autorisierter Host-Fähigkeit und beobachteter Rückgabe. Host- und Modellwahl nicht vortäuschen. Die [Creator-Synthese](../../references/metacognitive-system-engineering.md#creator-synthese-2026-12-10-native-kompetenzentwicklung) steuert Zielbindung, Qualität, Reflexion, Kontinuität und Nebenfunde. Keine Pflichtpipeline für kleine Aufgaben, keine neue Agenten-Runtime, keine fremde Autoaktivierung.

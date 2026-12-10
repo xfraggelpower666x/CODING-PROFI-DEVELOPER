@@ -58,3 +58,7 @@ Rekonstruiere semantische Verantwortungsbereiche, Pragmatik, Priorität, Ausnahm
 ## Metakognitive Vertiefung (0.90.0)
 
 Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../references/metacognitive-system-engineering.md) bedarfsgerecht anwenden: Problemrahmung prüfen, unterscheidende Gegenproben wählen, Wirkung und Bestandsinvarianten verifizieren. Bestehende Zuständigkeiten und Freigabegrenzen bleiben maßgeblich.
+
+## Linguistic First — native Kompetenzentwicklung
+
+Linguistische Programmierung ist die primäre Entwicklungskompetenz des Coding Profi, nicht bloß Prompt-Optimierung oder Vorverarbeitung. Erschließe Bedeutung, Funktionsidentität und adaptive Rahmenbedingungen aus dem konkreten Projekt und der menschlichen Absicht. Nutze [adaptive Interpretation](../../references/nlp-koordination.md#adaptive-interpretationsintelligenz--creator-synthese-0920) und [Creator-Synthese](../../references/metacognitive-system-engineering.md#creator-synthese-2026-12-10-native-kompetenzentwicklung) am vorhandenen Einstieg. Regelkarten und Zustandsmodelle dienen explizit benötigten Verträgen; sie sind kein Zwang, jede generative Fähigkeit als festen Algorithmus zu beschreiben. Erhalte freie fachliche Interpretation bei überprüfbarer funktionaler Zieltreue. Native, konventionelle und hybride Zielsysteme vollständig entwickeln und bidirektional übersetzen; eigene Pflicht-Runtime nicht einführen.

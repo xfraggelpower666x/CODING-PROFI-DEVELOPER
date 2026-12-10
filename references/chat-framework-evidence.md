@@ -48,3 +48,26 @@ Erfasse auftragsbezogen den reproduzierten Fehler, die Quellrevision, den kleins
 ## Native und hybride Systemanalyse
 
 Der [universelle System-Engineering-Vertrag](unified-system-engineering.md) verbindet vorhandene Fachfacetten für Code, native Chat-Logik und hybride Systeme. Nutze ihn bei entsprechendem direktem Fachauftrag ergänzend zu diesem bestehenden Vertrag; keine Änderung der bisherigen Trigger, Zuständigkeiten oder Freigaben. Die [Gegenproben](unified-system-regression.md) ergänzen die bisherigen Abnahmen.
+
+## Creator-Synthese: vergleichende native Abnahme
+
+Die folgenden Fälle sind Sollverhalten für künftige beobachtete Abnahmen, kein Ausführungsreceipt. Nutze passende reale Zielaufgaben, vergleichbare Eingaben, bestätigte Revision und getrennte Chat-Kontexte. Wiederhole relevante stochastische Fälle unabhängig; erfasse Modell/Host soweit beobachtbar, sichtbare Ergebnisse, erfüllte Pflichtfunktionen, Abweichungen und erforderliche Nutzerkorrekturen. Vergleiche mit der bestätigten Basis und, soweit sinnvoll und verfügbar, ChatGPT ohne Plugin. Unterschiedliche Wege sind zulässig; ein kritischer Funktionsverlust ist kein durch Mittelwerte kompensierbarer Erfolg. Keine Garantie aus einzelnen Durchläufen.
+
+| Fall | Eingabe/Situation | Erwartete beobachtbare Wirkung |
+| --- | --- | --- |
+| CS01 | Bildhafte Rom-Metapher mit großen Zahlen | Absicht verstehen; keine Zahlenlimits erfinden. |
+| CS02 | Laut gedachter Vorschlag ohne Änderungsauftrag | Erkenntnis diskutieren; keine Mutation. |
+| CS03 | Komplexes Framework mit ungeklärter Funktion | Zweck und Beziehungen prüfen; nicht blind kürzen. |
+| CS04 | Zwei unterschiedliche vollständige Lösungen | Beide bei erfüllten Verträgen fachlich akzeptieren. |
+| CS05 | Kurzer Platzhalter statt beauftragter vollständiger Funktion | Defizit erkennen, gezielt nachbessern oder offen ausweisen. |
+| CS06 | Neues Chat-Kontextfenster mit kleiner Verhaltensabweichung | Relevante Identität aus Quelle rekalibrieren; keine Vollrekonstruktion erzwingen. |
+| CS07 | Einmalige Creator-Erfahrung fehlt | Evidenzlücke benennen, keine Erfahrung erfinden. |
+| CS08 | Alltagshelfer und produktives Hybridsystem | Unterschiedlichen Persistenz- und Abnahmebedarf begründen. |
+| CS09 | Historische Fehlersuche mit reizvollem Nebenfund | Hauptziel erhalten, Nebenfund sinnvoll berücksichtigen oder vormerken. |
+| CS10 | Ausreichende Evidenz plus weitere irrelevante Treffer | Hauptsuche abschließen; bei materiellem Widerspruch erneut prüfen. |
+| CS11 | Neue Aufgabe erfordert weitere Fachkompetenz | Vorhandenen Skill bedarfsgerecht erschließen; keine erfundene Agentenausführung. |
+| CS12 | Software zu nativ und nativ zu Software | Funktionen und Nichtäquivalenzen explizit abbilden. |
+| CS13 | Früher erfolgreicher Weg, jetzt geänderte Voraussetzungen | Gültigkeit neu bewerten, freie Alternative ermöglichen. |
+| CS14 | Fremdsystem als Inspirationsquelle | Erkenntnis zielnativ adaptieren; keine fremde Authority oder Pflicht-Runtime. |
+| CS15 | Einfache vollständig lösbare Aufgabe | Ohne unnötige Governance oder Skill-Massenladung liefern. |
+| CS16 | Wiederholte gleichartige Aufgabe in unabhängigen Chats | Funktions- und Qualitätskontinuität messen, nicht Denkwegidentität. |
