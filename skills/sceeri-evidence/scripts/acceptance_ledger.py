@@ -34,6 +34,14 @@ def evaluate(data):
                 for field in ("host", "model", "context"):
                     if not isinstance(case.get(field), str) or not case[field].strip():
                         raise ValueError("host/dialog case lacks " + field)
+        # Optional exact comparison for structured claims; prose remains unchanged.
+        if "comparison" in case:
+            if case["comparison"] != "exact":
+                raise ValueError("unsupported comparison")
+            if outcome in {"pass", "fail"}:
+                equal = case["expected"] == case["observed"]
+                if equal != (outcome == "pass"):
+                    raise ValueError("declared outcome contradicts exact comparison")
         if outcome in {"not_run", "blocked"} or case.get("revision") != rev:
             result["pending"].append(ident)
         elif outcome == "fail":

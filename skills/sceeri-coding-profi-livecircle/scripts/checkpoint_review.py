@@ -24,7 +24,7 @@ def review(checkpoint, binding, confirmed_completed):
         raise ValueError("Erwartet wird ein tatsächlicher Checkpoint mit Schema-Version 1.")
     if not all(nonempty(binding.get(key)) for key in BINDING_KEYS):
         raise ValueError("Die geprüfte Projektbindung ist unvollständig.")
-    if not re.fullmatch(r"[0-9a-f]{40}", binding["base_commit"]):
+    if not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", binding["base_commit"]):
         raise ValueError("base_commit muss ein vollständiger Git-Commit sein.")
     mismatches = [key for key in BINDING_KEYS if binding[key] != checkpoint.get(key)]
     if mismatches:
@@ -134,7 +134,7 @@ def review_revision(checkpoint, binding, confirmed_completed, repo, *, include_w
     current = binding.get("base_commit")
     previous = checkpoint.get("base_commit")
     for commit in (current, previous):
-        if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        if not isinstance(commit, str) or not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", commit):
             raise ValueError("Vollständige Git-Commit-IDs erforderlich.")
     former_binding = {**binding, "base_commit": previous}
     original = review(checkpoint, former_binding, confirmed_completed)

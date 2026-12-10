@@ -35,6 +35,31 @@ def validate(graph):
             raise ValueError("unverified causal assertion; use possible_cause")
     return ids
 
+def claim_bindings(graph, ledger, result):
+    """Match declared causal edges to current passing ledger cases.
+    Does not authenticate evidence or execute tests. Unbound edges stay pending.
+    The caller must pass the result from acceptance_ledger.evaluate(ledger).
+    """
+    validate(graph)
+    revision = ledger["revision"]
+    cases = {case["id"]: case for case in ledger["cases"]}
+    passed = set(result["passed"])
+    bound, pending = [], []
+    for edge in graph["edges"]:
+        if edge["relation"] != "causes":
+            continue
+        claim = edge.get("claim_id")
+        case = cases.get(claim) if isinstance(claim, str) else None
+        if (case is not None and claim in passed and edge["revision"] == revision
+                and case.get("revision") == revision
+                and case.get("evidence") == edge["source"]):
+            bound.append(edge["id"])
+        else:
+            pending.append(edge["id"])
+    return {"declared_bound": sorted(bound), "pending": sorted(pending),
+            "scope": "declared correspondence only; no causal or host verification"}
+
+
 def affected(graph, changed):
     """Conservative invalidation: traverse both endpoints of all explicit relations.
     This may overinclude; it cannot detect dependencies absent from the graph.

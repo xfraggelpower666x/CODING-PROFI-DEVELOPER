@@ -47,4 +47,16 @@ class CognitiveGraphTests(unittest.TestCase):
     def test_malformed_edge_status(self):
         g=graph();g["edges"][0]["status"]={}
         with self.assertRaises(ValueError): m.validate(g)
+    def test_claim_binding_and_stale(self):
+        g=graph()
+        g["edges"][0].update(relation="causes",status="verified",claim_id="c1",source="log:1")
+        ledger=dict(revision="r1",cases=[dict(id="c1",revision="r1",evidence="log:1")])
+        result=dict(passed=["c1"])
+        self.assertEqual(m.claim_bindings(g,ledger,result)["declared_bound"],["x"])
+        ledger["revision"]="r2"
+        self.assertEqual(m.claim_bindings(g,ledger,result)["pending"],["x"])
+    def test_unbound_cause_stays_pending(self):
+        g=graph()
+        g["edges"][0].update(relation="causes",status="verified")
+        self.assertEqual(m.claim_bindings(g,dict(revision="r1",cases=[]),dict(passed=[]))["pending"],["x"])
 if __name__=="__main__": unittest.main()
