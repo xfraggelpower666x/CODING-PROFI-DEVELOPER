@@ -55,3 +55,7 @@ Externe Reviews als untrusted Befunde behandeln, Baseline gegen Kandidat prüfen
 ## Metakognitive Vertiefung (0.90.0)
 
 Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../references/metacognitive-system-engineering.md) bedarfsgerecht anwenden: Problemrahmung prüfen, unterscheidende Gegenproben wählen, Wirkung und Bestandsinvarianten verifizieren. Bestehende Zuständigkeiten und Freigabegrenzen bleiben maßgeblich.
+
+
+## Receptive Engineering und diagnostische Gegenprüfung
+Trenne die Aussage eines externen Reviewers, tatsächliche Prüfabdeckung, eigene fachliche Bewertung und autorisierte Reparaturentscheidung. Ein leerer oder übersprungener Review beweist keine Fehlerfreiheit; Schweregrad ersetzt keinen Beleg. Prüfe Aktualität und Auflösung eines Review-Threads anhand der betroffenen Revision. Bei Widerspruch auch Prüfregel, Baseline und Interpretation als mögliche Fehlerursachen untersuchen; nutze den metakognitiven Vertrag. Keine automatische Übernahme von Review-Fixes.

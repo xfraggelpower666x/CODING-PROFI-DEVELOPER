@@ -87,3 +87,7 @@ Wähle Darstellung nach Fragestellung und belegter Datenform: Zeitfolge als Lini
 
 ## Wahrnehmungsbezogene Ergebnisprüfung
 Bei beauftragten visuellen Artefakten oder Oberflächen technische Erzeugung, tatsächlich gerenderte Darstellung und beabsichtigte Nutzerwirkung unterscheiden. Wenn verfügbar, die ausgelieferte Ansicht im relevanten Zielmedium und bei relevanten Bildschirmgrößen selbst betrachten: Lesbarkeit, Überlagerungen, abgeschnittene Inhalte, Informationshierarchie, Orientierung, verbleibende Platzhalter und verständliche Status-/Aktionszuordnung am Nutzerziel prüfen. Bei interaktiver Funktion tatsächliche Aktion und Ergebnis separat nachweisen; eine statische Ansicht beweist keine Interaktion. Keine behauptete subjektive Nutzerreaktion ohne Feedback und keine Renderprüfung ohne tatsächlichen Zugriff. Fehlende Ansicht oder Zielgerät als konkrete Abnahmelücke melden; keine neue Pflicht-Renderengine. Bestehende SCEVI- und Artefaktverträge bleiben maßgeblich.
+
+
+## Semantischer Darstellungserhalt
+Wähle die Darstellung anhand der fachlichen Bedeutung und Nutzeraufgabe. Prüfe bei einem relevanten Wechsel zwischen Text, Tabelle, Diagramm oder interaktiver Ansicht, ob Bedingungen, Einheiten, Beziehungen, Evidenzstatus, Ungewissheiten und entscheidungsrelevante Ausnahmen erhalten bleiben. Eine verständlichere Darstellung darf keinen stärkeren Claim suggerieren als die Quelle trägt. Bestehende Visual Decision Intelligence mit belegten Aktionsgründen und Gegenproben erhalten; keine zusätzliche Engine.

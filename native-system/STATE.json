@@ -96,5 +96,34 @@
     "observed_production_head": "8b71b0be846f58731bdcae1c38d234d0fc567e2e3f85c8afa65d88e3c662ef84",
     "production_observation": "PR #4 merge observed; no promotion or merge by this transaction; installed release unchanged",
     "production": "HOLD"
+  },
+  "adaptive_engineering_judgement": {
+    "base": "5863860370348d3839652563e6ccef695e67c0aa7163cc88f5c723b76ce455fa",
+    "backup": "backup/coding-profi-0.92.0-pre-adaptive-engineering-judgement",
+    "contracts": [
+      "references/metacognitive-system-engineering.md",
+      "references/engineering-entscheidungshierarchie.md",
+      "skills/sceeri-code-review-and-refactor/SKILL.md",
+      "references/adaptive-cognitive-system-engineering.md",
+      "skills/sceeri-repository-intelligence/SKILL.md",
+      "skills/sceeri-evidence-parity/SKILL.md",
+      "skills/sceeri-scevi-visual-intelligence/SKILL.md",
+      "skills/sceeri-capability-evolution-gate/SKILL.md",
+      "references/chat-framework-evidence.md"
+    ],
+    "fields": 13,
+    "deepening": 8,
+    "connections": 3,
+    "preserved": 2,
+    "agent_kernel_deepenings": [
+      "Diagnostic Self-Reflection",
+      "Relational Experience Recall",
+      "Epistemic Learning Hygiene"
+    ],
+    "archive_evidence": "historical chat reports: Agent Kernel 506/506; CodeRabbit 6/78 selected; not rerun",
+    "bootstrap": "wrong source selection observed; native contract correct; host cause OPEN",
+    "behavioral_acceptance": "OPEN",
+    "observed_production_head": "8b71b0be846f58731bdcae1c38d234d0fc567e2e3f85c8afa65d88e3c662ef84",
+    "production": "HOLD"
   }
 }
