@@ -50,5 +50,14 @@
       "CP_A011": "static 40/64 repair verified at base; dynamic recheck not run"
     },
     "host_acceptance": "OPEN"
+  },
+  "causal_engineering_evidence": {
+    "base": "a844c7df92bf4dfe5eb1985bf8dd37fb43c4eb31868c9559df551e7fd19be91a",
+    "backup": "backup/coding-profi-0.92.0-pre-causal-engineering",
+    "register": "references/chat-framework-evidence.md",
+    "historical_regression": "47/47 reported; 6/6 source blob match; raw process log OPEN",
+    "CP_A010": "native prioritization; conservative graph unchanged",
+    "CP_A012": "explicit lease and ancestry guard; local Git primitive checks G1-G5 PASS; PowerShell host OPEN",
+    "production": "HOLD"
   }
 }
