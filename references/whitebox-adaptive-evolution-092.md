@@ -11,3 +11,7 @@ Source: Whitebox-Code-GPT subtree at ad13c9bef8e548fa7d99ebdd1e563e4c91e8425d60f
 | Inventory and separated knowledge | knowledge-layer | ADAPT_CONTRACT | WB05 malformed JSON, mismatched target, stale evidence |
 
 Observed source defects: inventory.json missing comma and misrouted C++/Git links; factorial example omits zero and negative guard; Go/Rust lookahead claims incorrect for standard engines. Example network and ZIP execution excluded. All WB dialog/host counterchecks remain NOT_RUN until observed. No new skills, external provider, dependencies or production promotion.
+
+## Integration gate (CP-A013)
+
+The existing graph CLI accepts an optional --ledger argument, evaluates the ledger locally and rejects inconsistent supplied results. WB01–WB05 belong to the five existing facet contracts; each needs its own current-revision dialog evidence and LiveCircle return anchor. A declared binding is not authenticated evidence. Runtime and dialog tests pending until actually executed.

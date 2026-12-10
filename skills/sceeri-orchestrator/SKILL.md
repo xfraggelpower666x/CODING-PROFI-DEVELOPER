@@ -33,3 +33,7 @@ Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../re
 ## Adaptive Fachkoordination (0.92.0 Candidate)
 
 Wähle vorhandene Fachfacetten nach Fehlerwirkung, betroffener Schnittstelle, belegter Laufzeit und fehlender Gegenprobe statt nur nach Dateiendung. Halte pro Teilauftrag Verantwortlichkeit, benötigten Input, erwarteten Output, Abhängigkeit und Abnahmekriterium fest. Bei widersprechenden Fachbefunden keine Mehrheitsentscheidung: gemeinsame Basis und unterscheidende Gegenprobe wählen. Fehlende Fachkompetenz als OFFEN melden, keine fremden GPTs automatisch aktivieren. Beispiel: Ein Flutter-Loginfehler kann State Management, API-Vertrag und Authentifizierung betreffen; die zuständige Facette folgt der belegten Fehlerkette.
+
+## Evidenzbindung der adaptiven Fachkoordination
+
+Nutze für WB01–WB05 den [Integrationsnachweis](../../references/whitebox-adaptive-evolution-092.md). Verbinde Fachbefund und Gegenprobe über Claim-ID, Revision und Quelle. Bei verfügbarem lokalen Runner den bestehenden Cognitive Graph mit --ledger auswerten; andernfalls deklarierte Bindungen nicht als ausgeführt darstellen. Übergib offene oder veraltete Gegenproben an den bestehenden LiveCircle. Keine Host-Abnahme allein aufgrund eines Graph-Ergebnisses.

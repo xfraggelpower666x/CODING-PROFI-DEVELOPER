@@ -1,6 +1,7 @@
 """Read-only validator for explicit cognitive graph claims; no language inference."""
 import argparse
 import json
+import importlib.util
 from pathlib import Path
 
 RELATIONS = {"contains","implements","depends_on","activates","delegates","constrains",
@@ -35,12 +36,22 @@ def validate(graph):
             raise ValueError("unverified causal assertion; use possible_cause")
     return ids
 
-def claim_bindings(graph, ledger, result):
+def claim_bindings(graph, ledger, result=None):
     """Match declared causal edges to current passing ledger cases.
     Does not authenticate evidence or execute tests. Unbound edges stay pending.
-    The caller must pass the result from acceptance_ledger.evaluate(ledger).
+    Recompute the ledger locally; an optional supplied result must agree.
     """
     validate(graph)
+    path = Path(__file__).resolve().parents[2] / "sceeri-evidence" / "scripts" / "acceptance_ledger.py"
+    spec = importlib.util.spec_from_file_location("sceeri_acceptance_ledger", path)
+    if spec is None or spec.loader is None:
+        raise ValueError("ledger validator unavailable")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    evaluated = module.evaluate(ledger)
+    if result is not None and result != evaluated:
+        raise ValueError("supplied ledger result differs from local evaluation")
+    result = evaluated
     revision = ledger["revision"]
     cases = {case["id"]: case for case in ledger["cases"]}
     passed = set(result["passed"])
@@ -79,13 +90,17 @@ def affected(graph, changed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("graph", type=Path)
+    parser.add_argument("--ledger", type=Path, help="Optional declared acceptance ledger")
     parser.add_argument("--changed", nargs="*", default=[])
     args = parser.parse_args()
     try:
         g = json.loads(args.graph.read_text(encoding="utf-8"))
         ids = validate(g)
-        print(json.dumps({"nodes":len(ids),"edges":len(g["edges"]),"pending":affected(g,args.changed),
-                          "scope":"explicit graph only; not a host or causal verification"},ensure_ascii=False))
+        output = {"nodes":len(ids),"edges":len(g["edges"]),"pending":affected(g,args.changed),
+                  "scope":"explicit graph only; not a host or causal verification"}
+        if args.ledger is not None:
+            output["claim_bindings"] = claim_bindings(g, json.loads(args.ledger.read_text(encoding="utf-8")))
+        print(json.dumps(output,ensure_ascii=False))
     except (ValueError,OSError) as exc:
         parser.exit(2, f"{exc}\n")
 

@@ -53,3 +53,7 @@ Verwende die [Wiederaufnahme-Prüfung](../../references/wiederaufnahme-pruefung.
 ## Adaptive System Intelligence (0.89.0)
 
 Bei Wiederaufnahme betroffene abgeleitete Claims und Gegenproben anhand der aktuellen Basis revalidieren; alten Checkpoint nicht zum Current erheben. Siehe [gemeinsamen Vertrag](../../references/adaptive-cognitive-system-engineering.md).
+
+## Whitebox-Fachgegenproben (0.92.0 Candidate)
+
+Bei WB01–WB05 die Claim-ID, zuständige Fachfacette, aktuelle Basis und konkrete Gegenprobe im bestehenden Checkpoint führen. Unausgeführte Dialogfälle bleiben OFFEN. Änderungen an beobachteten Vertragspfaden erfordern Revalidierung über checkpoint_review; eine deklarierte Graphbindung allein schließt keinen Strang. Siehe [Integrationsnachweis](../../references/whitebox-adaptive-evolution-092.md).
