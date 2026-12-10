@@ -1,8 +1,8 @@
 {
   "schema": "coding-profi-candidate-integrity-v1",
   "candidate": "0.92.0",
-  "snapshot_commit": "fcc10a2d9bfd92c9c9ebcbaffd9264f9f2119ca6895efcad4eb93261541ca7e7",
-  "snapshot_tree": "aa05db85fd73aada663aa1e3f46e195295ebf64541117aaac30ec398a4a4c3ae",
+  "snapshot_commit": "13040a000f1df207e9900cdad14ed3befce8b8b7fb952eb7d7e32ca72a1bf102",
+  "snapshot_tree": "26cc839279ef0a01dff649750beed8925c2511f2fdc969bfd421a1d5a1e50105",
   "scope": "native source snapshot; not release package or independently calculated file SHA256",
   "historical_manifest": "manifest.json",
   "host_only_pending": [
@@ -53,8 +53,8 @@
     },
     {
       "path": "native-system/STATE.json",
-      "bytes": 1524,
-      "git_blob_id": "4171f2d88a6f95047d3c82e88f5a5e4c3b42e8b1e96cae7c79b0cb57893be716"
+      "bytes": 2189,
+      "git_blob_id": "fa5af38d982e67799cc52baae78e3093b30fc9ad6191f9a464f66d8ad33a908e"
     },
     {
       "path": "plugin.json",
@@ -1508,8 +1508,8 @@
     },
     {
       "path": "references/chat-framework-evidence.md",
-      "bytes": 9973,
-      "git_blob_id": "c7bd706e9032c7409b00f7ace6a6160222013bf1bb330e770e31471f6f53cda8"
+      "bytes": 12103,
+      "git_blob_id": "9f68f2701189b04351182c2c14254b764ca2e38b4440c22d875979eba00412ab"
     },
     {
       "path": "references/chat-kompatibilitaetsaudit.md",
@@ -1523,8 +1523,8 @@
     },
     {
       "path": "references/checkpoint.md",
-      "bytes": 8935,
-      "git_blob_id": "6c9ea4830cc07aeff986863243e3656b2d5b6460edf09e1b1cffee65dd846a52"
+      "bytes": 10125,
+      "git_blob_id": "a52807056c005a38283f300f1d85b9d8834cee0e80c30e600d3618e6a3963494"
     },
     {
       "path": "references/code-delivery.md",
@@ -1568,8 +1568,8 @@
     },
     {
       "path": "references/coding-profi-livecircle.md",
-      "bytes": 9783,
-      "git_blob_id": "1f1b73412a0138639e731b30734e76b0196c26a8c79440b16951846b0a0a7fe5"
+      "bytes": 10872,
+      "git_blob_id": "222e72d743dfd6dc770ffb912063cd38b1bc1f0b462660178035ed3f2bc49452"
     },
     {
       "path": "references/coding-profi-zusammenspiel.md",
@@ -2338,8 +2338,8 @@
     },
     {
       "path": "skills/sceeri-repository-intelligence/SKILL.md",
-      "bytes": 4330,
-      "git_blob_id": "099ab0165be25bc0cd6a8eb795ba6e260f1a5f407f78b1af9c9d5f8f1193ca9c"
+      "bytes": 5544,
+      "git_blob_id": "9df0ad6f4833fef28ca4cec4033ecd9a58eea707429c383848d6eb128b136afb"
     },
     {
       "path": "skills/sceeri-repository-intelligence/scripts/cognitive_graph.py",
@@ -2869,6 +2869,20 @@
     "receipt": "native-system/PLUGIN_SOURCE_RECEIPT.json",
     "status": "PARTIAL",
     "structural_checks": "10/10",
+    "production": "HOLD"
+  },
+  "adaptive_causal_continuity": {
+    "base": "18d9838c57ce92c536b134faa6f4f56400deb05e5924297d74c8747443d7e346",
+    "backup": "backup/coding-profi-0.92.0-pre-adaptive-causal-continuity",
+    "changed_files": 5,
+    "deleted_files": 0,
+    "new_files": 0,
+    "content_readbacks": "5/5 direct, original text prefix or JSON fields preserved",
+    "static_contract_checks": "10/10 substring predicates on readback; not behavioral tests",
+    "host_acceptance": "OPEN",
+    "creator_synthesis": "unchanged blob",
+    "historical_CP_A004": "reported partial, original export not independently read",
+    "historical_CP_A011": "static repair verified; dynamic test not rerun",
     "production": "HOLD"
   }
 }
