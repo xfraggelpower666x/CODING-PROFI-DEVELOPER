@@ -29,3 +29,7 @@ Zerlege nur unabhängige Teilanalysen parallel; gemeinsame Basis, normalisierte 
 ## Metakognitive Vertiefung (0.90.0)
 
 Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../references/metacognitive-system-engineering.md) bedarfsgerecht anwenden: Problemrahmung prüfen, unterscheidende Gegenproben wählen, Wirkung und Bestandsinvarianten verifizieren. Bestehende Zuständigkeiten und Freigabegrenzen bleiben maßgeblich.
+
+## Adaptive Fachkoordination (0.92.0 Candidate)
+
+Wähle vorhandene Fachfacetten nach Fehlerwirkung, betroffener Schnittstelle, belegter Laufzeit und fehlender Gegenprobe statt nur nach Dateiendung. Halte pro Teilauftrag Verantwortlichkeit, benötigten Input, erwarteten Output, Abhängigkeit und Abnahmekriterium fest. Bei widersprechenden Fachbefunden keine Mehrheitsentscheidung: gemeinsame Basis und unterscheidende Gegenprobe wählen. Fehlende Fachkompetenz als OFFEN melden, keine fremden GPTs automatisch aktivieren. Beispiel: Ein Flutter-Loginfehler kann State Management, API-Vertrag und Authentifizierung betreffen; die zuständige Facette folgt der belegten Fehlerkette.

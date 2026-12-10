@@ -79,3 +79,7 @@ Typisierte Systembeziehungen, Evidenzstatus, Hypothesen, Drift und offene Abnahm
 ## Metakognitive Vertiefung (0.90.0)
 
 Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../references/metacognitive-system-engineering.md) bedarfsgerecht anwenden: Problemrahmung prüfen, unterscheidende Gegenproben wählen, Wirkung und Bestandsinvarianten verifizieren. Bestehende Zuständigkeiten und Freigabegrenzen bleiben maßgeblich.
+
+## Adaptive analytische Visualisierung (0.92.0 Candidate)
+
+Wähle Darstellung nach Fragestellung und belegter Datenform: Zeitfolge als Linie, Kategorienvergleich als Balken, empirische Verteilung als ECDF oder Histogramm, skalares Feld als Kontur, gerichtetes Feld als Vektordarstellung. Konturen nur bei vorhandenen Koordinaten und Feldwerten; keine erfundene Interpolation. ECDF mit Stichprobenumfang, Einheit und monotonem Verlauf bis 1 prüfen. Fehlende Werte und Stichprobengrenzen sichtbar machen. Nutze native Host-Darstellung, sofern unterstützt, andernfalls Text oder Tabelle. Keine verpflichtende Python-Abhängigkeit, keine erfundenen Messwerte oder Rendernachweise.
