@@ -35,5 +35,20 @@
       ".app.json"
     ],
     "receipt": "native-system/PLUGIN_SOURCE_RECEIPT.json"
+  },
+  "adaptive_causal_continuity": {
+    "base": "18d9838c57ce92c536b134faa6f4f56400deb05e5924297d74c8747443d7e346",
+    "backup": "backup/coding-profi-0.92.0-pre-adaptive-causal-continuity",
+    "contracts": [
+      "references/chat-framework-evidence.md",
+      "references/checkpoint.md",
+      "skills/sceeri-repository-intelligence/SKILL.md",
+      "references/coding-profi-livecircle.md"
+    ],
+    "historical_evidence": {
+      "CP_A004": "reported partial iPhone host evidence 0.91.1; original export and current host acceptance open",
+      "CP_A011": "static 40/64 repair verified at base; dynamic recheck not run"
+    },
+    "host_acceptance": "OPEN"
   }
 }
