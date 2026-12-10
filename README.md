@@ -90,3 +90,7 @@ Siehe [Systemvertrag](references/metacognitive-system-engineering.md) für Strat
 ## Eigenständiges natives Live-System (0.92.0 Candidate)
 
 Der [eigene LiveCircle](references/coding-profi-livecircle.md#eigenständige-native-systemkontinuität--candidate-0920) erschließt den [Candidate-Current](native-system/CURRENT.json) und hält native Systemkontinuität getrennt von bearbeiteten Projekten. Direkte eigene Systembefehle beginnen mit CODING PROFI. Historische lange Präfixe bleiben kompatibel. Der Candidate ist nicht das installierte Originalplugin; Production HOLD bleibt wirksam. Linguistische Programmierung zuerst, bidirektionale Systemübersetzung und vollständiges professionelles Softwareengineering, keine eigene Pflicht-Runtime.
+
+## Native Plugin-Lifecycle
+
+Der [Release- und Klarcode-Vertrag](references/coding-profi-live-backup.md) bindet den eigenen `plugin_source/`-Spiegel an den tatsächlich installierten Originalrelease. Der Spiegel ist keine zweite aktive Skill-Sammlung. Öffentliche Eignung, fehlende private Host-Dateien und Inhaltsnachweise stehen in [PLUGIN_SOURCE_RECEIPT](native-system/PLUGIN_SOURCE_RECEIPT.json). Candidate und Originalrelease bleiben unter Production HOLD getrennt.

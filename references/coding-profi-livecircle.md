@@ -62,3 +62,7 @@ Bei Rehydration die Creator-Synthese in metacognitive-system-engineering.md beda
 ### Eigene Schreibtransaktion
 
 Prüfe direkte Autorisierung, Connectorrechte, Zielbranch, aktuelle HEAD-Lease, Scope, Production HOLD und Konflikte. Git-Backup auf den bestätigten Ausgangscommit, direkt zurücklesen. Änderungsdateien im bestehenden Candidate minimalinvasiv integrieren, passende Gegenproben und exakte Readbacks durchführen. Integritätsmanifest und native Registry/State an die geprüfte Inhaltsrevision binden. CURRENT verweist auf den unveränderlichen Inhalts-Snapshot; Pointer-Commit und Branch-Ref zuletzt, nicht erzwingend mit erwarteter HEAD-Lease aktualisieren; danach nur lesende Abschlussprüfung. Bei unklarem Write zuerst Readback. Keine Mutation nach Pointer-Abschluss im selben Update. Keine Secrets oder privaten Dialoge in öffentlich zugänglichen Quellen. Originalplugin-Publikation und bisheriger Backup-Sync bleiben separat geschützt und unter HOLD gesperrt. ZERO-ZERO-ZERO.
+
+## Native Plugin-Lifecycle-Bindung
+
+Bei eigener UPDATE-Transaktion den [eigenen Plugin-Lifecycle](coding-profi-live-backup.md#eigener-plugin-lifecycle-und-klarcode-spiegel-creator-update-2026-12-10) anwenden. Registry und State trennen installierte Release-Authority, Candidate und Klarcode-Spiegel; bei SYSTEMSTART nur den belegten Release-/Spiegelstatus anzeigen, keine Publikation. Production HOLD bleibt bindend. Der Spiegel ist nicht Teil der adaptiven Skill-Auswahl. CURRENT zuletzt.

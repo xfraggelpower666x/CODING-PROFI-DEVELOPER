@@ -11,7 +11,7 @@
   "own_line": "native-live-evolution",
   "project_line": null,
   "host_acceptance": "OPEN",
-  "next_open": "Verify native system trigger activation and adaptive rehydration in independent target-host chats; then evaluate plugin parity and authorized release separately",
+  "next_open": "Resolve private host-file backup destination and independent native host acceptance; full candidate parity and release separately gated",
   "handoff": {
     "goal": "Native live system evolution",
     "scope": "Candidate only",
@@ -21,8 +21,19 @@
       "independent host trigger and rehydration cases",
       "full plugin candidate parity",
       "CG/CS/WB behavioral acceptance",
-      "remaining Uncle Bob source audit"
+      "remaining Uncle Bob source audit",
+      "private .app.json exact backup and raw archive byte verification"
     ]
   },
-  "cost_policy": "ZERO-ZERO-ZERO"
+  "cost_policy": "ZERO-ZERO-ZERO",
+  "plugin_source": {
+    "release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
+    "status": "PARTIAL",
+    "mirror_files": 279,
+    "original_files": 280,
+    "excluded": [
+      ".app.json"
+    ],
+    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT.json"
+  }
 }

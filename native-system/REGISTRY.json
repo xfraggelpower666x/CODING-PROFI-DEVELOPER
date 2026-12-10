@@ -13,7 +13,17 @@
     "name": "sceeri-intelligence",
     "installed_release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
     "installed_version": "0.91.1",
-    "parity": "PARTIAL; candidate not published"
+    "parity": "PARTIAL; candidate not published",
+    "source_mirror": {
+      "path": "plugin_source/",
+      "receipt": "native-system/PLUGIN_SOURCE_RECEIPT.json",
+      "release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
+      "status": "PARTIAL",
+      "files": 279,
+      "original_files": 280,
+      "active_skill_discovery": false
+    },
+    "lifecycle": "Every approved plugin-relevant evolution requires guarded original release update, readback, own mirror and parity; HOLD blocks publication"
   },
   "triggers": [
     {

@@ -139,3 +139,7 @@ Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../re
 ## Native eigene Systemidentität (0.92.0 Candidate)
 
 Direkte eigene Systemtrigger mit dem Namespace CODING PROFI gemäß [LiveCircle-Vertrag](../../references/coding-profi-livecircle.md#eigenständige-native-systemkontinuität--candidate-0920) vor allgemeinem Fachrouting auflösen. Bei normalem Fachauftrag kein Pflicht-Systemstart. Der eigene GitHub-Candidate ist Entwicklungs-Current; der installierte Release bleibt Release-Authority und der alte Shared-Pfad ausschließlich Backup. Diese explizite Scope-Präzisierung ergänzt den obigen historischen Drei-Stufen-Vertrag. Production HOLD verbietet Publikation und Promotion. Keine fremde Autoaktivierung.
+
+## Verbindlicher eigener Plugin-Lifecycle
+
+Bei autorisierter plugin-relevanter eigener Evolution gilt der [eigene Klarcode- und Release-Vertrag](../../references/coding-profi-live-backup.md#eigener-plugin-lifecycle-und-klarcode-spiegel-creator-update-2026-12-10). Tatsächliche Originalplugin-Aktualisierung nach Freigabe und Gegenproben, direkter Release-Readback, eigener `plugin_source/`-Spiegel, Parität, CURRENT zuletzt. Production HOLD sperrt Veröffentlichung. Der Spiegel ist kein zweiter Skill-Einstieg. Historische Shared-Backups erhalten; keine fremden Writes ohne Scope.
