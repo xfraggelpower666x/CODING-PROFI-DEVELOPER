@@ -1,8 +1,8 @@
 {
   "schema": "coding-profi-candidate-integrity-v1",
   "candidate": "0.92.0",
-  "snapshot_commit": "4485d865a01e792148f56a7ecbbf006f68ab64ba56a74806fd5f3ed26f2eb83d",
-  "snapshot_tree": "4c52b7f06a5cdd3c591369b62803ed8099836bb734b099dd9e607a61eb9a5b55",
+  "snapshot_commit": "85be131137c462e26ebbc27ff14a20eadd1756a97deeaa713d8d227550baa052",
+  "snapshot_tree": "1104f7bf650ee3ae5c980ebf8d6af82dc4f6506ec3d46fc3ec57021b88ee1d2a",
   "scope": "native source snapshot; not release package or independently calculated file SHA256",
   "historical_manifest": "manifest.json",
   "host_only_pending": [
@@ -27,19 +27,34 @@
       "git_blob_id": "ed43975fbdc3084195eb94723b5f6df44eeeed1cdda7db0c7121edf5d84569ab"
     },
     {
+      "path": "README.md",
+      "bytes": 8675,
+      "git_blob_id": "ee4267c97e5244dbf59ffb14ad71815bf98d51254a98d0cb467e5f279b5bce00"
+    },
+    {
       "path": "manifest.json",
       "bytes": 56907,
       "git_blob_id": "90480003446272c175c2e0c6a263da85159df85349aa8af2be0bbf7fbb8be6ab"
     },
     {
+      "path": "native-system/ACCEPTANCE.md",
+      "bytes": 1843,
+      "git_blob_id": "04934036985a4d58af9dfb41bc77b6ebacca98e1e8da0babe4f5bbddba9117cf"
+    },
+    {
+      "path": "native-system/REGISTRY.json",
+      "bytes": 2756,
+      "git_blob_id": "581132892814154fbbca46d8647895652f54badd42f102e2f6a1735b975de628"
+    },
+    {
+      "path": "native-system/STATE.json",
+      "bytes": 1210,
+      "git_blob_id": "8d3b16d4a209f23ffabae99dfc48163fc6bf3c02d2f97c1af4d4d7b2f857342d"
+    },
+    {
       "path": "plugin.json",
       "bytes": 2624,
       "git_blob_id": "6540a5a7e99af31f5eac34d465f5aaa4aa2ebf09d279bbbfe60593d6118779d5"
-    },
-    {
-      "path": "README.md",
-      "bytes": 8009,
-      "git_blob_id": "6e758914de4aa1ac9854ee0012942d4be95446fd7442a4ee6ea03045f82acbd8"
     },
     {
       "path": "references/adaptive-cognitive-system-engineering.md",
@@ -133,8 +148,8 @@
     },
     {
       "path": "references/coding-operations-center.md",
-      "bytes": 5169,
-      "git_blob_id": "4d26adf5d2f727ec039ab1e327882e00b33220f4800d2ef15d8f4375acce7c3e"
+      "bytes": 5911,
+      "git_blob_id": "238da9e0f36b4b275026e73c03fe6907d5c32c90977ebaae71bd07c45df068f8"
     },
     {
       "path": "references/coding-peer-sources.md",
@@ -148,18 +163,18 @@
     },
     {
       "path": "references/coding-profi-live-backup.md",
-      "bytes": 4304,
-      "git_blob_id": "f9e75b5c7679e6cb5ed6cd1a57a8be0de2af636efc37a4a90d5159beefaef490"
+      "bytes": 5210,
+      "git_blob_id": "ea717be534acefbb6b1b5e0f0fb960c34b77f8402af8f3ddaa64bc764e0e1ae5"
     },
     {
       "path": "references/coding-profi-livecircle.md",
-      "bytes": 4495,
-      "git_blob_id": "c5065ebfb57c6f4e483c18b7f7a950860596bdb48cf08d86c0cb7d12397511b8"
+      "bytes": 9292,
+      "git_blob_id": "169b9cd13dd6a850dad101befdb82cbce112c636334f0924790f893d662656ba"
     },
     {
       "path": "references/coding-profi-zusammenspiel.md",
-      "bytes": 15299,
-      "git_blob_id": "a2e3de06ef9f96187b9800c7a2b1000fbac04f61f40e91e517c7cca81e09ecad"
+      "bytes": 16033,
+      "git_blob_id": "5f6d4a1375ad8e3b80c42cd429f0dcfd63f2a16a9f24c8f7037524d6756f1f8f"
     },
     {
       "path": "references/coding-workflows.md",
@@ -367,14 +382,19 @@
       "git_blob_id": "d7f58c78e907fc166021515d29550a06081ffa113d8f691a3206715edb4449fa"
     },
     {
+      "path": "skills/app-code/SKILL.md",
+      "bytes": 6796,
+      "git_blob_id": "de0680b6f5888556004965b136035f24da531ccd841a031abd65348b6ada29c5"
+    },
+    {
       "path": "skills/app-code/references/app-entwicklung.md",
       "bytes": 8865,
       "git_blob_id": "339ddfd39a017bfeaea3084f3d7a0047fed7c8b615f534e76667883864fab878"
     },
     {
-      "path": "skills/app-code/SKILL.md",
-      "bytes": 6796,
-      "git_blob_id": "de0680b6f5888556004965b136035f24da531ccd841a031abd65348b6ada29c5"
+      "path": "skills/coding-lyvra/SKILL.md",
+      "bytes": 6522,
+      "git_blob_id": "2efcbd7b4989e4b901f84a44d2985b411c3f369e7e2b44ce71f269c42fa57dd9"
     },
     {
       "path": "skills/coding-lyvra/agents/openai.yaml",
@@ -387,11 +407,6 @@
       "git_blob_id": "7626e2bd409c01c863c9aa1486141da925e420860f029cd29208396ea2eb06c5"
     },
     {
-      "path": "skills/coding-lyvra/SKILL.md",
-      "bytes": 6522,
-      "git_blob_id": "2efcbd7b4989e4b901f84a44d2985b411c3f369e7e2b44ce71f269c42fa57dd9"
-    },
-    {
       "path": "skills/sceeri-agent-repo-init/SKILL.md",
       "bytes": 1808,
       "git_blob_id": "ffccf8c384cfcab8a974898038dce2f16438b87169f130b4d5d0c8e40cb75a02"
@@ -402,14 +417,14 @@
       "git_blob_id": "6a48ce1373d248e3f06b8e0668bb886eb00941e9b2ed56bcd8372c73892fb04a"
     },
     {
-      "path": "skills/sceeri-agentenlauf-chat/scripts/check_run_evidence.py",
-      "bytes": 5586,
-      "git_blob_id": "03e77b72b6bd4f9ce3a6e0fd9c9641518506efd298d0278e3032ccdc4c9d4118"
-    },
-    {
       "path": "skills/sceeri-agentenlauf-chat/SKILL.md",
       "bytes": 5660,
       "git_blob_id": "a5c92069a701e3c3ef96f80e2ca830d356b3a1ef505fba89d1f7f44d82cfb323"
+    },
+    {
+      "path": "skills/sceeri-agentenlauf-chat/scripts/check_run_evidence.py",
+      "bytes": 5586,
+      "git_blob_id": "03e77b72b6bd4f9ce3a6e0fd9c9641518506efd298d0278e3032ccdc4c9d4118"
     },
     {
       "path": "skills/sceeri-agentenlauf-chat/tests/test_check_run_evidence.py",
@@ -417,14 +432,14 @@
       "git_blob_id": "d5e1e933fc5212dcee10894b1b7ab4d90292fb8982f448d9061100d08790d8e6"
     },
     {
-      "path": "skills/sceeri-ai-coding-prompts/references/prompt-contract.md",
-      "bytes": 867,
-      "git_blob_id": "1fb791c142c81f058285f96b9536186abbc988d91cf6bd9f0051a41fdb1233ac"
-    },
-    {
       "path": "skills/sceeri-ai-coding-prompts/SKILL.md",
       "bytes": 3038,
       "git_blob_id": "f4177afb56d79aef85fe81d0bf1f265b1d7d0589d0ec9e5503ee9a2b083f1926"
+    },
+    {
+      "path": "skills/sceeri-ai-coding-prompts/references/prompt-contract.md",
+      "bytes": 867,
+      "git_blob_id": "1fb791c142c81f058285f96b9536186abbc988d91cf6bd9f0051a41fdb1233ac"
     },
     {
       "path": "skills/sceeri-alembic-migrations/SKILL.md",
@@ -497,14 +512,14 @@
       "git_blob_id": "a336ef0f46b744ca4766ecae723bdb20925a4df7623cf409941ba5c57fa2a54f"
     },
     {
-      "path": "skills/sceeri-code-converter/scripts/compare_trx.py",
-      "bytes": 3720,
-      "git_blob_id": "07555357c63c65843e9c8c5b241435dd792c00f7c792fb6024047b2a647d7d19"
-    },
-    {
       "path": "skills/sceeri-code-converter/SKILL.md",
       "bytes": 3162,
       "git_blob_id": "7e68e048e6e08b020715987891cc289983472a117c66ea9af5aa915fdbb241cb"
+    },
+    {
+      "path": "skills/sceeri-code-converter/scripts/compare_trx.py",
+      "bytes": 3720,
+      "git_blob_id": "07555357c63c65843e9c8c5b241435dd792c00f7c792fb6024047b2a647d7d19"
     },
     {
       "path": "skills/sceeri-code-converter/tests/test_compare_trx.py",
@@ -512,14 +527,14 @@
       "git_blob_id": "6dbb368faeb53ea0e467046e0803fa80cc7c9f21a2f9758092f5711f295ea5f7"
     },
     {
-      "path": "skills/sceeri-code-engineering/scripts/engineering_decision.py",
-      "bytes": 2232,
-      "git_blob_id": "52cbda1b9568c2873517acf50d38aca18c3cedccc2072ddabd4075c72eb4a40d"
-    },
-    {
       "path": "skills/sceeri-code-engineering/SKILL.md",
       "bytes": 5688,
       "git_blob_id": "b7896bcb3851d2568be085f56c14eb0b5236f08d4334acf0b9d50d468cef2dba"
+    },
+    {
+      "path": "skills/sceeri-code-engineering/scripts/engineering_decision.py",
+      "bytes": 2232,
+      "git_blob_id": "52cbda1b9568c2873517acf50d38aca18c3cedccc2072ddabd4075c72eb4a40d"
     },
     {
       "path": "skills/sceeri-code-engineering/tests/test_engineering_decision.py",
@@ -553,18 +568,18 @@
     },
     {
       "path": "skills/sceeri-coding-profi-chat/SKILL.md",
-      "bytes": 18637,
-      "git_blob_id": "ad33c3f4e35d55a5638d2f0d501eb45a162a823a259afced9de02324fe5d8598"
+      "bytes": 19299,
+      "git_blob_id": "9968f48c57b9db366a50fa9710d515baa0d33b350214ad4e394d83ea95932987"
+    },
+    {
+      "path": "skills/sceeri-coding-profi-livecircle/SKILL.md",
+      "bytes": 9522,
+      "git_blob_id": "6704bdf45e8f103fee991edd37923b8f660d640c18c22b35623bb2c7ddf41ebe"
     },
     {
       "path": "skills/sceeri-coding-profi-livecircle/scripts/checkpoint_review.py",
       "bytes": 11411,
       "git_blob_id": "3e27b16f092ba83c3ac353b718ddb4b174a938da6cc5db522d2b0f20a3f053cc"
-    },
-    {
-      "path": "skills/sceeri-coding-profi-livecircle/SKILL.md",
-      "bytes": 8792,
-      "git_blob_id": "c87f05c8d0370506cf12249530317cd013218f2c710d5b5c3969d39fe49bf601"
     },
     {
       "path": "skills/sceeri-coding-profi-livecircle/tests/test_git_rehydration.py",
@@ -637,14 +652,14 @@
       "git_blob_id": "a4e0817a43709ae1a7b72b6c8e052964d1cbfbaf8d50160fff14e51322ab5daf"
     },
     {
-      "path": "skills/sceeri-evidence/scripts/acceptance_ledger.py",
-      "bytes": 3077,
-      "git_blob_id": "e346cbd2b3f9e572de5e5e31b1bbd3f8fdfb78d2fa5b53bf2592827f798872b7"
-    },
-    {
       "path": "skills/sceeri-evidence/SKILL.md",
       "bytes": 2449,
       "git_blob_id": "089aecacbda7d0bce69ccbb30936ff84b940c66ec06c8d0d8d7198a3e3dfb365"
+    },
+    {
+      "path": "skills/sceeri-evidence/scripts/acceptance_ledger.py",
+      "bytes": 3077,
+      "git_blob_id": "e346cbd2b3f9e572de5e5e31b1bbd3f8fdfb78d2fa5b53bf2592827f798872b7"
     },
     {
       "path": "skills/sceeri-evidence/tests/test_acceptance_ledger.py",
@@ -782,14 +797,14 @@
       "git_blob_id": "0bb297038a0d862336f3d063ffd11e0badbd983fabbec35039c8e24bfe43a62e"
     },
     {
-      "path": "skills/sceeri-orchestrator/references/workflow.md",
-      "bytes": 767,
-      "git_blob_id": "5307c721f4317d152af0e6af340dc75e259fb0a418bf5a76c59332d33eed57c7"
-    },
-    {
       "path": "skills/sceeri-orchestrator/SKILL.md",
       "bytes": 4937,
       "git_blob_id": "3f1e85f7ade9247e7f901d76c7719ebe03f040929d2b612658cb66c51dab0d7c"
+    },
+    {
+      "path": "skills/sceeri-orchestrator/references/workflow.md",
+      "bytes": 767,
+      "git_blob_id": "5307c721f4317d152af0e6af340dc75e259fb0a418bf5a76c59332d33eed57c7"
     },
     {
       "path": "skills/sceeri-parallel-handoff/SKILL.md",
@@ -805,6 +820,11 @@
       "path": "skills/sceeri-php-engineer/SKILL.md",
       "bytes": 1270,
       "git_blob_id": "26c21d6d120c1f29bfa1e3ad12d414829ee9b6bfc4b3a6e0d3fde0980cd4e418"
+    },
+    {
+      "path": "skills/sceeri-powershell-git/SKILL.md",
+      "bytes": 3104,
+      "git_blob_id": "4568c7085e38c53c8638d1fe17e58063fa7298914da6a27af818890136fd6d0a"
     },
     {
       "path": "skills/sceeri-powershell-git/assets/Git-Workflow.ps1",
@@ -827,19 +847,14 @@
       "git_blob_id": "0501a5be527d039e41b4b8bba33edaebff840904303394c6b5234f8fdf092676"
     },
     {
-      "path": "skills/sceeri-powershell-git/SKILL.md",
-      "bytes": 3104,
-      "git_blob_id": "4568c7085e38c53c8638d1fe17e58063fa7298914da6a27af818890136fd6d0a"
+      "path": "skills/sceeri-powershell-scripting/SKILL.md",
+      "bytes": 2408,
+      "git_blob_id": "dd7cbd34f151df54bac2fbc37f385edef3e4deb89ea236ef7c55e89f4ce1bd9d"
     },
     {
       "path": "skills/sceeri-powershell-scripting/references/windows-laufzeitprofil.md",
       "bytes": 2462,
       "git_blob_id": "813f5b2bffab1a26b99eba31e8d8b551c486f19e80c23c3fd41cacbb17015458"
-    },
-    {
-      "path": "skills/sceeri-powershell-scripting/SKILL.md",
-      "bytes": 2408,
-      "git_blob_id": "dd7cbd34f151df54bac2fbc37f385edef3e4deb89ea236ef7c55e89f4ce1bd9d"
     },
     {
       "path": "skills/sceeri-project-workspaces/SKILL.md",
@@ -872,6 +887,11 @@
       "git_blob_id": "09a6884f71b36999010f146480ae4f5006f44a892e88842307460101fc682269"
     },
     {
+      "path": "skills/sceeri-python-engineer/SKILL.md",
+      "bytes": 4536,
+      "git_blob_id": "f5b33fbd2b2fe696c37f935615c3375789e90dcb65c8c639cc9381157e7136c5"
+    },
+    {
       "path": "skills/sceeri-python-engineer/references/codex-desktop.md",
       "bytes": 947,
       "git_blob_id": "4790959d7fbf6c3237a7902a1f130dff7911cf9197770c78046101eb5a85f47e"
@@ -880,11 +900,6 @@
       "path": "skills/sceeri-python-engineer/references/engineering-contract.md",
       "bytes": 957,
       "git_blob_id": "4cb3c3ff380056e5d251c6dc80a8dd97dfea4b0011bcd01d30aad811353bc90d"
-    },
-    {
-      "path": "skills/sceeri-python-engineer/SKILL.md",
-      "bytes": 4536,
-      "git_blob_id": "f5b33fbd2b2fe696c37f935615c3375789e90dcb65c8c639cc9381157e7136c5"
     },
     {
       "path": "skills/sceeri-python-performance/SKILL.md",
@@ -922,14 +937,14 @@
       "git_blob_id": "96e2007391324283cb9b7c9ba862379120c0ca242391db93c64131a20c70e876"
     },
     {
-      "path": "skills/sceeri-repository-intelligence/scripts/cognitive_graph.py",
-      "bytes": 5177,
-      "git_blob_id": "c97c2fc5be77760a801d49e83a56f0fd6972ab278a1d04e29f6380454f5150aa"
-    },
-    {
       "path": "skills/sceeri-repository-intelligence/SKILL.md",
       "bytes": 4330,
       "git_blob_id": "099ab0165be25bc0cd6a8eb795ba6e260f1a5f407f78b1af9c9d5f8f1193ca9c"
+    },
+    {
+      "path": "skills/sceeri-repository-intelligence/scripts/cognitive_graph.py",
+      "bytes": 5177,
+      "git_blob_id": "c97c2fc5be77760a801d49e83a56f0fd6972ab278a1d04e29f6380454f5150aa"
     },
     {
       "path": "skills/sceeri-repository-intelligence/tests/test_cognitive_graph.py",
@@ -962,24 +977,24 @@
       "git_blob_id": "e27478c4b5c86e7eddf847736760ba6190bf713ca6ac0599af9831e66637b685"
     },
     {
-      "path": "skills/sceeri-scevi-visual-intelligence/scripts/audit_summary.py",
-      "bytes": 3442,
-      "git_blob_id": "8e64553708bffb133bf2172ebe34efa9b504ad5027b6a1730bb08f07a5ddbc5d"
-    },
-    {
       "path": "skills/sceeri-scevi-visual-intelligence/SKILL.md",
       "bytes": 10812,
       "git_blob_id": "a63fbb76ee7ca268f2c28d95ac5e72b6a8b606338ce8ee881a3a6a3c07a4d4d9"
     },
     {
-      "path": "skills/sceeri-scriptable-ios/references/laufzeitprofil.md",
-      "bytes": 2689,
-      "git_blob_id": "180c1ba4755191b7402e1e4057271b9a0d71e8d14dabb7deab58ab1a505eee04"
+      "path": "skills/sceeri-scevi-visual-intelligence/scripts/audit_summary.py",
+      "bytes": 3442,
+      "git_blob_id": "8e64553708bffb133bf2172ebe34efa9b504ad5027b6a1730bb08f07a5ddbc5d"
     },
     {
       "path": "skills/sceeri-scriptable-ios/SKILL.md",
       "bytes": 2027,
       "git_blob_id": "de3938283aa5b438ef425bc91be0d95e6f2f16bd8de54feca29c7f72faaf5688"
+    },
+    {
+      "path": "skills/sceeri-scriptable-ios/references/laufzeitprofil.md",
+      "bytes": 2689,
+      "git_blob_id": "180c1ba4755191b7402e1e4057271b9a0d71e8d14dabb7deab58ab1a505eee04"
     },
     {
       "path": "skills/sceeri-seitencheck/SKILL.md",
@@ -1037,14 +1052,14 @@
       "git_blob_id": "f8f9ff98e9597e70d4491b766e95b20dbeff77892aefc8270859657d205cc1a8"
     },
     {
-      "path": "skills/sceeri-swift-engineer/references/xcodegen.md",
-      "bytes": 3289,
-      "git_blob_id": "9a86922ec48c1bc28a5325ed49eb3146e1bbb4f9676b91c802a14ade8c7c24ca"
-    },
-    {
       "path": "skills/sceeri-swift-engineer/SKILL.md",
       "bytes": 1509,
       "git_blob_id": "7578dded4897438dd34d981f985911f9b6c14a483cc39db9295f39d918c757b9"
+    },
+    {
+      "path": "skills/sceeri-swift-engineer/references/xcodegen.md",
+      "bytes": 3289,
+      "git_blob_id": "9a86922ec48c1bc28a5325ed49eb3146e1bbb4f9676b91c802a14ade8c7c24ca"
     },
     {
       "path": "skills/sceeri-tech-debt/SKILL.md",
@@ -1137,6 +1152,11 @@
       "git_blob_id": "fcf10bfd079296e9ba9fd78e38f09be75cc5f859a0ce3141dcc3d2f9fedf1c98"
     },
     {
+      "path": "skills/sceeri-visual-intelligent-ui/SKILL.md",
+      "bytes": 6248,
+      "git_blob_id": "78711f52393b030aae8320586e052173102b5e899bd141c47ae5208501c873f0"
+    },
+    {
       "path": "skills/sceeri-visual-intelligent-ui/assets/charts.html",
       "bytes": 14567,
       "git_blob_id": "2477a35dbe6dc4dbbab6cc8853f854ea80e72f21f15d4b188d9b431842a2da72"
@@ -1185,11 +1205,6 @@
       "path": "skills/sceeri-visual-intelligent-ui/scripts/render_ui.py",
       "bytes": 13047,
       "git_blob_id": "7e81ac38ccb91277b62f8305f5727b9384443997edd545164a49f529bf90536d"
-    },
-    {
-      "path": "skills/sceeri-visual-intelligent-ui/SKILL.md",
-      "bytes": 6248,
-      "git_blob_id": "78711f52393b030aae8320586e052173102b5e899bd141c47ae5208501c873f0"
     },
     {
       "path": "skills/sceeri-visual-intelligent-ui/template/README.md",
@@ -1252,6 +1267,11 @@
       "git_blob_id": "7588c01c37418815a1925b335c244fd2e45cf692fb16192b96de1f25391fc826"
     },
     {
+      "path": "skills/toolstarter-coding/SKILL.md",
+      "bytes": 6183,
+      "git_blob_id": "ec530a8484fe03ca90b62b72799976c3096844e02999d3373f42afdc995245e1"
+    },
+    {
       "path": "skills/toolstarter-coding/agents/openai.yaml",
       "bytes": 326,
       "git_blob_id": "2f2fa8dcf84ae7e6be8f40c5e27c7ffba08926b25fa79efb87c06b415fafb711"
@@ -1260,6 +1280,26 @@
       "path": "skills/toolstarter-coding/assets/icon.svg",
       "bytes": 1738,
       "git_blob_id": "fda6fd364da49f7529cb98bb42974c572f28bfc1f8877da59fb2245e7800e5ff"
+    },
+    {
+      "path": "skills/toolstarter-coding/assets/toolstarter/HANDOFF.md",
+      "bytes": 8393,
+      "git_blob_id": "885faf7e0f5bf8625e6f0f8ac557b65b411ae6ee5b47292a55ab3173caf03b58"
+    },
+    {
+      "path": "skills/toolstarter-coding/assets/toolstarter/README.md",
+      "bytes": 9046,
+      "git_blob_id": "73424644683d774a58d56bb351d197a2016d1260bf1ec68edc06bcf326a928ef"
+    },
+    {
+      "path": "skills/toolstarter-coding/assets/toolstarter/STARTEN.bat",
+      "bytes": 245,
+      "git_blob_id": "926ace1e37f3d66b177258a463a1af89806f8090c86ab0c882906a8461caaab2"
+    },
+    {
+      "path": "skills/toolstarter-coding/assets/toolstarter/STARTEN.ps1",
+      "bytes": 8677,
+      "git_blob_id": "1bfa2b280f2b2a4fa5c28fea8d4b4c5c85216a5199ef3fbaabc57e74e4a2674b"
     },
     {
       "path": "skills/toolstarter-coding/assets/toolstarter/examples/audio.example.json",
@@ -1277,29 +1317,9 @@
       "git_blob_id": "a2a9f689a39775ceeb26835bd1e26a1ce954ea3bdd21087a7206314550b99168"
     },
     {
-      "path": "skills/toolstarter-coding/assets/toolstarter/HANDOFF.md",
-      "bytes": 8393,
-      "git_blob_id": "885faf7e0f5bf8625e6f0f8ac557b65b411ae6ee5b47292a55ab3173caf03b58"
-    },
-    {
       "path": "skills/toolstarter-coding/assets/toolstarter/packaging_tools.py",
       "bytes": 20544,
       "git_blob_id": "dc5f28e8146fa432cb1818d32a8bcd28c98e65d59e9b5384023e957dea64acef"
-    },
-    {
-      "path": "skills/toolstarter-coding/assets/toolstarter/README.md",
-      "bytes": 9046,
-      "git_blob_id": "73424644683d774a58d56bb351d197a2016d1260bf1ec68edc06bcf326a928ef"
-    },
-    {
-      "path": "skills/toolstarter-coding/assets/toolstarter/STARTEN.bat",
-      "bytes": 245,
-      "git_blob_id": "926ace1e37f3d66b177258a463a1af89806f8090c86ab0c882906a8461caaab2"
-    },
-    {
-      "path": "skills/toolstarter-coding/assets/toolstarter/STARTEN.ps1",
-      "bytes": 8677,
-      "git_blob_id": "1bfa2b280f2b2a4fa5c28fea8d4b4c5c85216a5199ef3fbaabc57e74e4a2674b"
     },
     {
       "path": "skills/toolstarter-coding/assets/toolstarter/tools.json",
@@ -1407,11 +1427,6 @@
       "git_blob_id": "f3e4b277fceefd84b121c6874f8a0562a969e06697470c2de68ebad371508943"
     },
     {
-      "path": "skills/toolstarter-coding/SKILL.md",
-      "bytes": 6183,
-      "git_blob_id": "ec530a8484fe03ca90b62b72799976c3096844e02999d3373f42afdc995245e1"
-    },
-    {
       "path": "skills/toolstarter-coding/tests/test_packaging_publication.py",
       "bytes": 5119,
       "git_blob_id": "f6e6fededb832bc96de6c8c9a6fb0f7c3b46d8dbb157d2168f35be140576304d"
@@ -1436,6 +1451,14 @@
     "new_files": 0,
     "behavioral_cases": "CS01-CS16 defined, independent host execution pending",
     "previous_cases": "CG01-CG08 and WB01-WB05 retained",
+    "production": "HOLD"
+  },
+  "native_live_evolution": {
+    "static_checks": "12/12 passed on snapshot tree",
+    "host_cases": "NL01-NL12 specified; 0 independently executed",
+    "plugin_comparison": "6 selected baseline paths read; 4 exact and 2 divergent prior to native-live changes; full candidate parity OPEN",
+    "new_system_files": 3,
+    "pointer": "native-system/CURRENT.json excluded from immutable pre-pointer snapshot; verified separately",
     "production": "HOLD"
   }
 }
