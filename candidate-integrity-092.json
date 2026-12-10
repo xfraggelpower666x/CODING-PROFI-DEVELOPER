@@ -1,8 +1,8 @@
 {
   "schema": "coding-profi-candidate-integrity-v1",
   "candidate": "0.92.0",
-  "snapshot_commit": "673926435a7166a9f25440872c54d3d24bf8f856005d9f27719899af99b1357f",
-  "snapshot_tree": "5d3ce74b0def9dc3f722c46d27dffca37312147403fdcd53becd7ce4247d7709",
+  "snapshot_commit": "4485d865a01e792148f56a7ecbbf006f68ab64ba56a74806fd5f3ed26f2eb83d",
+  "snapshot_tree": "4c52b7f06a5cdd3c591369b62803ed8099836bb734b099dd9e607a61eb9a5b55",
   "scope": "native source snapshot; not release package or independently calculated file SHA256",
   "historical_manifest": "manifest.json",
   "host_only_pending": [
@@ -93,8 +93,8 @@
     },
     {
       "path": "references/chat-framework-evidence.md",
-      "bytes": 7214,
-      "git_blob_id": "3998ea040424075c651347cff41748e73604b0f449ccbc9165c44c01cc2c22c7"
+      "bytes": 9973,
+      "git_blob_id": "c7bd706e9032c7409b00f7ace6a6160222013bf1bb330e770e31471f6f53cda8"
     },
     {
       "path": "references/chat-kompatibilitaetsaudit.md",
@@ -223,8 +223,8 @@
     },
     {
       "path": "references/metacognitive-system-engineering.md",
-      "bytes": 5173,
-      "git_blob_id": "d2c875ab0a3ca8acb63429be9a38582ad4e1dfba3a15041935f8cb2b780ecca0"
+      "bytes": 17905,
+      "git_blob_id": "604f8fdacdb8943aec85bba2f8eced370bca808b7d66df9113c7c02d748971ad"
     },
     {
       "path": "references/nlp-integrationspruefung.md",
@@ -233,8 +233,8 @@
     },
     {
       "path": "references/nlp-koordination.md",
-      "bytes": 6872,
-      "git_blob_id": "2d5d42ea4d81220a6fc90eb23ff33fa880045800b9a3fe0602e811dd7bd85186"
+      "bytes": 8009,
+      "git_blob_id": "de33b0732c8f7cb031f4135165db54f5e44fc772df1f8aa4d131ca33edbed0db"
     },
     {
       "path": "references/parser-und-repair.md",
@@ -308,8 +308,8 @@
     },
     {
       "path": "references/unified-system-engineering.md",
-      "bytes": 8580,
-      "git_blob_id": "d804e50171e1009c24369f08e9f2eb6ddf5710627c50ffec0ab9a95f9142ec87"
+      "bytes": 9480,
+      "git_blob_id": "ca7156cc93c1fb67e47a2fbbbfc1cb026cfbe314462e7eeee08dc78633eacd07"
     },
     {
       "path": "references/unified-system-regression.md",
@@ -518,8 +518,8 @@
     },
     {
       "path": "skills/sceeri-code-engineering/SKILL.md",
-      "bytes": 5057,
-      "git_blob_id": "880c1d82fa462d8a327445fbbb570b5279af783e67edc8ae98495e95315fad80"
+      "bytes": 5688,
+      "git_blob_id": "b7896bcb3851d2568be085f56c14eb0b5236f08d4334acf0b9d50d468cef2dba"
     },
     {
       "path": "skills/sceeri-code-engineering/tests/test_engineering_decision.py",
@@ -743,8 +743,8 @@
     },
     {
       "path": "skills/sceeri-linguistic-programming/SKILL.md",
-      "bytes": 8118,
-      "git_blob_id": "da05927682daf0acbd83c365a7cf1c90326185c6a99ac72d7d42c3e9b3518802"
+      "bytes": 9113,
+      "git_blob_id": "584bd0629aa0966b6e83f00ce26b933e3cd9f1b7d15a5851f486e33c9c91e24b"
     },
     {
       "path": "skills/sceeri-local-project-independence/SKILL.md",
@@ -788,8 +788,8 @@
     },
     {
       "path": "skills/sceeri-orchestrator/SKILL.md",
-      "bytes": 3974,
-      "git_blob_id": "fe4d29705463d40557069c201a4297429ac6c70dc57aa5bc2f7491ac1d3cbd61"
+      "bytes": 4937,
+      "git_blob_id": "3f1e85f7ade9247e7f901d76c7719ebe03f040929d2b612658cb66c51dab0d7c"
     },
     {
       "path": "skills/sceeri-parallel-handoff/SKILL.md",
@@ -1427,5 +1427,15 @@
     "NOCH ZU AUDITIEREN/",
     "candidate-integrity-092.json"
   ],
-  "production": "HOLD"
+  "production": "HOLD",
+  "creator_synthesis": {
+    "source": "direct creator conversation 2026-12-10",
+    "content_readbacks": "6/6 exact",
+    "native_skill_count": 138,
+    "deleted_files": 0,
+    "new_files": 0,
+    "behavioral_cases": "CS01-CS16 defined, independent host execution pending",
+    "previous_cases": "CG01-CG08 and WB01-WB05 retained",
+    "production": "HOLD"
+  }
 }
