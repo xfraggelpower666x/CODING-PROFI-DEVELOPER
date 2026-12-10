@@ -57,3 +57,7 @@ Bei Wiederaufnahme betroffene abgeleitete Claims und Gegenproben anhand der aktu
 ## Whitebox-Fachgegenproben (0.92.0 Candidate)
 
 Bei WB01–WB05 die Claim-ID, zuständige Fachfacette, aktuelle Basis und konkrete Gegenprobe im bestehenden Checkpoint führen. Unausgeführte Dialogfälle bleiben OFFEN. Änderungen an beobachteten Vertragspfaden erfordern Revalidierung über checkpoint_review; eine deklarierte Graphbindung allein schließt keinen Strang. Siehe [Integrationsnachweis](../../references/whitebox-adaptive-evolution-092.md).
+
+## Eigene native Systemlinie (0.92.0 Candidate)
+
+Bei direkten `CODING PROFI`-Systemtriggern gilt der [eigene native Systemvertrag](../../references/coding-profi-livecircle.md#eigenständige-native-systemkontinuität--candidate-0920). Löse den Repository-Current und gebundenen Registry/State zuerst auf; halte eigenen Systemzustand, bearbeitetes Projekt und tatsächlich installiertes Plugin getrennt. Die historische lange Präfixroute und projektbezogene Kurzformen bleiben kompatibel. Nutze adaptive Rehydration statt Pflicht-Volltextladung. Der vorhandene LiveCircle, Handoff und SCEVI bleiben die einzige native Koordination. UPDATE auf die eigene Systemlinie ist keine automatische Veröffentlichung oder fremde Mutation.

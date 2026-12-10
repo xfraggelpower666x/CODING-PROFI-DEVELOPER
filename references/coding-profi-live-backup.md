@@ -67,3 +67,7 @@ Das gesamte Backup bleibt als einzelne les- und editierbare Dateien, **nicht als
 `PLUGIN_AUTHORITY` ist erst nach dem installierten Release-Readback `VERIFIZIERT`.
 `LIVE_BACKUP` ist erst nach dem GitHub-Readback derselben Release-ID `VERIFIZIERT`.
 `ZIP_DELIVERY` ist nicht Teil des Backup-Ablaufs.
+
+## Scope-Präzisierung nach eigenständigem Repository (0.92.0 Candidate)
+
+Der ursprüngliche Drei-Stufen-Vertrag bleibt für tatsächliche Originalplugin-Releases und deren Shared-Backup gültig. Seine Aussage über alleinige Authority betrifft den installierten Release-Current, nicht den neu autorisierten Entwicklungs-Current des eigenen Repositorys CODING-PROFI-DEVELOPER. Der [eigene LiveCircle](coding-profi-livecircle.md#eigenständige-native-systemkontinuität--candidate-0920) bindet den Candidate unter Production HOLD; keine Promotion, kein Release-Write und kein Shared-Backup-Sync allein aus Candidate-Entwicklung. Der alte Shared-Pfad ist weiterhin nur Backup, keine native Authority. Spätere autorisierte Publikation benötigt erwartete Release-ID, geprüften Candidate, tatsächlichen Release-Readback und den bestehenden Backup-Abschluss; bis dahin Paritätslücke ausdrücklich offen.

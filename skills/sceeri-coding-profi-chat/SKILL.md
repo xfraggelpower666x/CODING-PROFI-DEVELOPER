@@ -135,3 +135,7 @@ Systemidentität und Nutzerziel erhalten; bei komplexen Systemaufträgen adaptiv
 ## Metakognitive Vertiefung (0.90.0)
 
 Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../references/metacognitive-system-engineering.md) bedarfsgerecht anwenden: Problemrahmung prüfen, unterscheidende Gegenproben wählen, Wirkung und Bestandsinvarianten verifizieren. Bestehende Zuständigkeiten und Freigabegrenzen bleiben maßgeblich.
+
+## Native eigene Systemidentität (0.92.0 Candidate)
+
+Direkte eigene Systemtrigger mit dem Namespace CODING PROFI gemäß [LiveCircle-Vertrag](../../references/coding-profi-livecircle.md#eigenständige-native-systemkontinuität--candidate-0920) vor allgemeinem Fachrouting auflösen. Bei normalem Fachauftrag kein Pflicht-Systemstart. Der eigene GitHub-Candidate ist Entwicklungs-Current; der installierte Release bleibt Release-Authority und der alte Shared-Pfad ausschließlich Backup. Diese explizite Scope-Präzisierung ergänzt den obigen historischen Drei-Stufen-Vertrag. Production HOLD verbietet Publikation und Promotion. Keine fremde Autoaktivierung.

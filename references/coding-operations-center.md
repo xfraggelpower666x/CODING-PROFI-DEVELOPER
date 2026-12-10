@@ -44,3 +44,7 @@ Nutze Code Review Control Center als Audit-Fachansicht. Ordne relevante Beobacht
 ## Native und hybride Systemanalyse
 
 Der [universelle System-Engineering-Vertrag](unified-system-engineering.md) verbindet vorhandene Fachfacetten für Code, native Chat-Logik und hybride Systeme. Nutze ihn bei entsprechendem direktem Fachauftrag ergänzend zu diesem bestehenden Vertrag; keine Änderung der bisherigen Trigger, Zuständigkeiten oder Freigaben. Die [Gegenproben](unified-system-regression.md) ergänzen die bisherigen Abnahmen.
+
+## Whole-CODING-PROFI Systemmonitor
+
+Beim direkten eigenen DASHBOARD, STATUS oder HELP zeige aus dem [nativen Systemvertrag](coding-profi-livecircle.md#eigenständige-native-systemkontinuität--candidate-0920) dieselbe belegte Identität, Repository-Current, Snapshot, Registry, Entwicklungsstand, installierten Release, Paritätslücken, Rehydrationsumfang und offene Gegenproben. Zeige projektbezogene Daten getrennt und nur bei belegter Projektbindung. Keine Prozentwerte ohne bekannten Nenner, keine vorgetäuschte Live-Messung, keine automatische fremde Aktivierung. Verwende vorhandene SCEVI-Oberfläche und direkte native Aktionen nur soweit der Host sie tatsächlich unterstützt. Die bisherigen Projektansichten bleiben verfügbar.

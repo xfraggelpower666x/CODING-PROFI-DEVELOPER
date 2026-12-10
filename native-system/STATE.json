@@ -1,0 +1,28 @@
+{
+  "schema": "coding-profi-native-state-v1",
+  "identity": "CODING PROFI",
+  "version": "0.92.0",
+  "scope": "own development; no target project selected",
+  "production": "HOLD",
+  "base_before_evolution": "00795e19ed064143eed5d44a1df602b68a61b1be1af88cfcc3414381f30bca64",
+  "production_head": "6de4049eb26135116893b18b6db24016f9f0c1c46e43d0717e20f4c9622e4655",
+  "plugin_release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
+  "creator_synthesis": "retained",
+  "own_line": "native-live-evolution",
+  "project_line": null,
+  "host_acceptance": "OPEN",
+  "next_open": "Verify native system trigger activation and adaptive rehydration in independent target-host chats; then evaluate plugin parity and authorized release separately",
+  "handoff": {
+    "goal": "Native live system evolution",
+    "scope": "Candidate only",
+    "previous": "00795e19ed064143eed5d44a1df602b68a61b1be1af88cfcc3414381f30bca64",
+    "backup": "backup/coding-profi-0.92.0-pre-native-live",
+    "pending": [
+      "independent host trigger and rehydration cases",
+      "full plugin candidate parity",
+      "CG/CS/WB behavioral acceptance",
+      "remaining Uncle Bob source audit"
+    ]
+  },
+  "cost_policy": "ZERO-ZERO-ZERO"
+}
