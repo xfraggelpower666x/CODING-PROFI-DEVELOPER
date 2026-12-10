@@ -12,6 +12,25 @@ Die vorhandene Repository-/Relational-/Evidence-Facette führt einen aufgabenbez
 
 Erfasse pro gelesener Quelle relativen Pfad, beobachteten Ausschnitt/Zeilen, SHA-256 der tatsächlich gelesenen Bytes, Basisrevision und Lesegrenze. Ein Vollfilehash belegt keine vollständige semantische Analyse. Aktualisiere bei Änderungen zuerst direkt betroffene Knoten, dann transitiv alle nachweislich abhängigen Claims, Tests und abgeleiteten Indizes; bei lückenhaftem Graphen Scope erweitern. Der optionale lokale [Graph-Helfer](../skills/sceeri-repository-intelligence/scripts/cognitive_graph.py) prüft explizit erfasste Beziehungen und berechnet konservative Invalidierung, er versteht Sprache nicht selbst. Keine automatische Persistenz.
 
+## 2a. Revisionsgebundene Claim-Abnahme (0.91.1)
+
+Dieser Ablauf verbindet Quellgraph, widersprechende Claims und frische Nachweise im vorhandenen Projektkontext. Er ist eine Arbeitsregel, keine neue Runtime, kein Hintergrund-Hook und keine automatische Persistenz.
+
+1. **Basis binden:** Erfasse Zielprojekt, maßgebliche Revision A, gelesene Pfade/Hashes, konkrete Claims mit Fundstelle und Gültigkeitsbedingung sowie die zuletzt beobachteten Prüfungen. Ein Claim ist eine prüfbare Aussage über Verhalten; Dokumentation allein bestätigt keine Laufzeitwirkung.
+2. **Mutation abgleichen:** Lies Revision B und den tatsächlichen Diff. Verknüpfe geänderte Quellen über belegte gerichtete Beziehungen mit Claims, Schnittstellen und Prüffällen. Markiere betroffene frühere PASS-Aussagen als `PENDING_RECHECK`. Bei fehlender oder mehrdeutiger Kante bleibt der mögliche Wirkbereich offen und wird gezielt erweitert. Der optionale Graph-Helfer liefert eine konservative, auch überinklusive Kandidatenmenge; er kann weder Betroffenheit ausschließen noch Nachweise freigeben.
+3. **Konflikte prüfen:** Stelle Claim und Gegenclaim mit je eigener Quelle, Revision, Bedingung und Beleg nebeneinander. Verschiedene Kontexte oder Versionen können beide Aussagen erklären. Bei echtem Widerspruch `CONFLICT` halten und eine unterscheidende Gegenprobe am normalen Einstieg wählen. Eine neue Quelle oder höhere Konfidenz allein entscheidet den Konflikt nicht.
+4. **Frisch verifizieren:** Führe die passende Gegenprobe nach der letzten relevanten Mutation an B aus. Erfasse Befehl/Host, Werkzeugversion soweit verfügbar, Eingabe, Soll, beobachtete Ausgabe, Exitcode, Test- oder CI-Receipt und Ziel-Readback. Ein Test-PASS bestätigt nur den geprüften Fall; Host-Verhalten, Lieferung und produktive Übernahme bleiben eigene Ebenen.
+5. **Abschluss entscheiden:** `VERIFIZIERT` nur für Claims, deren Voraussetzungen und beobachtete Gegenprobe zu B passen und denen kein ungelöster Widerspruch entgegensteht. `PENDING_RECHECK`, `CONFLICT` und `OPEN` bleiben im Handoff mit Besitzer, Fundstelle und nächster Prüfung sichtbar. Unabhängige alte Ergebnisse dürfen mit begründeter, unveränderter Eingabe- und Abhängigkeitsbasis erhalten bleiben.
+
+| Gegenprobe | Erwartete Entscheidung |
+| --- | --- |
+| Test an A bestand; danach ändert B seinen geprüften Verbraucher oder Vertrag | Alter PASS wird `PENDING_RECHECK`; erneute Prüfung an B nötig. |
+| B ändert eine belegbar unabhängige Datei; Eingabe, Vertrag und Umgebung des alten Tests bleiben gleich | Alten Nachweis mit seiner Revision und Unabhängigkeitsbegründung erhalten; kein neuer PASS für B behaupten. |
+| Zwei Claims behaupten gegensätzliches Verhalten für denselben Einstieg und Kontext | `CONFLICT`; Quellen und Gültigkeitsbedingungen prüfen, dann unterscheidenden Fall ausführen. |
+| Graphkante oder Ziel-Readback fehlt | Wirkbereich bzw. Abschluss `OPEN`; keine Freigabe aus einem bloßen Struktur- oder Exitcode-Ergebnis. |
+
+Die [Evidenz-Parität](../skills/sceeri-evidence-parity/SKILL.md) führt die Prüfebenen; [Repository Intelligence](../skills/sceeri-repository-intelligence/SKILL.md) führt Quell- und Abhängigkeitsbeziehungen. Der LiveCircle speichert nur mit einem tatsächlichen, zuständigen Schreib- und Rücklesebeleg. Kein Import fremder Riqor- oder Mindforge-Runtime.
+
 ## 3. Ursachen, Emergenz und Problemlösung
 
 Für komplexe Probleme: Soll/Ist, reproduzierbares Symptom, mindestens zwei plausible Ursachen soweit vorhanden, Mechanismus, zeitliche Reihenfolge, Randbedingungen, Gegenbelege und unterscheidende Intervention. Untersuche Rückkopplung, Prioritätskonflikt, geteilten Zustand, Abhängigkeit und Kontextverlust; ein emergenter Effekt ist eine beobachtete oder als Hypothese gekennzeichnete Wechselwirkung, keine magische Fähigkeit. Vergleiche Lösungsalternativen nach Wirkung, Risiko, Erhaltungsumfang, Reversibilität, Aufwand und Nachweis. Nutze kleinste ursachengerechte Änderung; bei unklarer Ursache zuerst Gegenprobe. Für stochastische native Dialoge mehrere unabhängige Durchläufe und negative/kollidierende Fälle mit Modell, Host, Revision und Kontext protokollieren; lokale Strukturtests ersetzen sie nicht.

@@ -1,3 +1,10 @@
+# 0.91.1 – Revisionsgebundene Claim-Abnahme
+
+- Frische Nachweise nach relevanter Mutation mit Claim, Vertrag, Revision und Ziel-Readback verbunden.
+- Widersprechende Claims mit Kontext, Gegenbeleg und unterscheidender Gegenprobe statt automatischer Auflösung behandelt.
+- Bestehende Repository-, Evidence- und Chat-Routen verbunden; keine zweite Runtime, kein Hook und keine fremde Identität.
+- Statische Vertrags- und Linkprüfung; frische Host-Dialogabnahme separat ausstehend.
+
 # 0.90.0 – Metakognitives System-Engineering
 
 - Bestehende 138 Skills erhalten; metakognitiver Vertrag in 20 Einstiege integriert.
