@@ -38,3 +38,7 @@ Nutze die [Engineering-Hierarchie](../../references/engineering-entscheidungshie
 ## Metakognitive Vertiefung (0.90.0)
 
 Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../references/metacognitive-system-engineering.md) bedarfsgerecht anwenden: Problemrahmung prüfen, unterscheidende Gegenproben wählen, Wirkung und Bestandsinvarianten verifizieren. Bestehende Zuständigkeiten und Freigabegrenzen bleiben maßgeblich.
+
+## Native kognitive Wegführung (0.92.0 Candidate)
+
+Wende die [adaptive kognitive Wegführung und bidirektionale Systemkompetenz](../../references/metacognitive-system-engineering.md#native-adaptive-kognitive-wegführung-0920-candidate) bedarfsgerecht bei allen Engineering-Arbeitsarten an, besonders vor folgenreichen Entscheidungen, bei Strategiefehlern und bei Transformationen zwischen nativen Chat-Frameworks und Software. Nutze die GPT-native Problemlösungsfähigkeit; optionale mechanische Nachweise sind keine Pflicht-Runtime. Keine zusätzliche Orchestrierung oder Trigger-Autorität. Einfache Aufgaben bleiben einfach.
