@@ -1,17 +1,17 @@
 {
   "schema": "coding-profi-native-state-v1",
   "identity": "CODING PROFI",
-  "version": "0.92.0",
+  "version": "0.92.1",
   "scope": "own development; no target project selected",
   "production": "HOLD",
   "base_before_evolution": "00795e19ed064143eed5d44a1df602b68a61b1be1af88cfcc3414381f30bca64",
   "production_head": "6de4049eb26135116893b18b6db24016f9f0c1c46e43d0717e20f4c9622e4655",
-  "plugin_release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
+  "plugin_release": "pluginrel_6b1b223655148191b46d4c74bc328467",
   "creator_synthesis": "retained",
   "own_line": "native-live-evolution",
   "project_line": null,
   "host_acceptance": "OPEN",
-  "next_open": "Resolve private host-file backup destination and independent native host acceptance; full candidate parity and release separately gated",
+  "next_open": "Complete patch assembly, release gate and original plugin transport, then mirror, integrity and pointer closure",
   "handoff": {
     "goal": "Native live system evolution",
     "scope": "Candidate only",
@@ -125,5 +125,17 @@
     "behavioral_acceptance": "OPEN",
     "observed_production_head": "8b71b0be846f58731bdcae1c38d234d0fc567e2e3f85c8afa65d88e3c662ef84",
     "production": "HOLD"
+  },
+  "display_name": "666 CODING PROFI AGENT",
+  "identity_migration": {
+    "base": "d5664ea4f2a7e66913ee2e4753ea5d4e45e22b5b720491836b329a57c085a2fc",
+    "original_plugin_version": "0.92.0",
+    "original_plugin_release": "pluginrel_6b1b223655148191b46d4c74bc328467",
+    "backup": "backup/coding-profi-0.92.1-pre-identity-migration",
+    "status": "PARTIAL",
+    "host_acceptance": "OPEN",
+    "publication": "HOLD",
+    "mirror": "historical 0.91.1; sync pending",
+    "current": "not advanced"
   }
 }
