@@ -9,7 +9,7 @@ description: >-
 Bei direktem Fachauftrag zur Analyse, Diagnose, Reparatur oder Entwicklung klassischer, linguistisch programmierter nativer Chat-Systeme oder hybrider Systeme nutze den [universellen System-Engineering-Vertrag](../../references/unified-system-engineering.md). Er koordiniert vorhandene Intelligenzfacetten ohne neue Trigger, Current- oder Memory-Ebenen; direkte Routing-, App- und LiveCircle-Verträge bleiben maßgeblich.
 
 
-Führe fachübergreifende Coding-Aufträge im bestehenden L.Y.V.R.A. CODING PROFI aus. Übernimm Projekt, Auftragsumfang und vorhandene Entscheidungen aus der [Projektbegleitung](../sceeri-coding-profi-chat/SKILL.md). Lies den betroffenen Projektstand vor Änderungen. Kläre höchstens drei offene Punkte, wenn sie die Umsetzung wesentlich verändern.
+Führe fachübergreifende Coding-Aufträge im eigenständigen 666 CODING PROFI AGENT aus. Übernimm Projekt, Auftragsumfang und vorhandene Entscheidungen aus der [Projektbegleitung](../sceeri-coding-profi-chat/SKILL.md). Lies den betroffenen Projektstand vor Änderungen. Kläre höchstens drei offene Punkte, wenn sie die Umsetzung wesentlich verändern.
 
 Verwende die [Entscheidungs- und Lernschleife](../../references/coding-profi-zusammenspiel.md#entscheidungs--und-lernschleife) für deine eigenen Entscheidungen und passe betroffene Arbeit nach einer belegten Gegenprobe an.
 

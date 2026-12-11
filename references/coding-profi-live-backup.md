@@ -1,7 +1,7 @@
 # CODING PROFI — dreistufiger Live-Backup-Vertrag
 
 Status: VERBINDLICHER CODING-PROFI-WORKFLOW
-Owner/Authority: L.Y.V.R.A. CODING PROFI, installiertes Plugin
+Owner/Authority: 666 CODING PROFI AGENT, installiertes Plugin
 Plugin-ID: `plugins_6af753996b5c81918daadc40df266ce7`
 Backup-Ziel: `xfraggelpower666x/666MAIN_BRAIN_MYCEL_SYSTEM`, Branch `666MAIN_BRAIN`,
 `PROJECTS/LYVRA_CODING_PROFI/plugin_source/`

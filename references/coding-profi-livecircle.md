@@ -4,7 +4,7 @@
 
 | Feld | Inhalt |
 | --- | --- |
-| Identität und Linie | L.Y.V.R.A. CODING PROFI, Projekt-ID, Vorgänger oder letzter bestätigter Handoff |
+| Identität und Linie | 666 CODING PROFI AGENT (Namespace CODING PROFI), Projekt-ID, Vorgänger oder letzter bestätigter Handoff |
 | Arbeitsbasis | Quelle, Branch oder Pfad, Revision oder gelesene Dateien, Reichweite und Datum der Beobachtung soweit bekannt |
 | Auftrag und Grenzen | Ziel, Erfolgskriterien, erlaubter Umfang, ausdrücklich offene Entscheidungen |
 | Bedeutung und Beziehungen | Grund der aktuellen Aufgabe, betroffene Verträge, Abhängigkeiten und Risiken |

@@ -2,7 +2,7 @@
 name: sceeri-coding-multisystem-orchestrator
 description: "Coordinates evidence-bound CodeForge, code audits, analysis, repair, causal understanding, and release-by-release capability comparison across independently authoritative 666CLIC, 666PFS, 666STREAM, 666MAIN BRAIN, LYVRA, and 666DEV."
 ---
-# L.Y.V.R.A. CODING PROFI — native Coding Orchestration
+# 666 CODING PROFI AGENT — native Coding Orchestration
 
 This adds a coding orchestration capability to the existing Coding Profi LiveCircle and character-memory-multicircle skills. Do not replace those existing capabilities.
 
