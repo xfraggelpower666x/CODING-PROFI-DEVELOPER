@@ -1,6 +1,10 @@
 import importlib.util
 from pathlib import Path
 import unittest
+import json
+import subprocess
+import sys
+import tempfile
 
 spec = importlib.util.spec_from_file_location("ledger", Path(__file__).parents[1]/"scripts"/"acceptance_ledger.py")
 m = importlib.util.module_from_spec(spec)
@@ -43,4 +47,30 @@ class LedgerTests(unittest.TestCase):
     def test_unknown_comparison(self):
         with self.assertRaises(ValueError):
             m.evaluate(record(comparison="unsupported"))
+    def test_json_duplicate_fields_cli(self):
+        valid = json.dumps(record())
+        fixtures = [
+            valid.replace('"outcome": "pass"', '"outcome": "fail", "outcome": "pass"'),
+            valid.replace('"outcome": "pass"', '"outcome": "pass", "outcome": "pass"'),
+            valid.replace('"outcome": "pass"', r'"outcome": "fail", "\u006futcome": "pass"'),
+            valid.replace('"revision": "r1"', '"revision": "r0", "revision": "r1"', 1),
+            valid.replace('"evidence": "log:1"', '"evidence": "a", "evidence": "b"'),
+            valid.replace('"evidence": "log:1"', '"evidence": "log:1", "extra": {"x": 1, "x": 2}'),
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "record.json"
+            for fixture in fixtures:
+                with self.subTest(fixture=fixture):
+                    path.write_text(fixture, encoding="utf-8")
+                    run = subprocess.run([sys.executable, spec.origin, str(path)], capture_output=True, text=True, timeout=10)
+                    self.assertEqual(run.returncode, 2)
+                    self.assertIn("duplicate JSON field", run.stderr)
+                    self.assertEqual(run.stdout, "")
+            for outcome, status in [("pass", "declared_pass"), ("fail", "failed"), ("blocked", "pending")]:
+                with self.subTest(outcome=outcome):
+                    path.write_text(json.dumps(record(outcome=outcome)), encoding="utf-8")
+                    run = subprocess.run([sys.executable, spec.origin, str(path)], capture_output=True, text=True, timeout=10)
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertEqual(json.loads(run.stdout)["status"], status)
+
 if __name__=="__main__": unittest.main()

@@ -6,6 +6,15 @@ from pathlib import Path
 KINDS = {"static", "unit", "integration", "dialog", "host", "visual"}
 OUTCOMES = {"pass", "fail", "not_run", "blocked"}
 
+def unique_fields(pairs):
+    """Reject ambiguous JSON object fields before any outcome is evaluated."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON field: " + key)
+        result[key] = value
+    return result
+
 def evaluate(data):
     if not isinstance(data, dict):
         raise ValueError("record must be an object")
@@ -57,7 +66,7 @@ def main():
     parser.add_argument("record", type=Path)
     args = parser.parse_args()
     try:
-        print(json.dumps(evaluate(json.loads(args.record.read_text(encoding="utf-8"))), ensure_ascii=False))
+        print(json.dumps(evaluate(json.loads(args.record.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)), ensure_ascii=False))
     except (ValueError, OSError) as exc:
         parser.exit(2, f"{exc}\n")
 
