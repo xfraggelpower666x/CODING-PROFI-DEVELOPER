@@ -13,7 +13,7 @@
     "name": "sceeri-intelligence",
     "installed_release": "pluginrel_6b1b223655148191b46d4c74bc328467",
     "installed_version": "0.92.0",
-    "parity": "PARTIAL; 0.92.1 identity and meta-intelligence candidate not published; historical mirror 0.91.1 retained",
+    "parity": "PARTIAL; 0.92.1 identity, meta and report candidate not published; historical mirror 0.91.1 retained",
     "source_mirror": {
       "path": "plugin_source/",
       "receipt": "native-system/PLUGIN_SOURCE_RECEIPT.json",
@@ -82,9 +82,10 @@
     "backup": "references/coding-profi-live-backup.md",
     "meta_skill_creator": "skills/sceeri-adaptive-meta-skill-creator/SKILL.md",
     "character": "skills/sceeri-character-memory-multicircle/SKILL.md",
-    "visual_daemon": "skills/sceeri-visual-daemon/SKILL.md"
+    "visual_daemon": "skills/sceeri-visual-daemon/SKILL.md",
+    "report": "skills/sceeri-adaptive-report-intelligence/SKILL.md"
   },
-  "skill_count": 139,
+  "skill_count": 140,
   "own_runtime": "ChatGPT native linguistic framework; no required external runtime",
   "foreign_authority": false,
   "display_name": "666 CODING PROFI AGENT",
@@ -104,5 +105,18 @@
     "host_acceptance": "OPEN",
     "publication": "HOLD",
     "current": "unchanged"
+  },
+  "adaptive_report_intelligence": {
+    "source_commit": "61890c11cbd0d78609090eb73ac0951a2f6dacdffd60d6becb65cf3e6765b203",
+    "base": "2470335801bb1ad8a907a6d3010b744de6cf3e8278f7645e412bdadbe670e0bb",
+    "backup": "backup/coding-profi-0.92.1-pre-report-intelligence",
+    "skill": "skills/sceeri-adaptive-report-intelligence/SKILL.md",
+    "authority": "references/nlp-koordination.md",
+    "acceptance": "references/adaptive-report-intelligence-acceptance-0921.md",
+    "source_readbacks": 10,
+    "preserved_existing_files": 9,
+    "reference_fixtures": "11/11 PASS; self-authored structured claim comparison, not semantic host acceptance",
+    "host_acceptance": "OPEN",
+    "publication": "HOLD"
   }
 }

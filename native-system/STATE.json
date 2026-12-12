@@ -11,7 +11,7 @@
   "own_line": "native-live-evolution",
   "project_line": null,
   "host_acceptance": "OPEN",
-  "next_open": "Independent native host acceptance and actual original plugin overlay transport; release gate, mirror and CURRENT closure pending",
+  "next_open": "Independent native host acceptance (meta routing and report translation), original plugin overlay transport, release gate, mirror and CURRENT closure",
   "handoff": {
     "goal": "Native live system evolution",
     "scope": "Candidate only",
@@ -154,5 +154,18 @@
     "host_acceptance": "OPEN",
     "publication": "HOLD",
     "current": "unchanged"
+  },
+  "adaptive_report_intelligence": {
+    "source_commit": "61890c11cbd0d78609090eb73ac0951a2f6dacdffd60d6becb65cf3e6765b203",
+    "base": "2470335801bb1ad8a907a6d3010b744de6cf3e8278f7645e412bdadbe670e0bb",
+    "backup": "backup/coding-profi-0.92.1-pre-report-intelligence",
+    "skill": "skills/sceeri-adaptive-report-intelligence/SKILL.md",
+    "authority": "references/nlp-koordination.md",
+    "acceptance": "references/adaptive-report-intelligence-acceptance-0921.md",
+    "source_readbacks": 10,
+    "preserved_existing_files": 9,
+    "reference_fixtures": "11/11 PASS; self-authored structured claim comparison, not semantic host acceptance",
+    "host_acceptance": "OPEN",
+    "publication": "HOLD"
   }
 }
