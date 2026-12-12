@@ -13,7 +13,7 @@
     "name": "sceeri-intelligence",
     "installed_release": "pluginrel_6b1b223655148191b46d4c74bc328467",
     "installed_version": "0.92.0",
-    "parity": "PARTIAL; 0.92.1 candidate not published; historical mirror 0.91.1 retained",
+    "parity": "PARTIAL; 0.92.1 identity and meta-intelligence candidate not published; historical mirror 0.91.1 retained",
     "source_mirror": {
       "path": "plugin_source/",
       "receipt": "native-system/PLUGIN_SOURCE_RECEIPT.json",
@@ -79,10 +79,30 @@
     "competencies": "references/facettenindex.md",
     "dashboard": "references/coding-operations-center.md",
     "evidence": "references/chat-framework-evidence.md",
-    "backup": "references/coding-profi-live-backup.md"
+    "backup": "references/coding-profi-live-backup.md",
+    "meta_skill_creator": "skills/sceeri-adaptive-meta-skill-creator/SKILL.md",
+    "character": "skills/sceeri-character-memory-multicircle/SKILL.md",
+    "visual_daemon": "skills/sceeri-visual-daemon/SKILL.md"
   },
-  "skill_count": 138,
+  "skill_count": 139,
   "own_runtime": "ChatGPT native linguistic framework; no required external runtime",
   "foreign_authority": false,
-  "display_name": "666 CODING PROFI AGENT"
+  "display_name": "666 CODING PROFI AGENT",
+  "adaptive_meta_intelligence": {
+    "source_commit": "131fb5df5a3bdd10c1df2d38024a905c2f659e7f4e43c6c7facefa4b9af91d93",
+    "base": "f69160872b1a7f50d00f33ba40fd128779daf2c11ef6338037e82536c50e96bf",
+    "backup": "backup/coding-profi-0.92.1-pre-meta-intelligence",
+    "skill": "skills/sceeri-adaptive-meta-skill-creator/SKILL.md",
+    "authority": "references/nlp-koordination.md",
+    "character": "skills/sceeri-character-memory-multicircle/SKILL.md",
+    "daemon": "skills/sceeri-visual-daemon/SKILL.md",
+    "acceptance": "references/adaptive-meta-intelligence-acceptance-0921.md",
+    "source_readbacks": 8,
+    "preserved_existing_files": 7,
+    "reference_fixtures": "14/14 PASS (self-authored JS fixture functions, not native router execution)",
+    "semantic_gap_absence": "PARTIAL; no exhaustive functional coverage review",
+    "host_acceptance": "OPEN",
+    "publication": "HOLD",
+    "current": "unchanged"
+  }
 }

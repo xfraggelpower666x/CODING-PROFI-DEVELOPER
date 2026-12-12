@@ -11,7 +11,7 @@
   "own_line": "native-live-evolution",
   "project_line": null,
   "host_acceptance": "OPEN",
-  "next_open": "Complete patch assembly, release gate and original plugin transport, then mirror, integrity and pointer closure",
+  "next_open": "Independent native host acceptance and actual original plugin overlay transport; release gate, mirror and CURRENT closure pending",
   "handoff": {
     "goal": "Native live system evolution",
     "scope": "Candidate only",
@@ -137,5 +137,22 @@
     "publication": "HOLD",
     "mirror": "historical 0.91.1; sync pending",
     "current": "not advanced"
+  },
+  "adaptive_meta_intelligence": {
+    "source_commit": "131fb5df5a3bdd10c1df2d38024a905c2f659e7f4e43c6c7facefa4b9af91d93",
+    "base": "f69160872b1a7f50d00f33ba40fd128779daf2c11ef6338037e82536c50e96bf",
+    "backup": "backup/coding-profi-0.92.1-pre-meta-intelligence",
+    "skill": "skills/sceeri-adaptive-meta-skill-creator/SKILL.md",
+    "authority": "references/nlp-koordination.md",
+    "character": "skills/sceeri-character-memory-multicircle/SKILL.md",
+    "daemon": "skills/sceeri-visual-daemon/SKILL.md",
+    "acceptance": "references/adaptive-meta-intelligence-acceptance-0921.md",
+    "source_readbacks": 8,
+    "preserved_existing_files": 7,
+    "reference_fixtures": "14/14 PASS (self-authored JS fixture functions, not native router execution)",
+    "semantic_gap_absence": "PARTIAL; no exhaustive functional coverage review",
+    "host_acceptance": "OPEN",
+    "publication": "HOLD",
+    "current": "unchanged"
   }
 }
