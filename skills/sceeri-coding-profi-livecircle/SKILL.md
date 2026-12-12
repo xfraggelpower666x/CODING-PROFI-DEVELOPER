@@ -61,3 +61,7 @@ Bei WB01–WB05 die Claim-ID, zuständige Fachfacette, aktuelle Basis und konkre
 ## Eigene native Systemlinie (0.92.0 Candidate)
 
 Bei direkten `CODING PROFI`-Systemtriggern gilt der [eigene native Systemvertrag](../../references/coding-profi-livecircle.md#eigenständige-native-systemkontinuität--candidate-0920). Löse den Repository-Current und gebundenen Registry/State zuerst auf; halte eigenen Systemzustand, bearbeitetes Projekt und tatsächlich installiertes Plugin getrennt. Die historische lange Präfixroute und projektbezogene Kurzformen bleiben kompatibel. Nutze adaptive Rehydration statt Pflicht-Volltextladung. Der vorhandene LiveCircle, Handoff und SCEVI bleiben die einzige native Koordination. UPDATE auf die eigene Systemlinie ist keine automatische Veröffentlichung oder fremde Mutation.
+
+
+## Situative Kompetenzkontinuität
+Übernimm im bestehenden Handoff nur auftragsrelevante Meta-Skill-Entscheidungen samt Definition, Projekt, Linie, Revision, Gegenproben, Gültigkeitsbedingungen und offenem Ergebnis. Revalidiere nach Drift; keine automatische dauerhafte Registrierung, keine fremde Aktivierung. Character Visual Daemon konsumiert denselben Zustand.
