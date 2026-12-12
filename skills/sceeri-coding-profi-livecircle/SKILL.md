@@ -69,3 +69,7 @@ Bei direkten `CODING PROFI`-Systemtriggern gilt der [eigene native Systemvertrag
 
 ## Report-Kontinuität
 Ein Report konsumiert den bestätigten Checkpoint und ändert weder Projekt noch Lauf, offene Aufgabe, Authority oder Current. Bei Handoff berichte Basis, tatsächliche Nebenwirkung, offene Nachweise und nächsten Schritt vollständig. Nur relevante Darstellungspräferenz als bestehendes Ansichtsfeld weitergeben; alte Reports bleiben historische Evidenz, keine Rehydrationsautorität.
+
+
+## Kausaler Arbeitsfluss und Anti-Loop
+Bei WEITER und laufenden autorisierten Aufträgen den [kausalen Arbeitsfluss](../../references/metacognitive-system-engineering.md#adaptive-independent-engineering--kausaler-arbeitsfluss-0921-candidate) im bestehenden Checkpoint anwenden. Gültige Evidenz wiederverwenden, bei Stagnation Methode wechseln, unabhängige bereite Pflichten ausführen; kein erneuter Start oder Report statt ausführbarer Arbeit. Schutzgates bleiben bindend. Rückkehranker nur bei tatsächlichem Fortschritt oder konkret belegtem Blocker aktualisieren.
