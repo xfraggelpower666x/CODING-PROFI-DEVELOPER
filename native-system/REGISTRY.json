@@ -118,5 +118,29 @@
     "reference_fixtures": "11/11 PASS; self-authored structured claim comparison, not semantic host acceptance",
     "host_acceptance": "OPEN",
     "publication": "HOLD"
+  },
+  "targeted_release_repair": {
+    "id": "CP-092-EV-001",
+    "source_commit": "4a7080453e8fe3081af7b0efb0c5fe8f7bcdfde8b9c02b42105518a4165dbf72",
+    "base": "a980430888cc7b35ad4a7ae13e3c643c9618078a10f13ea8802fa6f6ad4ce5a8",
+    "backup": "backup/coding-profi-0.92.1-pre-targeted-release-repair",
+    "ledger_blob": "16fbfff5c3c322e4667b756abd7e32faa6bad203fc5b380b06a2834f3fb37e5f",
+    "test_blob": "f3dfe995f4262cc445a8b0ad6c6645fbaf1029a046bc59cc51eee10dde286f12",
+    "bootstrap_blob": "4e44d1c2ea450ef8d4aa825dc8534de13c11f3270f4106e20b28e671773fc420",
+    "source_readbacks": "3/3",
+    "regression": {
+      "status": "PASS_REPORTED_PRIOR_TURN",
+      "methods": "17/17",
+      "cli_subcases": "9/9",
+      "blob_identity": "2/2",
+      "environment": "Python 3.13.5 isolated",
+      "command": "python3 -I -B -m unittest discover -s tests -v",
+      "duration_seconds": 6.276,
+      "provenance": "Prior chat execution report and explicit user-confirmed carry-forward; not rerun in this closure; raw runner log not independently recovered here"
+    },
+    "receipt": "references/targeted-release-repair-acceptance-0921.md",
+    "host_acceptance": "OPEN",
+    "current": "unchanged",
+    "publication": "HOLD"
   }
 }
