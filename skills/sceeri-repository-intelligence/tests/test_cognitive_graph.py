@@ -1,6 +1,10 @@
 import importlib.util
 from pathlib import Path
 import unittest
+import json
+import subprocess
+import sys
+import tempfile
 
 spec=importlib.util.spec_from_file_location("cognitive_graph",Path(__file__).parents[1]/"scripts"/"cognitive_graph.py")
 m=importlib.util.module_from_spec(spec)
@@ -65,4 +69,38 @@ class CognitiveGraphTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.claim_bindings(g,ledger,dict(passed=["c1"]))
         self.assertEqual(m.claim_bindings(g,ledger)["pending"],["x"])
+    def test_strict_ledger_cli(self):
+        g = graph()
+        g["edges"][0].update(relation="causes", status="verified", claim_id="c1", source="log:1")
+        ledger = dict(revision="r1", cases=[dict(id="c1", kind="unit", expected="ok", observed="ok", outcome="pass", revision="r1", evidence="log:1")])
+        valid = json.dumps(ledger)
+        negatives = [
+            valid.replace('"outcome": "pass"', '"outcome": "fail", "outcome": "pass"'),
+            valid.replace('"outcome": "pass"', r'"outcome": "fail", "\u006futcome": "pass"'),
+            valid.replace('"revision": "r1"', '"revision": "r0", "revision": "r1"', 1),
+            valid.replace('"evidence": "log:1"', '"evidence": "log:1", "extra": {"x": 1, "x": 2}'),
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            graph_path = Path(folder) / "graph.json"
+            ledger_path = Path(folder) / "ledger.json"
+            graph_path.write_text(json.dumps(g), encoding="utf-8")
+            cmd = [sys.executable, spec.origin, str(graph_path), "--ledger", str(ledger_path)]
+            for fixture in negatives:
+                with self.subTest(fixture=fixture):
+                    ledger_path.write_text(fixture, encoding="utf-8")
+                    run = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+                    self.assertEqual(run.returncode, 2)
+                    self.assertIn("duplicate JSON field", run.stderr)
+                    self.assertEqual(run.stdout, "")
+            for revision, outcome, expected in [("r1", "pass", ["x"]), ("r2", "pass", []), ("r1", "fail", [])]:
+                with self.subTest(revision=revision, outcome=outcome):
+                    ledger["revision"] = revision
+                    ledger["cases"][0]["outcome"] = outcome
+                    ledger_path.write_text(json.dumps(ledger), encoding="utf-8")
+                    run = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertEqual(json.loads(run.stdout)["claim_bindings"]["declared_bound"], expected)
+            run = subprocess.run(cmd[:3], capture_output=True, text=True, timeout=10)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertNotIn("claim_bindings", json.loads(run.stdout))
 if __name__=="__main__": unittest.main()

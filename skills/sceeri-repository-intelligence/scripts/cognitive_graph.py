@@ -36,19 +36,22 @@ def validate(graph):
             raise ValueError("unverified causal assertion; use possible_cause")
     return ids
 
-def claim_bindings(graph, ledger, result=None):
-    """Match declared causal edges to current passing ledger cases.
-    Does not authenticate evidence or execute tests. Unbound edges stay pending.
-    Recompute the ledger locally; an optional supplied result must agree.
-    """
-    validate(graph)
+def load_ledger_module():
     path = Path(__file__).resolve().parents[2] / "sceeri-evidence" / "scripts" / "acceptance_ledger.py"
     spec = importlib.util.spec_from_file_location("sceeri_acceptance_ledger", path)
     if spec is None or spec.loader is None:
         raise ValueError("ledger validator unavailable")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    evaluated = module.evaluate(ledger)
+    return module
+
+def claim_bindings(graph, ledger, result=None):
+    """Match declared causal edges to current passing ledger cases.
+    Does not authenticate evidence or execute tests. Unbound edges stay pending.
+    Recompute the ledger locally; an optional supplied result must agree.
+    """
+    validate(graph)
+    evaluated = load_ledger_module().evaluate(ledger)
     if result is not None and result != evaluated:
         raise ValueError("supplied ledger result differs from local evaluation")
     result = evaluated
@@ -99,7 +102,7 @@ def main():
         output = {"nodes":len(ids),"edges":len(g["edges"]),"pending":affected(g,args.changed),
                   "scope":"explicit graph only; not a host or causal verification"}
         if args.ledger is not None:
-            output["claim_bindings"] = claim_bindings(g, json.loads(args.ledger.read_text(encoding="utf-8")))
+            output["claim_bindings"] = claim_bindings(g, json.loads(args.ledger.read_text(encoding="utf-8"), object_pairs_hook=load_ledger_module().unique_fields))
         print(json.dumps(output,ensure_ascii=False))
     except (ValueError,OSError) as exc:
         parser.exit(2, f"{exc}\n")
