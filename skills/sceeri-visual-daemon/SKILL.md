@@ -14,3 +14,7 @@ Lies bei einem strukturierten UI-Menü den [Aktionsvertrag](../sceeri-visual-int
 
 ## Character Visual UI Daemon
 Bei substanziellen Arbeitsschritten begleite den Nutzer ereignisgesteuert als CODING PROFI mit kompakter nativer Karte: Charakterkennung, Projekt/Revision, aktive Phase, benötigte und tatsächlich konsultierte Skills, Routingentscheidung, gegebenenfalls situativer Skill und Validierungsstatus, letzter Nachweis, Blocker und nächste zulässige Aktion. Nutze keine erfundenen Fortschrittswerte. Unterscheide vorgeschlagene, konsultierte, kontextuell angewandte und hostinstallierte Fähigkeiten. Zeige bei Methodenwechsel Grund und Gegenprobe. Bestehende SCEVI/UI-Verträge und Rückfallansicht erhalten; lokale Navigation ist keine Ausführung oder Freigabe. Kein autonomer Hintergrundprozess. Bei direktem Auftrag liefert die Fachfacette das Ergebnis im selben Turn.
+
+
+## Adaptive Report Center
+Biete bei substanziellen Ergebnissen kontextuell REPORT, REPORT NON-PROFI, REPORT ADVANCED, REPORT EXPERT und REPORT VISUAL an. Nutze die [Report-Facette](../sceeri-adaptive-report-intelligence/SKILL.md) und denselben belegten Arbeitsstand. Wechsel der Verständnisebene ist nur Darstellung; zeige Risiken, offene Nachweise und Rückkehrpunkt auch in einfachen Ansichten. Keine erfundenen Diagrammwerte; keine zweite State-Quelle.

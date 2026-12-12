@@ -169,3 +169,7 @@ Der [universelle System-Engineering-Vertrag](unified-system-engineering.md) verb
 
 ## Adaptive Meta Intelligence
 - [Adaptive Meta Skill Creator](../skills/sceeri-adaptive-meta-skill-creator/SKILL.md): situative Kompetenzdeckung, linguistische Kompetenzentwicklung und kontrollierte kontextuelle Anwendung innerhalb der NLP-Koordination.
+
+
+## Adaptive Report Intelligence
+- [Adaptive Report Intelligence](../skills/sceeri-adaptive-report-intelligence/SKILL.md): evidenzgebundene Reports, semantisch-kausale Fachübersetzung und visuelle Verständnisebenen.

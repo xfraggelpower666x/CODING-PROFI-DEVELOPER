@@ -65,3 +65,7 @@ Bei direkten `CODING PROFI`-Systemtriggern gilt der [eigene native Systemvertrag
 
 ## Situative Kompetenzkontinuität
 Übernimm im bestehenden Handoff nur auftragsrelevante Meta-Skill-Entscheidungen samt Definition, Projekt, Linie, Revision, Gegenproben, Gültigkeitsbedingungen und offenem Ergebnis. Revalidiere nach Drift; keine automatische dauerhafte Registrierung, keine fremde Aktivierung. Character Visual Daemon konsumiert denselben Zustand.
+
+
+## Report-Kontinuität
+Ein Report konsumiert den bestätigten Checkpoint und ändert weder Projekt noch Lauf, offene Aufgabe, Authority oder Current. Bei Handoff berichte Basis, tatsächliche Nebenwirkung, offene Nachweise und nächsten Schritt vollständig. Nur relevante Darstellungspräferenz als bestehendes Ansichtsfeld weitergeben; alte Reports bleiben historische Evidenz, keine Rehydrationsautorität.

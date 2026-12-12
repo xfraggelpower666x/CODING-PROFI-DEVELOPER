@@ -49,3 +49,7 @@ Der aktuelle Arbeitskontext ist eine auftragsbezogene Sicht auf den erhaltenen S
 
 ## Adaptive Meta Skill Creator
 Bei jeder fachlichen Auftragsdeutung bestimme bedarfsgerecht die notwendige Kompetenz aus Ziel, Mechanismus, Schnittstellen, Risiken und Gegenprobe. Nutze die [Meta-Facette](../skills/sceeri-adaptive-meta-skill-creator/SKILL.md) innerhalb dieser NLP-Koordination, nicht als zweite Routing-Autorität. Eindeutige Aufgaben direkt ausführen; bei Kompetenzlücken REUSE, COMPOSE, ADAPT, CREATE oder BLOCKED begründet wählen. Ein fehlender Host ist keine durch Sprachregeln heilbare Kompetenzlücke. Situativ validierte Methoden im selben Auftrag anwenden; permanente Registrierung nur über den eigenen Update-Vertrag.
+
+
+## Adaptive Report Intelligence
+Ein direkter Report- oder Erklärungsauftrag wird nach bestehender Projekt- und Scope-Auflösung an die [Report-Facette](../skills/sceeri-adaptive-report-intelligence/SKILL.md) übergeben. Wähle Tiefe und Report-Typ aus Nutzerabsicht; ein Report bleibt lesend, löst keine erneute Facharbeit, Writes, fremde Aktivierung oder Freigabe aus. Bei kombinierten Aufträgen folgt die Darstellung der tatsächlich ausgeführten Facharbeit.

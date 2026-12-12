@@ -14,3 +14,7 @@ Write a bounded linguistic contract: unique task-local identifier, objective, tr
 Record selected source revisions, decision, task-local contract, actual outcome, counterevidence and validity conditions in the existing working state. Retire redundant or failed methods from active use; preserve relevant evidence. Reuse through verified LiveCircle handoff only after revalidation. Permanent promotion requires explicit own UPDATE, capability evolution gate, backup, regression, source and release readback, mirror and pointer-last closure; no automatic writes or cross-system memory. Production HOLD and ZERO-ZERO-ZERO prevail.
 ## Companion
 Expose concise actual route, skill consultation/application distinction, gap, probe, result and next action to existing Character Memory and Visual Daemon. No fabricated metrics or background activity.
+
+
+## Report-Kompetenz
+REUSE oder COMPOSE mit [Adaptive Report Intelligence](../sceeri-adaptive-report-intelligence/SKILL.md) bei Berichts- und Übersetzungsbedarf. Eine neue Zielgruppe oder Darstellungsform allein ist keine Kompetenzlücke. Keine erneute Skill-Erzeugung für denselben Bericht.
