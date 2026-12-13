@@ -73,3 +73,7 @@ Ein Report konsumiert den bestätigten Checkpoint und ändert weder Projekt noch
 
 ## Kausaler Arbeitsfluss und Anti-Loop
 Bei WEITER und laufenden autorisierten Aufträgen den [kausalen Arbeitsfluss](../../references/metacognitive-system-engineering.md#adaptive-independent-engineering--kausaler-arbeitsfluss-0921-candidate) im bestehenden Checkpoint anwenden. Gültige Evidenz wiederverwenden, bei Stagnation Methode wechseln, unabhängige bereite Pflichten ausführen; kein erneuter Start oder Report statt ausführbarer Arbeit. Schutzgates bleiben bindend. Rückkehranker nur bei tatsächlichem Fortschritt oder konkret belegtem Blocker aktualisieren.
+
+
+## Causal Learning Memory
+Bei SYSTEMSTART und Auftragseingang nach nativer Basisprüfung den eigenen [Learning-Memory-Vertrag](../../learning_memory/README.md) und relevante Index-/Erfahrungsbelege revisionsgebunden lesen. Bei WEITER/NEXT CHAT betroffene Erkenntnisse revalidieren; NEW CHAT führt belegte Lernreferenzen. Bei Abschluss eines autorisierten Einsatzes kompakte öffentliche Erfahrungs- und Einsatzbelege nach Store-Vertrag speichern, direkt zurücklesen und tatsächlichen Status zeigen. UPDATE beurteilt Erkenntnisse über das bestehende Evolution-Gate. Keine zweite Authority, kein fremder Write, keine vertraulichen Inhalte, keine simulierte Speicherung. Die Anbindung gilt für diesen Candidate; Originalplugin- und Host-Abnahme separat.

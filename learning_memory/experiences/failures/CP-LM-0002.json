@@ -1,0 +1,22 @@
+{
+  "schema": "coding-profi.learning-experience.v1",
+  "id": "CP-LM-0002",
+  "outcome": "FAILURE",
+  "scope": "own repository discovery",
+  "basis": "452b2d61af243e59d3ea198ced8d8d175dd9d4eb4e6a39d54173814d810bfad7",
+  "observation": "Root CURRENT.json lookup returned 404; tree discovery found native-system/CURRENT.json and direct read succeeded.",
+  "evidence": {
+    "revision": "452b2d61af243e59d3ea198ced8d8d175dd9d4eb4e6a39d54173814d810bfad7",
+    "path": "native-system/CURRENT.json",
+    "kind": "historical observed connector responses"
+  },
+  "method": "Resolve actual tree path instead of guessing.",
+  "learning": "Path lookup failure does not establish object absence.",
+  "validity": [
+    "Tree accessible",
+    "Path revision-dependent"
+  ],
+  "counterevidence": "No durable raw error receipt; not replayed.",
+  "transfer": "CANDIDATE",
+  "status": "HISTORICAL_OBSERVATION"
+}
