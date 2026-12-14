@@ -191,5 +191,23 @@
     "host_acceptance": "OPEN",
     "current": "unchanged",
     "publication": "HOLD"
+  },
+  "universal_governance_intelligence": {
+    "version": "1.0.0",
+    "decision": "ADAPT existing meta skill; COMPOSE existing native capabilities; no separate skill",
+    "source": "skills/sceeri-adaptive-meta-skill-creator/references/AGENTS.md",
+    "application": "skills/sceeri-adaptive-meta-skill-creator/references/governance-application.md",
+    "skill": "skills/sceeri-adaptive-meta-skill-creator/SKILL.md",
+    "routing": "references/nlp-koordination.md",
+    "base": "2675e4e43d5409496da115fb16799ecf95a058d2ed93ddcc60e044208ce88d76",
+    "backup": "backup/coding-profi-pre-universal-governance-20261215",
+    "chapters": 23,
+    "cases": "UG01-UG12 specified; independent host OPEN",
+    "learning_record": "learning_memory/experiences/partial/CP-LM-0004.json",
+    "production": "HOLD",
+    "current": "unchanged",
+    "publication": "HOLD",
+    "observation": "Existing meta/NLP/self-correction contracts cover core capability; explicit versioned Creator reference and review application are the scoped delta. No new runtime or skill.",
+    "acceptance": "source and structural verification required before candidate ref update; independent host acceptance remains OPEN"
   }
 }

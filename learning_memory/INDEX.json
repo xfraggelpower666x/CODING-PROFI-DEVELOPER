@@ -20,6 +20,12 @@
       "path": "learning_memory/experiences/partial/CP-LM-0003.json",
       "outcome": "PARTIAL",
       "status": "OBSERVED"
+    },
+    {
+      "id": "CP-LM-0004",
+      "path": "learning_memory/experiences/partial/CP-LM-0004.json",
+      "outcome": "PARTIAL",
+      "status": "OBSERVED"
     }
   ],
   "relations": [],

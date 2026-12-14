@@ -1,0 +1,24 @@
+{
+  "schema": "coding-profi.learning-experience.v1",
+  "id": "CP-LM-0004",
+  "outcome": "PARTIAL",
+  "scope": "own governance capability development",
+  "basis": "2675e4e43d5409496da115fb16799ecf95a058d2ed93ddcc60e044208ce88d76",
+  "observation": "Direct source review found existing self-application, recursive understanding, ARCI/AIE and learning contracts; an explicit versioned Creator governance reference and targeted review entry are a bounded extension.",
+  "evidence": {
+    "revision": "2675e4e43d5409496da115fb16799ecf95a058d2ed93ddcc60e044208ce88d76",
+    "path": "skills/sceeri-adaptive-meta-skill-creator/SKILL.md",
+    "kind": "direct repository text readback; existing capability declarations, not observed host execution"
+  },
+  "method": "Compare existing capability and requested effect; choose ADAPT and COMPOSE instead of new skill; preserve source and distinguish host acceptance.",
+  "learning": "Governance discoverability and traceable review can be improved by adapting an existing skill without increasing native skill count.",
+  "validity": [
+    "same native authority",
+    "same scoped governance requirement",
+    "no host behavior claim",
+    "public-safe abstract experience"
+  ],
+  "counterevidence": "Separate skill could be appropriate if a future real host discovery test shows the existing entry cannot be reached; independent comparison not executed.",
+  "transfer": "CANDIDATE",
+  "status": "OBSERVED"
+}
