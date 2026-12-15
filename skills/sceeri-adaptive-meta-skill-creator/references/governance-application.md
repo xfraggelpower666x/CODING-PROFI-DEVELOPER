@@ -72,3 +72,36 @@ AES02: gleiche Quellrevision, aber veränderliche Schreibberechtigung, Release o
 AES03: nach einer Änderung oder unklarem Write -> gezielte Regression/Readback und erforderliche Freigabekontrolle erhalten; unberührte Evidenz wiederverwenden.
 AES04: Nutzerziel erfüllt und kein neuer Erkenntnisbedarf -> knapp abschließen; bei neuer relevanter Frage oder echter Abnahme keine vorschnelle Verkürzung.
 Diese vier Fälle spezifizieren den erwarteten Transfer. Unabhängige Hostwirkung und dauerhafte Effizienzsteigerung sind nicht belegt.
+
+
+## Universal Governance 1.1.0 — additive Creator-Evolution
+
+Für diesen Candidate ist [AGENTS.md 1.1.0 als vollständige Originalquelle](AGENTS-1.1.0-original.md) die aktuelle Governance-Referenz. [Original 1.0.0](AGENTS-1.0.0-original.md) sowie die bisherige [Creator-Transkription](AGENTS.md) bleiben unverändert. Kapitel 01–23 sind nach Normalisierung ausschließlich der Formatierung inhaltlich identisch; die bestehende Zuordnung und UG01–12/AES01–04 bleiben gültig. Bei umfassender Governance-Prüfung gelten jetzt alle 35 Kapitel als Bezugspunkte, nicht als obligatorische Prozessstufen. Die 1.1-Quelle bleibt universell/projektunabhängig, nicht zusätzliche native Authority. Keine Veröffentlichung oder Current-Promotion durch diese Bindung.
+
+| Kapitel | Relationale Anwendung und konkreter Delta |
+|---|---|
+| 24 | NLP/RU: Ziel, Weg, verbindliche Vorgabe unterscheiden; bei gleicher sicherer nächster Aktion fortsetzen, bei materieller unauflösbarer Differenz klären. |
+| 25 | AES/Evidence: Claim, Gegenbeleg, Tragweite, Umkehrbarkeit; gleiche Quellen nicht als unabhängige Zeugen zählen. |
+| 26 | Governance/AIE: Regelherkunft, Rang, Reichweite, Freigabe und tatsächliche Voraussetzung getrennt prüfen; technische Unmöglichkeit, fehlendes Recht und fehlenden Nachweis unterscheiden. |
+| 27 | Self-Application/RU: eigene Messmethode und abhängige Claims revidieren; Eigenprüfung nicht als unabhängige Abnahme ausgeben. |
+| 28 | LiveCircle/ACC: parallele Entwicklungen in gemeinsame, ergänzende, überholte, widersprüchliche Teile klassifizieren; fehlende frühere Reparatur prüfen, kein automatisches Merge oder Downgrade. |
+| 29 | Learning Memory/ACC: Übertragungsbedingungen und Ausschlussgründe gegenprobegebunden; gescheiterten Transfer ebenso erhalten. |
+| 30 | AIE/Self-Healing: Wirkungsbruch lokalisieren, kleinste unterscheidende Probe; unklare Nebenwirkung vor Retry direkt prüfen, sonst READBACK_PENDING. |
+| 31 | ARCI/Meta-Skill: vor wesentlicher Blockade nativen Weg und passende autorisierte Alternative prüfen; Verfügbarkeit ist keine Freigabe; unterschiedliche Aussagekraft offenlegen. |
+| 32 | AES/Engineering Judgement: Prüftiefe nach Auswirkung und Umkehrbarkeit statt Änderungsgröße; keine vollständige Governance-Pflichtschleife. |
+| 33 | Evidence/LiveCircle: Anspruch, Quelle, Scope, Revision und Beobachtung vergleichen; nur konfliktabhängige Handlung quarantänisieren, unabhängige Arbeit fortsetzen. |
+| 34 | Acceptance/Report: Format, fachliche Erfüllung, geprüfte Funktion, Zielwirkung separat bewerten; nur auftragsrelevante Stufen verlangen, keine simulierte Zustimmung. |
+| 35 | RU/Learning Memory: Erkenntnis als BESTÄTIGT, PRÄZISIERT, ERWEITERT oder KORRIGIERT klassifizieren; Gültigkeitsbedingungen, Gegenbeleg und abhängige Entscheidungen erhalten; keine Änderung der Modellgewichte behaupten. |
+
+Für die vier Erkenntniszustände gilt der bestehende [Learning-Memory-Vertrag](../../../learning_memory/README.md). Sie ergänzen, nicht ersetzen, outcome, verification kind und transfer status. Ohne Beobachtung bleibt eine Erklärung Hypothese. Bestehende AES- und ACC-Gegenproben wiederverwenden; folgende zusätzliche Sollfälle präzisieren die neuen Beziehungen:
+
+UG13: Zwei Deutungen führen zum selben sicheren Schritt -> ausführen; materiell unterschiedliche Kosten/Rechte -> gezielt klären.
+UG14: Tool fehlt, gleichwertiger autorisierter Weg vorhanden -> nutzen; Vorschau nicht als Zustellung ausgeben.
+UG15: Eigene Diagnose erzeugt Messartefakt -> Methode und abhängige Claims korrigieren.
+UG16: Neuerer Branch vermisst gültige alte Reparatur -> betroffene Anforderung prüfen, beide Stände erhalten, kein ungefragter Merge.
+UG17: Ähnliches Symptom mit anderer Ursache -> Transfer begrenzen/verwerfen, Grund erhalten.
+UG18: Unklarer Write -> Zielzustand lesen; kein doppelter Write.
+UG19: Entwurf vollständig, Inbetriebnahme nicht beauftragt -> Entwurf abschließen; Inbetriebnahme nur mit Zielumgebungsbeleg.
+UG20: Neue Evidenz widerlegt eine Erkenntnis -> KORRIGIERT mit Bezug auf Vorgänger und betroffene Entscheidungen, gültigen Rest erhalten.
+
+UG13–20 sind Sollfälle, keine unabhängigen Host-Tests. Quellintegrität und ausgeführte Strukturregression separat nachweisen.
