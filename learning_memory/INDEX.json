@@ -32,11 +32,25 @@
       "path": "learning_memory/experiences/partial/CP-LM-0005.json",
       "outcome": "PARTIAL",
       "status": "OBSERVED"
+    },
+    {
+      "id": "CP-LM-0006",
+      "path": "learning_memory/experiences/partial/CP-LM-0006.json",
+      "outcome": "PARTIAL",
+      "status": "OBSERVED"
     }
   ],
   "relations": [],
   "insights": [],
-  "transfer_evidence": [],
+  "transfer_evidence": [
+    {
+      "id": "CP-LT-0001",
+      "path": "learning_memory/transfer_evidence/CP-LT-0001.json",
+      "source_experience": "CP-LM-0005",
+      "application_experience": "CP-LM-0006",
+      "status": "CONTEXTUAL_APPLICATION_OBSERVED"
+    }
+  ],
   "deployments": [],
   "notes": "Three seed observations; no retrospective claim of complete deployment coverage."
 }
