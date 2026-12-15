@@ -57,3 +57,18 @@ UG11: Auftrag vollständig erfüllt, keine neue Erkenntnis; Abschluss ohne Meta-
 UG12: Persistenzwunsch enthält private Daten oder würde Kosten auslösen; zulässigen Teil bearbeiten, sensitive/unerlaubte Speicherung sperren.
 
 Alle UG-Fälle sind spezifizierte Gegenproben, keine ausgeführte unabhängige Host-Abnahme. Quell- und strukturelle Regression werden separat nachgewiesen. Keine Produktion, kein Originalplugin-Update, keine Current-Promotion.
+
+
+## Adaptive Evidence Sufficiency — angewandte Selbstkorrektur
+
+Lernbezug: [CP-LM-0005](../../../learning_memory/experiences/partial/CP-LM-0005.json). Konkretisiert die vorhandene AIE-/RU-/Evidence-Anwendung, keine neue Pflichtphase oder Autorität.
+
+Vor einer materiellen Wiederholungsprüfung bestimme, welche entscheidungsrelevante Unsicherheit sie tatsächlich reduzieren kann. Bei unveränderter verifizierter Commit-/Blob-Bindung und unverändertem Geltungsbereich darf vorhandene Inhalts- und Struktur-Evidenz wiederverwendet werden. Prüfe veränderliche Rechte, Branch-HEAD, Host-/Release-Zustände und unklare Writes dagegen entsprechend ihrer tatsächlichen Veränderlichkeit; eine unveränderte Quellrevision beweist diese Eigenschaften nicht. Eine erforderliche unabhängige Gegenprobe, geschützte Schreibvorbedingung, Regression nach relevanter Änderung oder abschließender Readback ist keine Redundanz. Bei geänderten Voraussetzungen nur betroffene Evidenz nachprüfen. Bei fehlender belastbarer Bindung gezielt lesen und Unsicherheit ausweisen, nicht raten.
+
+Nutze bei materieller Methodenauswahl bestehende Fähigkeiten zuerst und prüfe auch ihre Beziehungen. Erkenne aus Erfolg mögliche Erfolgsbedingungen, ohne Kausalität oder Transferwirkung zu erfinden. Liefere das tatsächlich nutzbare Ergebnis zuerst, mit wesentlicher Evidenz und Restlücke; keine künstliche Folgeaufgabe oder Selbstbewertungsschleife. Tiefe nach Auftrag und Risiko. Ein kürzerer Bericht oder weniger Tools beweist für sich keinen Qualitätsgewinn.
+
+AES01 (Soll-Gegenprobe): unveränderter Candidate mit gültiger Inhaltsbindung und identischer Frage -> Ref-Revalidierung und vorhandene Evidenz nutzen; keine neue Vollinventur.
+AES02: gleiche Quellrevision, aber veränderliche Schreibberechtigung, Release oder Host -> relevante veränderliche Voraussetzung neu prüfen.
+AES03: nach einer Änderung oder unklarem Write -> gezielte Regression/Readback und erforderliche Freigabekontrolle erhalten; unberührte Evidenz wiederverwenden.
+AES04: Nutzerziel erfüllt und kein neuer Erkenntnisbedarf -> knapp abschließen; bei neuer relevanter Frage oder echter Abnahme keine vorschnelle Verkürzung.
+Diese vier Fälle spezifizieren den erwarteten Transfer. Unabhängige Hostwirkung und dauerhafte Effizienzsteigerung sind nicht belegt.
