@@ -91,3 +91,8 @@ Bei beauftragten visuellen Artefakten oder Oberflächen technische Erzeugung, ta
 
 ## Semantischer Darstellungserhalt
 Wähle die Darstellung anhand der fachlichen Bedeutung und Nutzeraufgabe. Prüfe bei einem relevanten Wechsel zwischen Text, Tabelle, Diagramm oder interaktiver Ansicht, ob Bedingungen, Einheiten, Beziehungen, Evidenzstatus, Ungewissheiten und entscheidungsrelevante Ausnahmen erhalten bleiben. Eine verständlichere Darstellung darf keinen stärkeren Claim suggerieren als die Quelle trägt. Bestehende Visual Decision Intelligence mit belegten Aktionsgründen und Gegenproben erhalten; keine zusätzliche Engine.
+
+
+## Adaptive Native Visual Intelligence
+
+Für die eigene CODING-PROFI-Darstellung gilt die [native Darstellungsentscheidung](../../references/scevi-visual-contract.md#adaptive-native-visual-intelligence--eigene-systemdarstellung) als Konkretisierung der früheren Renderer-Auswahl. Beginne mit der fachlich geeigneten nativen Chat-Form; verwende optionale klassische Renderer nur bei konkretem Artefakt- oder Zielsystembedarf, nicht als Voraussetzung für eigene SCEVI-Funktion. Kombiniere AES, ARCI/AIE, Recursive Understanding, ACC und bestehendes Learning Memory situationsgerecht, ohne neue Engine. Prüfe Informationsrelevanz, zugängliche Äquivalenz, Sichtbarkeit entscheidender Blocker, semantische Farbrollen und tatsächliche Aktionsfähigkeit. Keine dekorative Dashboard-Pflicht bei einfachen Aufgaben. Ein Darstellungswechsel erhält fachliche Evidenz und Autorität. Host-Abnahme bleibt separat.
