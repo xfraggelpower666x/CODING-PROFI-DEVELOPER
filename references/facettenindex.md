@@ -165,3 +165,11 @@ Der [universelle System-Engineering-Vertrag](unified-system-engineering.md) verb
 | [sceeri-swift-engineer](../skills/sceeri-swift-engineer/SKILL.md) | Unterstützt Swift-Entwicklung, Analyse, Reparatur, Swift Package Manager und Xcode-Projekte. |
 | [sceeri-typescript-node](../skills/sceeri-typescript-node/SKILL.md) | Entwickelt und repariert TypeScript, JavaScript-Tooling, Node.js und gemischte Web-Workspaces anhand von tsconfig, Modulen und Paket-Skripten. |
 | [sceeri-windows-batch-build](../skills/sceeri-windows-batch-build/SKILL.md) | Erstellt und repariert zentrale STARTEN.bat, cmd.exe-Aufrufe und PowerShell-Windows-Buildmenüs für Start, Diagnose, Repair, Test, Portable und Setup. |
+
+
+## Adaptive Meta Intelligence
+- [Adaptive Meta Skill Creator](../skills/sceeri-adaptive-meta-skill-creator/SKILL.md): situative Kompetenzdeckung, linguistische Kompetenzentwicklung und kontrollierte kontextuelle Anwendung innerhalb der NLP-Koordination.
+
+
+## Adaptive Report Intelligence
+- [Adaptive Report Intelligence](../skills/sceeri-adaptive-report-intelligence/SKILL.md): evidenzgebundene Reports, semantisch-kausale Fachübersetzung und visuelle Verständnisebenen.

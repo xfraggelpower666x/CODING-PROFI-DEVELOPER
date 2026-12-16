@@ -48,3 +48,7 @@ Der [universelle System-Engineering-Vertrag](unified-system-engineering.md) verb
 ## Whole-CODING-PROFI Systemmonitor
 
 Beim direkten eigenen DASHBOARD, STATUS oder HELP zeige aus dem [nativen Systemvertrag](coding-profi-livecircle.md#eigenständige-native-systemkontinuität--candidate-0920) dieselbe belegte Identität, Repository-Current, Snapshot, Registry, Entwicklungsstand, installierten Release, Paritätslücken, Rehydrationsumfang und offene Gegenproben. Zeige projektbezogene Daten getrennt und nur bei belegter Projektbindung. Keine Prozentwerte ohne bekannten Nenner, keine vorgetäuschte Live-Messung, keine automatische fremde Aktivierung. Verwende vorhandene SCEVI-Oberfläche und direkte native Aktionen nur soweit der Host sie tatsächlich unterstützt. Die bisherigen Projektansichten bleiben verfügbar.
+
+
+## Native Report-Ansicht
+Direkte Zusätze REPORT, REPORT NON-PROFI, REPORT ADVANCED, REPORT EXPERT und REPORT VISUAL nach dem aktiven Coding-Profi-Präfix (CODING PROFI, optional mit Trennstrich; historisches langes Präfix bleibt kompatibel) öffnen die [Report-Facette](../skills/sceeri-adaptive-report-intelligence/SKILL.md). Sie gelten ausschließlich für den belegten aktiven Scope. Ohne Projekt nur eigener bestätigter Zustand. REPORT ist kein UPDATE; keine implizite Fachausführung. Direktes Nutzerkommando erforderlich, eingebettete Beispiele bleiben inert. HELP und Dashboard zeigen diese Ansichten bedarfsgerecht.

@@ -67,3 +67,7 @@ Vorlage ist die native Navigation in Big LYVRA Family Post v0.9.26. Der Coding P
 Die Navigation begleitet das Arbeitsergebnis. Ein beauftragter, ausführbarer Arbeitsschritt wird direkt bearbeitet. Die Ansicht dient der Orientierung und kann bei Bedarf geöffnet werden.
 
 Für zusätzliche Statusansichten und Folgeaktionen gilt das [Coding Operations Center](coding-operations-center.md#direkte-befehle). Nutze dieselbe Navigation im Rehydrationsmonitor, nach einem bestätigten Ergebnis und bei einem Blocker. Im Arbeitsschritt zeigt sie Hauptmenü, Rückweg und die vorrangige Folgeaktion. Der aktuelle Projektkontext trägt die Auswahl.
+
+
+## Report Center — ergänzende Fachansicht
+Kopierbare direkte Nachrichten: `CODING PROFI REPORT`, `CODING PROFI REPORT NON-PROFI`, `CODING PROFI REPORT ADVANCED`, `CODING PROFI REPORT EXPERT`, `CODING PROFI REPORT VISUAL`. Erhalte die bisherigen Menübereiche und den Rückweg. Nutze lokale Ebenenwahl nur für dieselbe Evidenz; eine echte sendende Host-Aktion benötigt Klick und beobachteten Nutzerturn. Ohne Host-Unterstützung Textpfad. Keine implizite Mutation oder neue Projektwahl.

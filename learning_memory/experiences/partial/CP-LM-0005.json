@@ -1,0 +1,28 @@
+{
+  "schema": "coding-profi.learning-experience.v1",
+  "id": "CP-LM-0005",
+  "outcome": "PARTIAL",
+  "scope": "own governance self-correction; evidence sufficiency and result-oriented reporting",
+  "basis": "2f523ba69987350e1830bdf5b9e1beb7666a919d73903cf94b265be6ac1bf137",
+  "observation": "Contextual self-audit identified redundant source content re-reads after a matching immutable candidate revision had already been established during a repeated update. Prior confirmed integration did not require a second mutation. Some status reports were unnecessarily extensive.",
+  "evidence": {
+    "revision": "2f523ba69987350e1830bdf5b9e1beb7666a919d73903cf94b265be6ac1bf137",
+    "path": "candidate-integrity-0921-universal-governance.json",
+    "kind": "repository integration baseline plus own observed chat work history; not an independently replayed tool trace or measured latency comparison"
+  },
+  "method": "Distinguish mutable preconditions from immutable revision-bound evidence; use AIE, ARCI, Recursive Understanding, Evidence and Self-Application under the existing governance contract. Evaluate concrete information gain before repeating a material check.",
+  "learning": "Adaptive Evidence Sufficiency: choose sufficient relevant checks, preserve mandatory safety/readback and independent acceptance, reuse valid evidence, report usable outcomes first. No additional engine or skill.",
+  "validity": [
+    "existing evidence demonstrably bound to same revision and scope",
+    "no changed relevant prerequisites",
+    "required protection and regression never bypassed",
+    "no sensitive payload stored"
+  ],
+  "counterevidence": "Identical revision does not prove current permissions, release state or host behavior; newly required evidence and independent counterprobes can justify further reads. No comparative duration or quality measurement available.",
+  "transfer": "CANDIDATE",
+  "status": "OBSERVED",
+  "related": [
+    "CP-LM-0004"
+  ],
+  "application": "skills/sceeri-adaptive-meta-skill-creator/references/governance-application.md#adaptive-evidence-sufficiency--angewandte-selbstkorrektur"
+}

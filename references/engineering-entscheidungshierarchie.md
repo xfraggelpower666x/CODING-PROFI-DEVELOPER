@@ -39,3 +39,7 @@ Bei Übergabe genügen je wesentlicher Entscheidung Arbeitsart, Ziel/Scope, Proj
 ## Optionale lokale Gegenprobe für die Regeln
 
 Der [Entscheidungsprüfer](../skills/sceeri-code-engineering/scripts/engineering_decision.py) bildet die Reihenfolge für bereits eingestufte Fakten ab. Er prüft keine Quellen und erteilt keine Schreibrechte. Die zuständige Chat-Facette prüft die Fakten und führt die beauftragte Arbeit aus. Die [lokalen Gegenproben](../skills/sceeri-code-engineering/tests/test_engineering_decision.py) sind aus dem Skill-Ordner mit `python -m unittest discover -s tests` ausführbar. Die Fälle in [Chat-Abnahme](chat-abnahme.md) prüfen separat die Wirksamkeit der Regeln im Dialog.
+
+
+## Semantische Übergabe und funktionale Produktwirkung
+Bei relevanten Schnittstellen vergleiche nicht nur Schema und Typ, sondern fachliche Bedeutung, Einheit, Herkunft, Zuständigkeit, Gültigkeitsbedingungen und Interpretation am Verbraucher. Ein formal gültiger Wert kann fachlich falsch sein. Verfolge bei einer lokalen Verbesserung die beabsichtigte Gesamtfunktion und betroffene seltene Nutzungspfade; ein lokaler Gewinn rechtfertigt keinen unbeauftragten Funktionsverlust. Nutze bestehende Architektur- und Regressionsevidenz; keine zusätzliche Pflichtarchitektur.

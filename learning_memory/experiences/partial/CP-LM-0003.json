@@ -1,0 +1,21 @@
+{
+  "schema": "coding-profi.learning-experience.v1",
+  "id": "CP-LM-0003",
+  "outcome": "PARTIAL",
+  "scope": "own release lifecycle",
+  "basis": "bb9b2eb05f75cd65ee096aa242ef997d938f91bdda6f1abdca93afe241f6e734",
+  "observation": "Development progressed; original plugin 0.92.0 and older canonical CURRENT remained unchanged.",
+  "evidence": {
+    "revision": "bb9b2eb05f75cd65ee096aa242ef997d938f91bdda6f1abdca93afe241f6e734",
+    "path": "candidate-integrity-0921-self-correction.json",
+    "kind": "repository readback and original release metadata"
+  },
+  "method": "Separate source, release, host and pointer closure.",
+  "learning": "Source mutation does not satisfy release or host acceptance.",
+  "validity": [
+    "Production HOLD remains binding"
+  ],
+  "counterevidence": "No fresh transport attempt in preceding update; no verified transport failure.",
+  "transfer": "CANDIDATE",
+  "status": "OBSERVED"
+}

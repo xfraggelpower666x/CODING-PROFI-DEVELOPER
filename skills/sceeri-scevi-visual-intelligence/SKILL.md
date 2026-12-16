@@ -83,3 +83,16 @@ Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../re
 ## Adaptive analytische Visualisierung (0.92.0 Candidate)
 
 Wähle Darstellung nach Fragestellung und belegter Datenform: Zeitfolge als Linie, Kategorienvergleich als Balken, empirische Verteilung als ECDF oder Histogramm, skalares Feld als Kontur, gerichtetes Feld als Vektordarstellung. Konturen nur bei vorhandenen Koordinaten und Feldwerten; keine erfundene Interpolation. ECDF mit Stichprobenumfang, Einheit und monotonem Verlauf bis 1 prüfen. Fehlende Werte und Stichprobengrenzen sichtbar machen. Nutze native Host-Darstellung, sofern unterstützt, andernfalls Text oder Tabelle. Keine verpflichtende Python-Abhängigkeit, keine erfundenen Messwerte oder Rendernachweise.
+
+
+## Wahrnehmungsbezogene Ergebnisprüfung
+Bei beauftragten visuellen Artefakten oder Oberflächen technische Erzeugung, tatsächlich gerenderte Darstellung und beabsichtigte Nutzerwirkung unterscheiden. Wenn verfügbar, die ausgelieferte Ansicht im relevanten Zielmedium und bei relevanten Bildschirmgrößen selbst betrachten: Lesbarkeit, Überlagerungen, abgeschnittene Inhalte, Informationshierarchie, Orientierung, verbleibende Platzhalter und verständliche Status-/Aktionszuordnung am Nutzerziel prüfen. Bei interaktiver Funktion tatsächliche Aktion und Ergebnis separat nachweisen; eine statische Ansicht beweist keine Interaktion. Keine behauptete subjektive Nutzerreaktion ohne Feedback und keine Renderprüfung ohne tatsächlichen Zugriff. Fehlende Ansicht oder Zielgerät als konkrete Abnahmelücke melden; keine neue Pflicht-Renderengine. Bestehende SCEVI- und Artefaktverträge bleiben maßgeblich.
+
+
+## Semantischer Darstellungserhalt
+Wähle die Darstellung anhand der fachlichen Bedeutung und Nutzeraufgabe. Prüfe bei einem relevanten Wechsel zwischen Text, Tabelle, Diagramm oder interaktiver Ansicht, ob Bedingungen, Einheiten, Beziehungen, Evidenzstatus, Ungewissheiten und entscheidungsrelevante Ausnahmen erhalten bleiben. Eine verständlichere Darstellung darf keinen stärkeren Claim suggerieren als die Quelle trägt. Bestehende Visual Decision Intelligence mit belegten Aktionsgründen und Gegenproben erhalten; keine zusätzliche Engine.
+
+
+## Adaptive Native Visual Intelligence
+
+Für die eigene CODING-PROFI-Darstellung gilt die [native Darstellungsentscheidung](../../references/scevi-visual-contract.md#adaptive-native-visual-intelligence--eigene-systemdarstellung) als Konkretisierung der früheren Renderer-Auswahl. Beginne mit der fachlich geeigneten nativen Chat-Form; verwende optionale klassische Renderer nur bei konkretem Artefakt- oder Zielsystembedarf, nicht als Voraussetzung für eigene SCEVI-Funktion. Kombiniere AES, ARCI/AIE, Recursive Understanding, ACC und bestehendes Learning Memory situationsgerecht, ohne neue Engine. Prüfe Informationsrelevanz, zugängliche Äquivalenz, Sichtbarkeit entscheidender Blocker, semantische Farbrollen und tatsächliche Aktionsfähigkeit. Keine dekorative Dashboard-Pflicht bei einfachen Aufgaben. Ein Darstellungswechsel erhält fachliche Evidenz und Autorität. Host-Abnahme bleibt separat.

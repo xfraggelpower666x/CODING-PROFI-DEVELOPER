@@ -1,0 +1,20 @@
+{
+  "schema": "coding-profi.learning-transfer.v1",
+  "id": "CP-LT-0001",
+  "source_experience": "CP-LM-0005",
+  "application_experience": "CP-LM-0006",
+  "basis": "247a3b8c87460d446d1ef14cf3ff89263646e5d997d8823f400bfde6e15300d4",
+  "conditions": [
+    "same own authority and candidate scope",
+    "direct ref comparison and relevant source readback",
+    "historical export not promoted to current",
+    "mandatory protection and independent acceptance retained"
+  ],
+  "observed_action": "Resolved historical candidate commit and compared current development branch; read governance, learning records, registry/state and separate release metadata.",
+  "observed_result": "Candidate comparison identical, zero ahead/behind and no changed files; relevant content recovered; original CURRENT and release remain separate.",
+  "counterevidence": "No comparative timing, independent host run or full raw export parity established. A changed ref or scope requires affected evidence to be revalidated.",
+  "status": "CONTEXTUAL_APPLICATION_OBSERVED",
+  "independent_host_acceptance": "OPEN",
+  "comparative_efficiency": "OPEN",
+  "authority": "own development candidate only"
+}

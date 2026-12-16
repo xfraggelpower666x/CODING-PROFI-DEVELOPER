@@ -1,0 +1,56 @@
+{
+  "schema": "coding-profi.learning-index.v1",
+  "owner": "CODING PROFI",
+  "scope": "development candidate; public-safe own technical experience",
+  "records": [
+    {
+      "id": "CP-LM-0001",
+      "path": "learning_memory/experiences/successes/CP-LM-0001.json",
+      "outcome": "SUCCESS",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "CP-LM-0002",
+      "path": "learning_memory/experiences/failures/CP-LM-0002.json",
+      "outcome": "FAILURE",
+      "status": "HISTORICAL_OBSERVATION"
+    },
+    {
+      "id": "CP-LM-0003",
+      "path": "learning_memory/experiences/partial/CP-LM-0003.json",
+      "outcome": "PARTIAL",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "CP-LM-0004",
+      "path": "learning_memory/experiences/partial/CP-LM-0004.json",
+      "outcome": "PARTIAL",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "CP-LM-0005",
+      "path": "learning_memory/experiences/partial/CP-LM-0005.json",
+      "outcome": "PARTIAL",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "CP-LM-0006",
+      "path": "learning_memory/experiences/partial/CP-LM-0006.json",
+      "outcome": "PARTIAL",
+      "status": "OBSERVED"
+    }
+  ],
+  "relations": [],
+  "insights": [],
+  "transfer_evidence": [
+    {
+      "id": "CP-LT-0001",
+      "path": "learning_memory/transfer_evidence/CP-LT-0001.json",
+      "source_experience": "CP-LM-0005",
+      "application_experience": "CP-LM-0006",
+      "status": "CONTEXTUAL_APPLICATION_OBSERVED"
+    }
+  ],
+  "deployments": [],
+  "notes": "Three seed observations; no retrospective claim of complete deployment coverage."
+}

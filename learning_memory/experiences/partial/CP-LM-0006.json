@@ -1,0 +1,28 @@
+{
+  "schema": "coding-profi.learning-experience.v1",
+  "id": "CP-LM-0006",
+  "outcome": "PARTIAL",
+  "scope": "own cross-chat continuity and evidence sufficiency transfer",
+  "basis": "247a3b8c87460d446d1ef14cf3ff89263646e5d997d8823f400bfde6e15300d4",
+  "observation": "A historical development handoff was recovered; the current candidate ref compared identical to the historical commit. Current, candidate and installed release were separately resolved. Relevant governance and learning records were read without rerunning the complete historical regression.",
+  "evidence": {
+    "revision": "247a3b8c87460d446d1ef14cf3ff89263646e5d997d8823f400bfde6e15300d4",
+    "path": "candidate-integrity-0921-evidence-sufficiency.json",
+    "kind": "repository source/ref comparison and contextual application observed in an authorized chat; no independently replayed trace"
+  },
+  "method": "Use LiveCircle, AES, ARCI/AIE and Recursive Understanding to preserve decision meaning and validate relevant mutable bindings; distinguish duplicate export formats from independent evidence.",
+  "learning": "A separate transfer record can preserve conditions and observed application of an existing insight without upgrading the original claim to universal proof.",
+  "validity": [
+    "same own authority and candidate scope",
+    "direct ref comparison and relevant source readback",
+    "historical export not promoted to current",
+    "mandatory protection and independent acceptance retained"
+  ],
+  "counterevidence": "No comparative timing, independent host run or full raw export parity established. A changed ref or scope requires affected evidence to be revalidated.",
+  "transfer": "CANDIDATE",
+  "status": "OBSERVED",
+  "related": [
+    "CP-LM-0005"
+  ],
+  "application": "skills/sceeri-coding-profi-livecircle/SKILL.md#adaptive-causal-continuity--evidenzgebundener-lerntransfer-0921-candidate"
+}
