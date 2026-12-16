@@ -1,0 +1,38 @@
+{
+  "schema": "coding-profi.learning-experience.v1",
+  "id": "CP-LM-0008",
+  "outcome": "FAILURE",
+  "scope": "own release archive transport",
+  "basis": "bff8da806d8b56b97573bba8385923ac7bde39f762a4b7a32b80d150274efa0e",
+  "observation": "Direct container GitHub and archive transfers were reported blocked by DNS while authenticated text connector reads succeeded. User-supplied source and original archives later enabled local assembly.",
+  "evidence": {
+    "revision": "bff8da806d8b56b97573bba8385923ac7bde39f762a4b7a32b80d150274efa0e",
+    "path": "native-system/RELEASE_RECEIPT_0921.json",
+    "kind": "historical delivery observations and current release readback distinguished"
+  },
+  "method": "Separate source authority, transport and local assembly; preserve prior evidence; use authorized physical input rather than retrying unavailable transport.",
+  "learning": "Successful source access does not establish physical archive transport; recover only the failed layer.",
+  "validity": [
+    "Same source revision and archive checked",
+    "no external provider required"
+  ],
+  "counterevidence": "DNS cause is historical chat observation, not a fresh network diagnosis; other environments may allow direct transfer.",
+  "transfer": "CANDIDATE",
+  "status": "OBSERVED",
+  "understanding_delta": {
+    "kind": "PRÄZISIERT",
+    "prior_refs": [
+      "CP-LM-0005",
+      "CP-LM-0006"
+    ],
+    "observation": "Direct container GitHub and archive transfers were reported blocked by DNS while authenticated text connector reads succeeded. User-supplied source and original archives later enabled local assembly.",
+    "validity": [
+      "Same source revision and archive checked",
+      "no external provider required"
+    ],
+    "counterevidence": "DNS cause is historical chat observation, not a fresh network diagnosis; other environments may allow direct transfer.",
+    "affected_decisions": [
+      "Separate source authority, transport and local assembly; preserve prior evidence; use authorized physical input rather than retrying unavailable transport."
+    ]
+  }
+}

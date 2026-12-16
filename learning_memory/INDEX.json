@@ -38,6 +38,24 @@
       "path": "learning_memory/experiences/partial/CP-LM-0006.json",
       "outcome": "PARTIAL",
       "status": "OBSERVED"
+    },
+    {
+      "id": "CP-LM-0007",
+      "path": "learning_memory/experiences/successes/CP-LM-0007.json",
+      "outcome": "SUCCESS",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "CP-LM-0008",
+      "path": "learning_memory/experiences/failures/CP-LM-0008.json",
+      "outcome": "FAILURE",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "CP-LM-0009",
+      "path": "learning_memory/experiences/successes/CP-LM-0009.json",
+      "outcome": "SUCCESS",
+      "status": "OBSERVED"
     }
   ],
   "relations": [],
@@ -51,6 +69,12 @@
       "status": "CONTEXTUAL_APPLICATION_OBSERVED"
     }
   ],
-  "deployments": [],
+  "deployments": [
+    {
+      "id": "CP-LD-0001",
+      "path": "learning_memory/deployments/CP-LD-0001.json",
+      "status": "OBSERVED"
+    }
+  ],
   "notes": "Three seed observations; no retrospective claim of complete deployment coverage."
 }
