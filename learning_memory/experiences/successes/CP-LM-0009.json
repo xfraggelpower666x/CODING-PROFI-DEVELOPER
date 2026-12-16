@@ -1,0 +1,42 @@
+{
+  "schema": "coding-profi.learning-experience.v1",
+  "id": "CP-LM-0009",
+  "outcome": "SUCCESS",
+  "scope": "own private release delivery",
+  "basis": "bff8da806d8b56b97573bba8385923ac7bde39f762a4b7a32b80d150274efa0e",
+  "observation": "Private version 0.92.1 was updated via a 60-file overlay; direct host inventory returned 291 files, 140 skills, both manifest versions and retained app path. Fresh version readback confirms 0.92.1.",
+  "evidence": {
+    "revision": "bff8da806d8b56b97573bba8385923ac7bde39f762a4b7a32b80d150274efa0e",
+    "path": "native-system/RELEASE_RECEIPT_0921.json",
+    "kind": "historical delivery observations and current release readback distinguished"
+  },
+  "method": "Source-first assembly, original backup, preserve host configuration, expected-release lease, direct post-update reads.",
+  "learning": "A guarded additive archive overlay can deliver an authorized release without replacing the canonical source or promoting production CURRENT.",
+  "validity": [
+    "Exact release scope",
+    "verified backup and archive",
+    "lease accepted",
+    "direct post-update inventory"
+  ],
+  "counterevidence": "Independent host behavior and full remote byte parity remain open. No universal guarantee for other plugins.",
+  "transfer": "CANDIDATE",
+  "status": "OBSERVED",
+  "understanding_delta": {
+    "kind": "ERWEITERT",
+    "prior_refs": [
+      "CP-LM-0005",
+      "CP-LM-0006"
+    ],
+    "observation": "Private version 0.92.1 was updated via a 60-file overlay; direct host inventory returned 291 files, 140 skills, both manifest versions and retained app path. Fresh version readback confirms 0.92.1.",
+    "validity": [
+      "Exact release scope",
+      "verified backup and archive",
+      "lease accepted",
+      "direct post-update inventory"
+    ],
+    "counterevidence": "Independent host behavior and full remote byte parity remain open. No universal guarantee for other plugins.",
+    "affected_decisions": [
+      "Source-first assembly, original backup, preserve host configuration, expected-release lease, direct post-update reads."
+    ]
+  }
+}

@@ -11,9 +11,9 @@
   "plugin": {
     "id": "plugins_6af753996b5c81918daadc40df266ce7",
     "name": "sceeri-intelligence",
-    "installed_release": "pluginrel_6b1b223655148191b46d4c74bc328467",
-    "installed_version": "0.92.0",
-    "parity": "PARTIAL; 0.92.1 identity, meta and report candidate not published; historical mirror 0.91.1 retained",
+    "installed_release": "splugrel_6b229141fe608191aa301e792ddb1124",
+    "installed_version": "0.92.1",
+    "parity": "Private installation verified; 291 paths, 140 skills; complete remote byte parity and independent host acceptance OPEN; historical mirror retained",
     "source_mirror": {
       "path": "plugin_source/",
       "receipt": "native-system/PLUGIN_SOURCE_RECEIPT.json",
@@ -24,7 +24,8 @@
       "active_skill_discovery": false
     },
     "lifecycle": "Every approved plugin-relevant evolution requires guarded original release update, readback, own mirror and parity; HOLD blocks publication",
-    "display_name": "666 CODING PROFI AGENT"
+    "display_name": "666 CODING PROFI AGENT",
+    "release_receipt": "native-system/RELEASE_RECEIPT_0921.json"
   },
   "triggers": [
     {
@@ -144,7 +145,7 @@
     "publication": "HOLD"
   },
   "universal_governance_intelligence": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "decision": "ADAPT existing meta skill; COMPOSE existing native capabilities; no separate skill",
     "source": "skills/sceeri-adaptive-meta-skill-creator/references/AGENTS.md",
     "application": "skills/sceeri-adaptive-meta-skill-creator/references/governance-application.md",
@@ -152,11 +153,29 @@
     "routing": "references/nlp-koordination.md",
     "base": "2675e4e43d5409496da115fb16799ecf95a058d2ed93ddcc60e044208ce88d76",
     "backup": "backup/coding-profi-pre-universal-governance-20261215",
-    "chapters": 23,
-    "cases": "UG01-UG12 specified; independent host OPEN",
+    "chapters": 35,
+    "cases": "UG01–UG20 specified; independent host OPEN",
     "learning_record": "learning_memory/experiences/partial/CP-LM-0004.json",
     "production": "HOLD",
     "current": "unchanged",
-    "publication": "HOLD"
+    "publication": "HOLD",
+    "previous_version": "1.0.0",
+    "originals": [
+      "skills/sceeri-adaptive-meta-skill-creator/references/AGENTS-1.0.0-original.md",
+      "skills/sceeri-adaptive-meta-skill-creator/references/AGENTS-1.1.0-original.md"
+    ],
+    "integrity": "candidate-integrity-0921-source-r02-20261216.json"
+  },
+  "mi06": {
+    "decision": "COMPOSE existing native template, semantic preservation and delivery capabilities; no new skill or runtime",
+    "status": "PARTIAL_PRIMARY_REFERENCE_UNAVAILABLE",
+    "sources": [
+      "skills/sceeri-intelligent-ui-template/SKILL.md",
+      "references/chat-arbeitsvorlagen.md",
+      "references/code-delivery.md",
+      "skills/sceeri-facetten-entwurf/SKILL.md"
+    ],
+    "gap": "General cross-reference abstraction and target-context transfer warrant explicit composition only if primary reference comparison confirms a material gap.",
+    "next": "Obtain original template source; do not claim exhaustive source audit or behavioral improvement."
   }
 }

@@ -6,12 +6,12 @@
   "production": "HOLD",
   "base_before_evolution": "00795e19ed064143eed5d44a1df602b68a61b1be1af88cfcc3414381f30bca64",
   "production_head": "6de4049eb26135116893b18b6db24016f9f0c1c46e43d0717e20f4c9622e4655",
-  "plugin_release": "pluginrel_6b1b223655148191b46d4c74bc328467",
+  "plugin_release": "splugrel_6b229141fe608191aa301e792ddb1124",
   "creator_synthesis": "retained",
   "own_line": "native-live-evolution",
   "project_line": null,
   "host_acceptance": "OPEN",
-  "next_open": "Complete remaining original plugin content comparison, reconcile nonprefix changes, assemble overlay, independent host acceptance and authorized release gates; CURRENT unchanged",
+  "next_open": "Independent host acceptance, full remote byte parity, historical mirror reconciliation, MI-06 primary source availability, targeted SCEVI repair; CURRENT unchanged",
   "handoff": {
     "goal": "Native live system evolution",
     "scope": "Candidate only",
@@ -193,7 +193,7 @@
     "publication": "HOLD"
   },
   "universal_governance_intelligence": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "decision": "ADAPT existing meta skill; COMPOSE existing native capabilities; no separate skill",
     "source": "skills/sceeri-adaptive-meta-skill-creator/references/AGENTS.md",
     "application": "skills/sceeri-adaptive-meta-skill-creator/references/governance-application.md",
@@ -201,13 +201,28 @@
     "routing": "references/nlp-koordination.md",
     "base": "2675e4e43d5409496da115fb16799ecf95a058d2ed93ddcc60e044208ce88d76",
     "backup": "backup/coding-profi-pre-universal-governance-20261215",
-    "chapters": 23,
+    "chapters": 35,
     "cases": "UG01-UG12 specified; independent host OPEN",
     "learning_record": "learning_memory/experiences/partial/CP-LM-0004.json",
     "production": "HOLD",
     "current": "unchanged",
     "publication": "HOLD",
     "observation": "Existing meta/NLP/self-correction contracts cover core capability; explicit versioned Creator reference and review application are the scoped delta. No new runtime or skill.",
-    "acceptance": "source and structural verification required before candidate ref update; independent host acceptance remains OPEN"
+    "acceptance": "Source integration verified; independent host OPEN",
+    "previous_version": "1.0.0",
+    "integrity": "candidate-integrity-0921-source-r02-20261216.json"
+  },
+  "release_receipt": "native-system/RELEASE_RECEIPT_0921.json",
+  "mi06": {
+    "decision": "COMPOSE existing native template, semantic preservation and delivery capabilities; no new skill or runtime",
+    "status": "PARTIAL_PRIMARY_REFERENCE_UNAVAILABLE",
+    "sources": [
+      "skills/sceeri-intelligent-ui-template/SKILL.md",
+      "references/chat-arbeitsvorlagen.md",
+      "references/code-delivery.md",
+      "skills/sceeri-facetten-entwurf/SKILL.md"
+    ],
+    "gap": "General cross-reference abstraction and target-context transfer warrant explicit composition only if primary reference comparison confirms a material gap.",
+    "next": "Obtain original template source; do not claim exhaustive source audit or behavioral improvement."
   }
 }

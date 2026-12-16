@@ -1,0 +1,16 @@
+{
+  "schema": "coding-profi.learning-deployment.v1",
+  "id": "CP-LD-0001",
+  "scope": "own private release delivery and cross-chat consolidation",
+  "basis": "bff8da806d8b56b97573bba8385923ac7bde39f762a4b7a32b80d150274efa0e",
+  "experiences": [
+    "CP-LM-0007",
+    "CP-LM-0008",
+    "CP-LM-0009"
+  ],
+  "outcome": "PARTIAL",
+  "observation": "Private release installation verified; independent host behavior and full remote byte parity remain open.",
+  "evidence": "native-system/RELEASE_RECEIPT_0921.json",
+  "production": "HOLD",
+  "transfer": "CANDIDATE"
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "coding-profi.learning-experience.v1",
+  "id": "CP-LM-0007",
+  "outcome": "SUCCESS",
+  "scope": "own release differential review",
+  "basis": "bff8da806d8b56b97573bba8385923ac7bde39f762a4b7a32b80d150274efa0e",
+  "observation": "After individual text comparison batches, validated SHA-256 Git-blob comparison in the connector processed 204 remaining equal-size paths; 202 exact matches and two line-ending-only text differences were reported. All 278 shared paths were classified, including 48 earlier development differences.",
+  "evidence": {
+    "revision": "bff8da806d8b56b97573bba8385923ac7bde39f762a4b7a32b80d150274efa0e",
+    "path": "native-system/RELEASE_RECEIPT_0921.json",
+    "kind": "historical delivery observations and current release readback distinguished"
+  },
+  "method": "Compare UTF-8 bytes against pinned manifest hashes, validate hash implementation with known vector and known blob, preserve release lease, investigate mismatches directly.",
+  "learning": "Batch hash comparison can remove redundant per-file source reads without treating file size as content identity.",
+  "validity": [
+    "Pinned source manifest",
+    "same installed release",
+    "complete text readback",
+    "known hash vector"
+  ],
+  "counterevidence": "Text reader may normalize CRLF; exact archive byte parity and timing improvement are separate claims.",
+  "transfer": "CANDIDATE",
+  "status": "OBSERVED",
+  "understanding_delta": {
+    "kind": "ERWEITERT",
+    "prior_refs": [
+      "CP-LM-0005",
+      "CP-LM-0006"
+    ],
+    "observation": "After individual text comparison batches, validated SHA-256 Git-blob comparison in the connector processed 204 remaining equal-size paths; 202 exact matches and two line-ending-only text differences were reported. All 278 shared paths were classified, including 48 earlier development differences.",
+    "validity": [
+      "Pinned source manifest",
+      "same installed release",
+      "complete text readback",
+      "known hash vector"
+    ],
+    "counterevidence": "Text reader may normalize CRLF; exact archive byte parity and timing improvement are separate claims.",
+    "affected_decisions": [
+      "Compare UTF-8 bytes against pinned manifest hashes, validate hash implementation with known vector and known blob, preserve release lease, investigate mismatches directly."
+    ]
+  }
+}
