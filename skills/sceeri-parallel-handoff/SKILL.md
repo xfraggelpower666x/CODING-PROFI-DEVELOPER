@@ -30,3 +30,8 @@ Schreibbereiche isolieren; bei Git Worktrees Branch/Basis/Worktree, gemeinsam ge
 
 ## Kausal fortsetzbare Entwicklungsstränge
 Nutze den [kausalen Arbeitsfluss](../../references/metacognitive-system-engineering.md#adaptive-independent-engineering--kausaler-arbeitsfluss-0921-candidate). Ein isolierter Blocker ist keine globale Stopbedingung. Wähle aus bestehenden unabhängigen Pflichten tatsächlich ausführbare Arbeit; bei begrenztem Host auch sequenziell. Keine neue Parallelitätsbehauptung aus einem Plan. Bei Unterbrechung nur betroffene Evidenz revalidieren; gemeinsame Integrationen serialisieren.
+
+
+## Native Parallelkooperation ohne Systemverschmelzung
+
+Unterscheide parallele fachliche Rollen im gemeinsamen Chat von tatsächlich zeitgleich ausgeführten Werkzeugoperationen. Nutze [SELF/TARGET/HOST](../../references/unified-system-engineering.md#native-identity-protection-und-parallel-intelligence--creator-festlegung-2026-12-16). Bei situativer Fachkonsultation genügen auftragsrelevante bestätigte Daten; keine automatische Fremdrehydration oder erzwungene eigene Vollinventur. Handoffs tragen Herkunft, Ziel, Scope, Revision und Freigabe. Konflikte lokal isolieren; fremde Current-, State- und Memory-Autorität erhalten.
