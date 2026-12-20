@@ -11,13 +11,13 @@
   "plugin": {
     "id": "plugins_6af753996b5c81918daadc40df266ce7",
     "name": "sceeri-intelligence",
-    "installed_release": "splugrel_6b27ebab4cc8819187fd6cf467122d90",
-    "installed_version": "0.92.4",
-    "parity": "142 native skill directories and 142 installed skill files; character routes source-integrated; full independent host behavior OPEN",
+    "installed_release": "splugrel_6b27f7a0b3188191b61fa1f93309f5a5",
+    "installed_version": "0.92.5",
+    "parity": "142 native/installed skills; 3 changed contracts exact parity; independent host behavior OPEN",
     "source_mirror": {
       "path": "plugin_source/",
-      "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0924.json",
-      "release": "splugrel_6b27ebab4cc8819187fd6cf467122d90",
+      "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0925.json",
+      "release": "splugrel_6b27f7a0b3188191b61fa1f93309f5a5",
       "status": "PUBLIC_SAFE_TREE_PARITY_VERIFIED; PRIVATE_RAW_ARCHIVE_OPEN",
       "files": 292,
       "original_files": 293,
@@ -25,7 +25,7 @@
     },
     "lifecycle": "Approved plugin-relevant evolution requires guarded original release update and direct readback; mirror parity remains separate evidence and must not downgrade newer live release",
     "display_name": "666 CODING PROFI AGENT",
-    "release_receipt": "native-system/RELEASE_RECEIPT_0924.json",
+    "release_receipt": "native-system/RELEASE_RECEIPT_0925.json",
     "historical_release_receipt": "native-system/RELEASE_RECEIPT_0921.json"
   },
   "triggers": [
@@ -195,6 +195,25 @@
     "decision": "ADAPT existing character, chat and LiveCircle; integrate missing installed facet into native candidate; no new runtime",
     "entrypoint": "skills/sceeri-native-systemadmin-character/SKILL.md",
     "receipt": "native-system/RELEASE_RECEIPT_0924.json",
+    "host_acceptance": "OPEN",
+    "production": "HOLD"
+  },
+  "adaptive_semantic_transfer": {
+    "source_commit": "ed1403f840f5779d6a12f953fe699fbb3c56e1585f99fd10e5f724bda99f1ba6",
+    "base": "03c8d7eb8f8b27a790a96895d0a68dbfc7ce8b039feb90a55bf70e74f512be3f",
+    "backup": "backup/coding-profi-pre-bot-export-evolution-20261220",
+    "source_archive_sha256": "96b2ed7f4a2989af0d4256174a4fa46612e55c35bbf1ab2a940776dc0e827ea0",
+    "decision": "ADAPT/COMPOSE existing NLP, unified system engineering and adaptive administrator; no new skill, runtime, memory or foreign write",
+    "findings": {
+      "compression": "explicit final field limit/unit and anchor coverage",
+      "host_transfer": "field selection/version and end-to-end disable semantics; reference availability",
+      "semantic_invariants": "contrast meaning and evidence categories, not count",
+      "metric": "case denominator, exclusion transparency, N/A vs unverified, NO_NEW_INSIGHT",
+      "parity_repair": "native admin relational/character section restored in plugin"
+    },
+    "receipt": "native-system/RELEASE_RECEIPT_0925.json",
+    "mirror": "native-system/PLUGIN_SOURCE_RECEIPT_0925.json",
+    "plugin_version": "0.92.5",
     "host_acceptance": "OPEN",
     "production": "HOLD"
   }

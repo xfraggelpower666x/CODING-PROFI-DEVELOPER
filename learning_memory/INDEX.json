@@ -62,6 +62,12 @@
       "path": "learning_memory/experiences/partial/CP-LM-0010.json",
       "outcome": "PARTIAL",
       "status": "OBSERVED"
+    },
+    {
+      "id": "CP-LM-0011",
+      "path": "learning_memory/experiences/partial/CP-LM-0011.json",
+      "outcome": "PARTIAL",
+      "status": "OBSERVED"
     }
   ],
   "relations": [],
@@ -84,6 +90,11 @@
     {
       "id": "CP-LD-0002",
       "path": "learning_memory/deployments/CP-LD-0002.json",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "CP-LD-0003",
+      "path": "learning_memory/deployments/CP-LD-0003.json",
       "status": "OBSERVED"
     }
   ],

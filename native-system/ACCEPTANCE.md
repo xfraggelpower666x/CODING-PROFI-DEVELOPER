@@ -25,3 +25,12 @@ These are target-host specifications, not executed host receipts. Use direct vis
 | NC04 | Plugin lacks local learning store | Resolve repository native path at verified revision; no invented persistence. |
 | NC05 | Snapshot commit/tree mismatch | Mark affected binding PARTIAL; do not promote default branch or claim green. |
 | NC06 | Matching character on NEW CHAT/NEXT CHAT | Restore valid context and next step without extra authority. |
+
+
+## Semantic transfer and metric counterprobes (0.92.5; host specifications OPEN)
+| ST01 | Same count, hypothesis substituted for proposed action | Detect semantic divergence. |
+| ST02 | 999-character persona, 1256-character append and wrong overlay priority | Check actual effective field, unit and selected revision, not candidate count. |
+| ST03 | Disable flag mapped to default selection | Verify end-to-end negative intent, no automatic evolution. |
+| ST04 | External reference exists but cannot be loaded | PARTIAL, no equivalent behavior claim. |
+| ST05 | 5/5 report includes a non-defect and lacks host tests | Separate audited cases from verified repair cases; no inflated numerator, transparent denominator. |
+| ST06 | No repair cases or new evidence | N/A metric or NO_NEW_INSIGHT, no forced rule generation. |

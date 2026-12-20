@@ -6,12 +6,12 @@
   "production": "HOLD",
   "base_before_evolution": "00795e19ed064143eed5d44a1df602b68a61b1be1af88cfcc3414381f30bca64",
   "production_head": "6de4049eb26135116893b18b6db24016f9f0c1c46e43d0717e20f4c9622e4655",
-  "plugin_release": "splugrel_6b27ebab4cc8819187fd6cf467122d90",
+  "plugin_release": "splugrel_6b27f7a0b3188191b61fa1f93309f5a5",
   "creator_synthesis": "retained",
   "own_line": "native-live-evolution",
   "project_line": null,
   "host_acceptance": "PARTIAL",
-  "next_open": "Independent 0.92.4 host behavior; default-branch bootstrap discovery still stale under Production HOLD; private raw archive; MI-06 and targeted SCEVI repair",
+  "next_open": "Independent 0.92.5 host behavior (including transfer/invariant/metric cases), default bootstrap 0.92.0 under HOLD, existing open source/host cases",
   "handoff": {
     "goal": "Native live system evolution",
     "scope": "Candidate only",
@@ -22,19 +22,20 @@
       "CG/CS/WB behavioral acceptance",
       "remaining Uncle Bob source audit",
       "private .app.json exact backup and raw archive byte verification",
-      "0.92.4 independent host behavioral cases; default-branch bootstrap remains 0.92.0 under HOLD"
+      "0.92.4 independent host behavioral cases; default-branch bootstrap remains 0.92.0 under HOLD",
+      "0.92.5 independent constrained-host/metric acceptance"
     ]
   },
   "cost_policy": "ZERO-ZERO-ZERO",
   "plugin_source": {
-    "release": "splugrel_6b27ebab4cc8819187fd6cf467122d90",
+    "release": "splugrel_6b27f7a0b3188191b61fa1f93309f5a5",
     "status": "PUBLIC_SAFE_TREE_PARITY_VERIFIED; PRIVATE_RAW_ARCHIVE_OPEN",
     "mirror_files": 292,
     "original_files": 293,
     "excluded": [
       ".app.json"
     ],
-    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0924.json"
+    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0925.json"
   },
   "adaptive_causal_continuity": {
     "base": "18d9838c57ce92c536b134faa6f4f56400deb05e5924297d74c8747443d7e346",
@@ -212,7 +213,7 @@
     "previous_version": "1.0.0",
     "integrity": "candidate-integrity-0921-source-r02-20261216.json"
   },
-  "release_receipt": "native-system/RELEASE_RECEIPT_0924.json",
+  "release_receipt": "native-system/RELEASE_RECEIPT_0925.json",
   "mi06": {
     "decision": "COMPOSE existing native template, semantic preservation and delivery capabilities; no new skill or runtime",
     "status": "PARTIAL_PRIMARY_REFERENCE_UNAVAILABLE",
@@ -266,6 +267,25 @@
     "mirror": "native-system/PLUGIN_SOURCE_RECEIPT_0924.json",
     "character": "SYSTEMADMIN_ENGINEERING_COMPANION",
     "host_behavioral_acceptance": "OPEN",
+    "production": "HOLD"
+  },
+  "adaptive_semantic_transfer": {
+    "source_commit": "ed1403f840f5779d6a12f953fe699fbb3c56e1585f99fd10e5f724bda99f1ba6",
+    "base": "03c8d7eb8f8b27a790a96895d0a68dbfc7ce8b039feb90a55bf70e74f512be3f",
+    "backup": "backup/coding-profi-pre-bot-export-evolution-20261220",
+    "source_archive_sha256": "96b2ed7f4a2989af0d4256174a4fa46612e55c35bbf1ab2a940776dc0e827ea0",
+    "decision": "ADAPT/COMPOSE existing NLP, unified system engineering and adaptive administrator; no new skill, runtime, memory or foreign write",
+    "findings": {
+      "compression": "explicit final field limit/unit and anchor coverage",
+      "host_transfer": "field selection/version and end-to-end disable semantics; reference availability",
+      "semantic_invariants": "contrast meaning and evidence categories, not count",
+      "metric": "case denominator, exclusion transparency, N/A vs unverified, NO_NEW_INSIGHT",
+      "parity_repair": "native admin relational/character section restored in plugin"
+    },
+    "receipt": "native-system/RELEASE_RECEIPT_0925.json",
+    "mirror": "native-system/PLUGIN_SOURCE_RECEIPT_0925.json",
+    "plugin_version": "0.92.5",
+    "host_acceptance": "OPEN",
     "production": "HOLD"
   }
 }

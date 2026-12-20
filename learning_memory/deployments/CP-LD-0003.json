@@ -1,0 +1,14 @@
+{
+  "schema": "coding-profi.learning-deployment.v1",
+  "id": "CP-LD-0003",
+  "scope": "own semantic transfer evolution",
+  "basis": "03c8d7eb8f8b27a790a96895d0a68dbfc7ce8b039feb90a55bf70e74f512be3f",
+  "experiences": [
+    "CP-LM-0011"
+  ],
+  "outcome": "PARTIAL",
+  "observation": "Three native contracts and private release 0.92.5 verified statically; independent host acceptance remains open.",
+  "evidence": "native-system/RELEASE_RECEIPT_0925.json",
+  "production": "HOLD",
+  "transfer": "CANDIDATE"
+}

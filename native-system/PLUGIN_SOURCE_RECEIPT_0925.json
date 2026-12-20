@@ -1,0 +1,1770 @@
+{
+  "schema": "coding-profi-plugin-source-receipt-v1",
+  "version": "0.92.5",
+  "source": "Authorized private release direct post-update paginated inventory and UTF-8 reads",
+  "mirror_tree": "5fb1536ac42e6b2c852ea5fde43c24e5a8801f89779ef6ce7cc05c95b4f8af16",
+  "mirror_files": 292,
+  "release_files": 293,
+  "skills": 142,
+  "excluded": [
+    ".app.json"
+  ],
+  "status": "PUBLIC_SAFE_TREE_PARITY_VERIFIED; PRIVATE_RAW_ARCHIVE_OPEN",
+  "method": "290 direct UTF-8 text files, two CRLF BAT texts reconstructed and confirmed against prior mirror SHA256 and post-update size; generated compatibility manifest semantically equivalent; all 292 Git blobs match the tree; raw remote archive remains open",
+  "historical_receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0924.json",
+  "files": [
+    {
+      "path": "plugin_source/.codex-plugin/plugin.json",
+      "bytes": 2603,
+      "git_blob_id": "954da51f360f277571fcfe7b23d36eddaef0996f59e2be8fc3c33fcd9f7ba1e3",
+      "sha256": "5968f98e6b623bb66538cbf040ba66ece3fdf2344d66658f46c576086f6d2c00"
+    },
+    {
+      "path": "plugin_source/CHANGELOG.md",
+      "bytes": 20022,
+      "git_blob_id": "057058d43ab1791678ef4281859f41bb3704ccd19e3b0c1134d4ca9c09515c45",
+      "sha256": "585558970db0aa6cd490c740e565c0bf61c00d78ed42c5aa12abfb9d14ccef1a"
+    },
+    {
+      "path": "plugin_source/manifest.json",
+      "bytes": 56907,
+      "git_blob_id": "90480003446272c175c2e0c6a263da85159df85349aa8af2be0bbf7fbb8be6ab",
+      "sha256": "ba37bf4dfb48d4696352fefd06feb3df7df2d32db355e376c8d88ea640d9f309"
+    },
+    {
+      "path": "plugin_source/plugin.json",
+      "bytes": 2724,
+      "git_blob_id": "ea6f78e365c194a784c0c89f9a3b4be67dd3bac559c4f870a08a4e48c818b794",
+      "sha256": "0c4b5e7f962cd6a1e3346cab02b1b8a6b81db3d27486c5e0514c0c84bdb1ef67"
+    },
+    {
+      "path": "plugin_source/README.md",
+      "bytes": 9247,
+      "git_blob_id": "3ce85832f98a2c28219fc55fe18200b2bba6749f70f18b0967b6d916a36b5d86",
+      "sha256": "5125572aa869dd48d5e5410d7ca2b90e23ebcfba41b57dc9e801368706188fa2"
+    },
+    {
+      "path": "plugin_source/references/adaptive-cognitive-system-engineering.md",
+      "bytes": 21682,
+      "git_blob_id": "034ab109f5666551e77efe2c9d5907ac08dd61fabf5750490d7f7a333c44b1cb",
+      "sha256": "e01b6f5f32888cacf3c3447acdf73466cbc54e76c714a25879a116078f02afa7"
+    },
+    {
+      "path": "plugin_source/references/adaptive-meta-intelligence-acceptance-0921.md",
+      "bytes": 3425,
+      "git_blob_id": "15220e7e24c673472f2e49b36495d17afdd0debb82fe7b074ee59517bbdbb34a",
+      "sha256": "c2aa6f7e3433059b47b2247a10c7bea8aee23e2d8a51d41f9e30f3457cbd265d"
+    },
+    {
+      "path": "plugin_source/references/adaptive-report-intelligence-acceptance-0921.md",
+      "bytes": 2713,
+      "git_blob_id": "0ef71c89ccc13a9c02cc7bfea79c83fe9517dd147754c1b6a292e27eccdfcc9d",
+      "sha256": "e8cb2aeeeaaab86ec36bdc87359f167ec7d35900e2dcfebe5e8bbca416f3ee0c"
+    },
+    {
+      "path": "plugin_source/references/adaptive-source-audit-089.md",
+      "bytes": 3776,
+      "git_blob_id": "dfc45934a39c8e0ca7a9d7c31297fdb096e944f2e38e5159790488dde8d0d383",
+      "sha256": "6681e199e4917a95812a5752b87fe035cd9792f38f6660c6967232a3ab03acea"
+    },
+    {
+      "path": "plugin_source/references/agentenlauf-abnahme.md",
+      "bytes": 11963,
+      "git_blob_id": "e252116591e04a5aebc26bd9d2bda3758326501e1eb93f91dbf767adafd0586a",
+      "sha256": "c27c0a9157eb0f879e36eb3fa277269b64dfe6e37df8fb39cc600ef83b3ba737"
+    },
+    {
+      "path": "plugin_source/references/agentenlauf-quellmatrix.md",
+      "bytes": 11790,
+      "git_blob_id": "079e1b222ee74a382787196e430487ef101ddde67a547e0f545800425a14b6ee",
+      "sha256": "b38cbd7445cd73947298e4c824bde73921cc2e2dcbe8bd112d81cc50a989c5cc"
+    },
+    {
+      "path": "plugin_source/references/architekturaudit-074.md",
+      "bytes": 1793,
+      "git_blob_id": "b48a178832905eec9a82100b5a231a70a7ac13e41189c07fb4cbf4fd5cdc339f",
+      "sha256": "c68b7749e0e75dd9ea37de6033426768ec659885596947e4f38558c495161d16"
+    },
+    {
+      "path": "plugin_source/references/build-control.md",
+      "bytes": 14639,
+      "git_blob_id": "ea1a230add308f1397040b9fcbdba2f16793f2da9cf867d5f1b4b57a1c8cd2cc",
+      "sha256": "4941ca080047884185a1b9b0013017c06a95ec3a538ffd1bb954b6b14a95860b"
+    },
+    {
+      "path": "plugin_source/references/character-memory-multicircle.md",
+      "bytes": 4343,
+      "git_blob_id": "4022b3ece0c4e37ff5262320bad8cf769e04dce54e6c36a1d1c6f4f918d4f226",
+      "sha256": "41ee4164d4abfaef322f5fbff8cb31683cab8b0e1b3aee068fc5dad58a4301f7"
+    },
+    {
+      "path": "plugin_source/references/chat-abnahme.md",
+      "bytes": 19862,
+      "git_blob_id": "e55516be46df10cd65c0ccd1826e41bc717d176c26de7e69398c2a37c04b530e",
+      "sha256": "12174352d6e32c5c5c9a3ccfb0eb689e1bdc98868b337b9b46b7ae63851be8b6"
+    },
+    {
+      "path": "plugin_source/references/chat-arbeitsvorlagen.md",
+      "bytes": 1849,
+      "git_blob_id": "81bb767e655d0787c5f208fb1c6b4af717555b8612fe06adb703ccd2981c5bed",
+      "sha256": "d854f1874481bc669718b27e6d8d2936e869e56a4caf97144f8a8d63fa676d2f"
+    },
+    {
+      "path": "plugin_source/references/chat-betriebsmodell.md",
+      "bytes": 6887,
+      "git_blob_id": "e7dad2820c9ab5805fdcc88ad2c9e9f15f57ebabddad3576479607074470573a",
+      "sha256": "8aa1edcd72435a210611a47ac7caf6a204838d3f4150ddb31153a35bc07dce31"
+    },
+    {
+      "path": "plugin_source/references/chat-framework-evidence.md",
+      "bytes": 23748,
+      "git_blob_id": "afdaffdbbd2f548ff6d457080d6fb60544a8f940a889c38dc7a8217a15af6d48",
+      "sha256": "b619412a808b5f0967315c6d49290cb0ea7340c79dcfbb3b971d502a252dcd90"
+    },
+    {
+      "path": "plugin_source/references/chat-kompatibilitaetsaudit.md",
+      "bytes": 1329,
+      "git_blob_id": "c4f202109538ad0dc636f3093e42db8ee0951a338ea5108f8efd0dbb440c7ec9",
+      "sha256": "598489d97e9d4b56e5f808c0351a7649a672e4735df4630539b8a0b42d36910e"
+    },
+    {
+      "path": "plugin_source/references/chat-navigation.md",
+      "bytes": 9007,
+      "git_blob_id": "e568078ef635b3bfd8dbcf50be906fcc8e375cb2ad5c425a5da436308b52a5aa",
+      "sha256": "24b327b3f35c9e866075b8c0e4d1a471177108cee7f2dee013838d7091f87be8"
+    },
+    {
+      "path": "plugin_source/references/checkpoint.md",
+      "bytes": 11833,
+      "git_blob_id": "7f0ec8fd90d52f2c75283ca3649f1553dfd065bb6bf3dd3246368abca9a64042",
+      "sha256": "b9879bfbe1c64cbfd53ceebb916ba21a5255bbc54149902694b22b8cad13e9a9"
+    },
+    {
+      "path": "plugin_source/references/code-delivery.md",
+      "bytes": 8724,
+      "git_blob_id": "c5d5b6f7fc79152e6e158dc876ee91d150b1514d5f31db4f9b39869c53a56925",
+      "sha256": "68e95b8e384030d96ff47c322291db5868cfb273dc4f0be2fb1f0d81d575a576"
+    },
+    {
+      "path": "plugin_source/references/code-review-control-center.md",
+      "bytes": 8297,
+      "git_blob_id": "437cc7a6052e88f70e903132a494c1129d6a16655768c7582e80f9c979e214a9",
+      "sha256": "eb78f4655313f072e01107838dcb0887983b7afdd88ad07a628aa192bf777da1"
+    },
+    {
+      "path": "plugin_source/references/coding-external-capabilities-r02.md",
+      "bytes": 2408,
+      "git_blob_id": "74fdcef9b048f7e907829a2764e4f513f0313f32343d364a57262a53825db451",
+      "sha256": "afe483da7e1f450b933ffce8e14cd1c9226dcc716607aad0c33e450583f3b625"
+    },
+    {
+      "path": "plugin_source/references/coding-multisystem-capability-gate.md",
+      "bytes": 3309,
+      "git_blob_id": "cf4b99765804950c8f2af20af4ba1198443ce216b39358eb53cdeb9c88ce726f",
+      "sha256": "e231b342ac3514d0f6e68524c6043272deca8feab00393b75ef957228c5d3b4e"
+    },
+    {
+      "path": "plugin_source/references/coding-operations-center.md",
+      "bytes": 6540,
+      "git_blob_id": "96b3f7c43fbf8e9f2dc39f5b11e545da6be6c6466ae848e41f07513c057685da",
+      "sha256": "33651b4423add96d7a2c707bddaa4f3852cbd8aa31b235f784e2cae1c47a362d"
+    },
+    {
+      "path": "plugin_source/references/coding-peer-sources.md",
+      "bytes": 7813,
+      "git_blob_id": "70c83fcab49965ee4931aa591bac10b6f46b80f2ff3dceb6b34f91e52036580b",
+      "sha256": "360c91aa26ecd00c863e6ad08e412be8305c1bcd5109aa561a58e0a701ee0463"
+    },
+    {
+      "path": "plugin_source/references/coding-profi-development.md",
+      "bytes": 9796,
+      "git_blob_id": "8e1485e40a8a7c358a53ac4f8ebfff1d334a6c7b4d333717b569ba5231919b31",
+      "sha256": "bda78796531eb771cd9a348fe8ae414abc6fe11590fa41fc1cd7af7f3e33b7d9"
+    },
+    {
+      "path": "plugin_source/references/coding-profi-live-backup.md",
+      "bytes": 7402,
+      "git_blob_id": "16b843cd2ce78c0abe73df5cd71e732661fc5147bc8811195dd7d4747040076f",
+      "sha256": "953098c42d754e9e8e4dcf54d9944a52053df9033cb3d0e03098868a38f81c4e"
+    },
+    {
+      "path": "plugin_source/references/coding-profi-livecircle.md",
+      "bytes": 13762,
+      "git_blob_id": "fc70bcf096cc5206ef552d5c8b74e040a83c7acd81ee0b3cd48183d004407754",
+      "sha256": "ed337d1cda9ca6d98a38f422eebcee3bd7253d2907ef1788e03960de37ddf3ea"
+    },
+    {
+      "path": "plugin_source/references/coding-profi-zusammenspiel.md",
+      "bytes": 16728,
+      "git_blob_id": "705693fc5b32d4ecfd86a81b816b328d5fc2596c1b4f7789aad1beee706ad7c6",
+      "sha256": "4db4a9f44551a21ec26ace494dabe878cd54c0a6ef66435ca49d93c41f1d2fc7"
+    },
+    {
+      "path": "plugin_source/references/coding-workflows.md",
+      "bytes": 9557,
+      "git_blob_id": "b4a19a12a966b8e13a08a85fbd07c5cc876f9f60880951a185a33e7e892223f3",
+      "sha256": "57345614c4958f76f9a2bcf61ad4c7e2304a49b108fae988178c2f41464f8fda"
+    },
+    {
+      "path": "plugin_source/references/community-skills-livecircle-audit.md",
+      "bytes": 5967,
+      "git_blob_id": "f6c5a11fe71e2572fa2ebf72a7b221e699a3d1bdef4614856290ba920b64dd79",
+      "sha256": "6081834c658fbfc52bf7b7366a2d0420638ac71d0379cfd76d444130ce031ea7"
+    },
+    {
+      "path": "plugin_source/references/engineering-entscheidungshierarchie.md",
+      "bytes": 7385,
+      "git_blob_id": "32df61a39b2aa35620432a84dc45a744f96c25eca75e9ac224ec07103120aa20",
+      "sha256": "8166ab95e5ed22441912766ca869d6693e253a08eaed052d971b7dc0f6698850"
+    },
+    {
+      "path": "plugin_source/references/engineering-zyklus.md",
+      "bytes": 12393,
+      "git_blob_id": "dd675ba761861fe2df2631f8b23c2075cae7bc5b9dd4232f2d46dd5b586ad475",
+      "sha256": "8a29be7efd9aa6a73ca3287343396ff9099aed5a3b20e1948baea53b5e9d89a1"
+    },
+    {
+      "path": "plugin_source/references/facetten.md",
+      "bytes": 3365,
+      "git_blob_id": "90540683a09fd42db79177f2b07580261926ad4dbd2b54fed3c05ebee1008187",
+      "sha256": "e5d25b6133b2c94a0549982f8753617764752d541a15af5d8fba1d3d7a5cc0fa"
+    },
+    {
+      "path": "plugin_source/references/facettenindex.md",
+      "bytes": 27096,
+      "git_blob_id": "4738e116c1895246ca7887e5118d1e5a25433034e2b878bff830b41ac6ee2ca1",
+      "sha256": "fd127f671c83e561accc035df72a7777a3747beced7a4ca262d586ad4d79cdf5"
+    },
+    {
+      "path": "plugin_source/references/freeze-v029.md",
+      "bytes": 1211,
+      "git_blob_id": "909b5326b4697c96bf0de9408bb5a9ecba0e9e894ea943f28d7c4a11c6ffc0c5",
+      "sha256": "208cf8d85663c945bf06c269ed5f597b47f4ee14d23a1baae54997b6419ce7cc"
+    },
+    {
+      "path": "plugin_source/references/github-arbeitsablauf.md",
+      "bytes": 5647,
+      "git_blob_id": "50589c205ed9f4a2f607fa52704aa03da166faa16827f528c2d08ba519a2de97",
+      "sha256": "716ffd09035abace100683b1ce263e48080d2098de483984e9d1d2da87171239"
+    },
+    {
+      "path": "plugin_source/references/herkunft.md",
+      "bytes": 9632,
+      "git_blob_id": "26ae6471831a327a69f5fc1edf335a415d32fe22ace371dd703b99bae36e1edb",
+      "sha256": "6c94c33688c3e0b0e9ba6374a846682d805ba77ddd958cafc3d7c03eb34a225b"
+    },
+    {
+      "path": "plugin_source/references/integration-v035.md",
+      "bytes": 3412,
+      "git_blob_id": "c3aab8fc7d8074c619b5e794f5ea5ef0804221b55150c0a66f5be6b51b59b720",
+      "sha256": "0748dbfd25fc66ba2d40d9271dbd88a1466abdbcf2353010b0e00d1a075ab430"
+    },
+    {
+      "path": "plugin_source/references/integrationsaudit-073.md",
+      "bytes": 1681,
+      "git_blob_id": "126d4ba7f9868e8820096f2937e3627a1edf80e86651ee6caa05df6b052eaa5a",
+      "sha256": "6cb91435f99e0372e752863162cdb274c027757cebec37b2f21522b297406233"
+    },
+    {
+      "path": "plugin_source/references/metacognitive-source-audit-090.md",
+      "bytes": 6018,
+      "git_blob_id": "5488eeedddbb3b8e70669e806b38df6fbb54eb49dd18146be58002dda7a1dfd3",
+      "sha256": "46a0e64afe565a9b48a71f52de0cf60b87a65767a9c4cd6bccf9d61c7f8f1f97"
+    },
+    {
+      "path": "plugin_source/references/metacognitive-system-engineering.md",
+      "bytes": 32533,
+      "git_blob_id": "d8c4e2ff03aca64622d01c4e3dcf6d2281b6d411bc0e65a3c9424f50838d216c",
+      "sha256": "0234a056fb54d1f824f3cadee9e80301ca6541174115f3fc80129b713591fecc"
+    },
+    {
+      "path": "plugin_source/references/nlp-integrationspruefung.md",
+      "bytes": 4434,
+      "git_blob_id": "9b2119d5629de0ee673233b4b173daca0ec5184f675179dbe4e43e8518e26074",
+      "sha256": "1263ffb9efeeca8fb273db3caa949075fc28ca2db1990c490961a43dae14537a"
+    },
+    {
+      "path": "plugin_source/references/nlp-koordination.md",
+      "bytes": 18573,
+      "git_blob_id": "005f23f3234e42e3e34aa97eb4603cfc65413c56a628d96396d977cca254185e",
+      "sha256": "1461069c0829aa2ad36a12effb7da7dea3f7857a9e8d3f00d504265551661468"
+    },
+    {
+      "path": "plugin_source/references/parser-und-repair.md",
+      "bytes": 2407,
+      "git_blob_id": "4357ad38d5e0c0228f51a39fce8611b7d416dad7845cbc773998152d030803a2",
+      "sha256": "f112bd35c0de13662e766c831c5b6ed8dd7fec5ce19b040058ef0efa119f6e58"
+    },
+    {
+      "path": "plugin_source/references/produktplanung-und-engineering-handoff.md",
+      "bytes": 6947,
+      "git_blob_id": "61bedff880523510801d005648565226157a0c0c7910b6ef2426bc9ccf3acee9",
+      "sha256": "86c6300d22382ce92039d0d140485695a4afd60a77edf78d560d56bd7d673dc6"
+    },
+    {
+      "path": "plugin_source/references/projektkarten-vorlage.json",
+      "bytes": 2068,
+      "git_blob_id": "6d75f666b3a1fe725be599161e7c60edd69b2697db28083668ec091ad2dfa0f5",
+      "sha256": "ee5b310414e1e23e6ae41d3951c220ce9ee606a20481afaf38e13003b0ecc193"
+    },
+    {
+      "path": "plugin_source/references/projektkarten.md",
+      "bytes": 1702,
+      "git_blob_id": "89ca4ee7a5d6b3f3112aef1e077254cb6ffa09321a5036df469a4cb0f9d6b4db",
+      "sha256": "1377873a83b223fa2771c791ddee200d010e3d76d66d7a58ee20c42c85dc65fb"
+    },
+    {
+      "path": "plugin_source/references/quellenintegration-070.md",
+      "bytes": 3280,
+      "git_blob_id": "bba10c6db0cdd32d9651901c10b5e924966969e1051f3aa1ea72497af35f3c4b",
+      "sha256": "82e59686282e243b03f5a88cfe3621f7a376b3209ac79dc9e0cd4ac5a4e02a99"
+    },
+    {
+      "path": "plugin_source/references/quellenintegration-072.md",
+      "bytes": 5468,
+      "git_blob_id": "cb25d560f6137c99a759e0173d47fcbe9126cdf31cd0386e7621dc2ebfd7630a",
+      "sha256": "a97178eea580e26e9f27772763a1cfa46d8d16a315f7f9d85050d0ad0b717290"
+    },
+    {
+      "path": "plugin_source/references/regression-evidence-092.md",
+      "bytes": 2218,
+      "git_blob_id": "63d2596952fbb13215aac86c453a689df145a77e90a48ca28880dde7f475c37c",
+      "sha256": "6f3da785170495923efda1df328396b98eb5ad5b72b7fbc8ae8d55c277ef5939"
+    },
+    {
+      "path": "plugin_source/references/scevi-evidenz-und-interaktion.md",
+      "bytes": 3004,
+      "git_blob_id": "9f3b8ba2a8ade5705ca421589864fffcadeca2218ec3139d70ff0e13a756b0c1",
+      "sha256": "bfa2d3463be80e9b98378f1eb49e977c53e4bb837a5f32745ac7c48746afcb17"
+    },
+    {
+      "path": "plugin_source/references/scevi-visual-contract.json",
+      "bytes": 2701,
+      "git_blob_id": "4dd6a6ac690859aee4c02242061db83a249b1b00d0b77e792b15ba5ffa94db39",
+      "sha256": "88130b5c2f4a2cb7e62710acc52ee05e058e7a0c81b7d2bab389c704c037948e"
+    },
+    {
+      "path": "plugin_source/references/scevi-visual-contract.md",
+      "bytes": 17434,
+      "git_blob_id": "da3f8772275eccca0864d518d1e7d03628c2abd1c6878b1518dcd6e17aad3d28",
+      "sha256": "e873793838873d37edd7d95ea620f3a8bd58a6be861e945ae74d2e4b521ecac9"
+    },
+    {
+      "path": "plugin_source/references/sprachwahl-und-build.md",
+      "bytes": 6995,
+      "git_blob_id": "8db1b2ed2add1c775a421b5fece1dcd0aa242ee879db6c5388bc4de786ea0e71",
+      "sha256": "dadf0fc6fdd829e8611ce21db777d1491cdc03eefc96c3e8ee20420d3e9ddbdd"
+    },
+    {
+      "path": "plugin_source/references/sweep-arbeitsablaeufe.md",
+      "bytes": 2621,
+      "git_blob_id": "7e88b2e989156ce72efa5278eecd6b75ae9d855ec10d00976ab6483e9021c702",
+      "sha256": "45488b066da82c51d45bf609b72a9d3c76ffea736568632685248ad36ebb28d0"
+    },
+    {
+      "path": "plugin_source/references/targeted-release-repair-acceptance-0921.md",
+      "bytes": 1576,
+      "git_blob_id": "0181512d0d315a5e998d846cd650c1962b7efc56e95d9692b3dab3c41157f74b",
+      "sha256": "0b9e25ea56ef1a9c60af4c591bb965716a1a867258bda26caea83e53fbc9eb6f"
+    },
+    {
+      "path": "plugin_source/references/uca-r02-nachweise.md",
+      "bytes": 1453,
+      "git_blob_id": "7afbed8548e44b47e126d24244ae7a5ffb3c82a204396f782fa9c74b9de49da4",
+      "sha256": "5dea654eb96913efe0cd69b6e7f0845630402ba9533418c1aa4552e4a4c8607b"
+    },
+    {
+      "path": "plugin_source/references/ui-varianten-und-asset-abnahme.md",
+      "bytes": 2805,
+      "git_blob_id": "a3afe232612862f49db0c35e0b1da457abf674f7e504f056e843fb42463b6806",
+      "sha256": "084601da72daf5d6e847cdab7a757a7486a9fa204461d3e7b966fb8be66cb6e1"
+    },
+    {
+      "path": "plugin_source/references/unified-system-engineering.md",
+      "bytes": 16401,
+      "git_blob_id": "e8eecf9a930eccaabb5566ce4faf21d2656f84c6fce647ce399aeb86e5884cf0",
+      "sha256": "11bd3de0dc0aaea2be09a9b87cad85fbb193895226aa53dd0191d0d25da89117"
+    },
+    {
+      "path": "plugin_source/references/unified-system-regression.md",
+      "bytes": 4384,
+      "git_blob_id": "1d50d5325c40001d9826a967986c66dd3d2ece913c97dfeef4fedc721119ccd8",
+      "sha256": "937a37fa2690eedfe3bacf4bdbff772a9bd4a0e0521b7d41443b5d59ff6fbdd4"
+    },
+    {
+      "path": "plugin_source/references/unified-system-source-decisions.md",
+      "bytes": 2194,
+      "git_blob_id": "46db0bf8af2aa16685f743de28aeac78a07cdb512ccde4cfc57a5e90be122e2e",
+      "sha256": "44379624bb6e6f15213f05899009ac3692840da574f0b97711072c04b315b324"
+    },
+    {
+      "path": "plugin_source/references/visual-formats.md",
+      "bytes": 2314,
+      "git_blob_id": "5f514336211ea730eee87c74e3a11b96c2c958809729ee4c21b986adb28a2e3c",
+      "sha256": "a459951cfd0a5371d497ec0d806adf1a29859c3c3b5bda2a8f23b78c5c3a4a62"
+    },
+    {
+      "path": "plugin_source/references/visuelle-audit-abnahme.md",
+      "bytes": 3794,
+      "git_blob_id": "5dd20e6c8bac9eac13e10e4e005160c474a9cd57d46d5c35162a1c6d56a1364d",
+      "sha256": "8b1cc5bf3f47b05265899e7c0540fd322cf43969677798346af8e5b82a1ce99a"
+    },
+    {
+      "path": "plugin_source/references/visuelle-quellenintegration-071.md",
+      "bytes": 2988,
+      "git_blob_id": "35345655992d58e9027b435168fc230a5e781c717d5c1a12042411082071c2ce",
+      "sha256": "c6df72f24133e6aef3a520bdefc523d3695493ad31c019835b7982ff74c9daa2"
+    },
+    {
+      "path": "plugin_source/references/vollstaendigkeitspruefung.md",
+      "bytes": 13392,
+      "git_blob_id": "763219e811cd81973c930fa54828a40485aa861c99cc67bf6b7b788045383480",
+      "sha256": "72974df9e10c7996eba4e149a243a41825bf9ca546bd57ebebfec6bdfe7dbbd4"
+    },
+    {
+      "path": "plugin_source/references/whitebox-adaptive-evolution-092.md",
+      "bytes": 1911,
+      "git_blob_id": "4b59bc2ec613b26602cc1d60572e0a03724b90740972dd2873c3b1f246e7f7cf",
+      "sha256": "8c5e5bfd6d46760b15d43786f0332fd8ca827b6265d82d637c8a7e10a2f6b82e"
+    },
+    {
+      "path": "plugin_source/references/wiederaufnahme-pruefung.md",
+      "bytes": 3682,
+      "git_blob_id": "2a04b10d1907a85bc6d615b0f59189eed4a97b455737a8746332ca198b332468",
+      "sha256": "c3a75a96ea2ea125c058b5887869db7b9114e8776624b76215c9bfd48cd1be19"
+    },
+    {
+      "path": "plugin_source/references/windows-auslieferungsprofile.md",
+      "bytes": 6523,
+      "git_blob_id": "0ef6dcd74988c52a40f05574fcc834e80de9cb756dce41f3ba3b03a51a8079bb",
+      "sha256": "3cf3e9a69a87aa8c9ade4e78e0f6baad42b09d11dbc9b0335ce44e73651cfe8d"
+    },
+    {
+      "path": "plugin_source/references/windows-lieferabnahme.md",
+      "bytes": 8510,
+      "git_blob_id": "ca7076c13e2d6935c750a81fa1b570007cfbf5bf02cb6340d82d0cc4d4093519",
+      "sha256": "22e7d87863132c3e0c2ce4dd01210f3b31fae2a712f9ae91c6070bc30963ce96"
+    },
+    {
+      "path": "plugin_source/references/windows-starten-build.md",
+      "bytes": 4422,
+      "git_blob_id": "d7f58c78e907fc166021515d29550a06081ffa113d8f691a3206715edb4449fa",
+      "sha256": "bfb2138dd3c713290580190b90252a81f770aefe61d196320dbe979e78a4655d"
+    },
+    {
+      "path": "plugin_source/skills/app-code/references/app-entwicklung.md",
+      "bytes": 8865,
+      "git_blob_id": "339ddfd39a017bfeaea3084f3d7a0047fed7c8b615f534e76667883864fab878",
+      "sha256": "ac54fb715dcfff79af5c78d205453d90e7aee7001b9973fb1848ce91cb34c419"
+    },
+    {
+      "path": "plugin_source/skills/app-code/SKILL.md",
+      "bytes": 6796,
+      "git_blob_id": "de0680b6f5888556004965b136035f24da531ccd841a031abd65348b6ada29c5",
+      "sha256": "e6b6ca61731b45a1a4f1c6b92a9737bcd6fdd44a923762019d5bdea4efe054f4"
+    },
+    {
+      "path": "plugin_source/skills/coding-lyvra/agents/openai.yaml",
+      "bytes": 287,
+      "git_blob_id": "6a69bf657e7354c48c836dca6f15f0cd52279a056fd7e8b25bc3400bf3d60e04",
+      "sha256": "05b0fc56bb774923249944937c2b8a027bc5b5fa00fccc66a2b4e4c88ea865db"
+    },
+    {
+      "path": "plugin_source/skills/coding-lyvra/references/praxisprofile.md",
+      "bytes": 2612,
+      "git_blob_id": "7626e2bd409c01c863c9aa1486141da925e420860f029cd29208396ea2eb06c5",
+      "sha256": "5092979a9571336a4b1d3f7b2cd63f63918f6f4fce9daa6c67093414e1875fda"
+    },
+    {
+      "path": "plugin_source/skills/coding-lyvra/SKILL.md",
+      "bytes": 6525,
+      "git_blob_id": "353ab79994d5e67aa13ecdde064dcd12b244fc76b7bc013aa380436bd41442c3",
+      "sha256": "4bc0c3006ec9e9a4e8a5fb544fb132ec084ed70f299691d1a3d309a20578077a"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-adaptive-meta-skill-creator/references/AGENTS-1.0.0-original.md",
+      "bytes": 14972,
+      "git_blob_id": "c64b79352ccff950bd46a437457104233be755a2408b45d099a6855db36be3a9",
+      "sha256": "68d336707a1e610cfe00de39a05f47f04c5cf3f2575f5d779a0c30f6ec6715e5"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-adaptive-meta-skill-creator/references/AGENTS-1.1.0-original.md",
+      "bytes": 31081,
+      "git_blob_id": "e35729c74b74dea042a7ec932fe5f51675a1c4591cdd7c08ab0e83c99bbe17d3",
+      "sha256": "c6e7cf9d5de94e1a0c1d798473b9b6ee765752135a96a02f785630e1b84b9cf6"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-adaptive-meta-skill-creator/references/AGENTS.md",
+      "bytes": 14973,
+      "git_blob_id": "45660ac32fe1092ee76df0db547db85fccb386435ac14092607996fb60ee0201",
+      "sha256": "9b08862991da62a0ffcf027f190359ce950f92d7fd4347cecc51b57ba3eb414b"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-adaptive-meta-skill-creator/references/governance-application.md",
+      "bytes": 13182,
+      "git_blob_id": "3a541ac54e2e8a2c17c4d5dba323c1d3f4e4df0b09149c808b2277e5a1d2e7ac",
+      "sha256": "2e8e06a35fb2b16fd6ee5d01f501549980cf7a554e1e8281701ab65f336d0c13"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-adaptive-meta-skill-creator/SKILL.md",
+      "bytes": 20387,
+      "git_blob_id": "426588eb513591c51ec045d6ccc2795a92f7900508f7a732f5b1093634067f47",
+      "sha256": "173dd49f0f5b8325db7b9119aba76a5f9c049cbfe2eade4b6adecaf48930690b"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-adaptive-report-intelligence/SKILL.md",
+      "bytes": 4012,
+      "git_blob_id": "87cb93c7f4703249367e303511f4402139330ece1084dd840dc5e2c7a3a5c9e0",
+      "sha256": "4707031e8acae927704df3502682bcaeb925f4050b87393d20311f134a50f8b4"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-adaptive-system-administrator/SKILL.md",
+      "bytes": 11148,
+      "git_blob_id": "f0224a2db56cf3aa8c9e923c1107853ec7af250069511e59aa344eff7f860be7",
+      "sha256": "1d73496f77c1a649ff985a40b6471fbac7f5a7f2dd1ac7c4d71a0e48f82ef6bc"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-agent-repo-init/SKILL.md",
+      "bytes": 1808,
+      "git_blob_id": "ffccf8c384cfcab8a974898038dce2f16438b87169f130b4d5d0c8e40cb75a02",
+      "sha256": "7e214e1cd7e9f75dcc2ccaf0c514c8706ac857e2ce3fe75aa40ba7dc63221bba"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-agent-runtime-debug/SKILL.md",
+      "bytes": 1577,
+      "git_blob_id": "6a48ce1373d248e3f06b8e0668bb886eb00941e9b2ed56bcd8372c73892fb04a",
+      "sha256": "2e088c416c63d610700b82f5d5c989b2d806a83e800ed12640959f3cfad975cc"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-agentenlauf-chat/scripts/check_run_evidence.py",
+      "bytes": 5586,
+      "git_blob_id": "03e77b72b6bd4f9ce3a6e0fd9c9641518506efd298d0278e3032ccdc4c9d4118",
+      "sha256": "963e8b38072ca8e683fc637d8add77b1cba7f8929b2beac6aa582f8da677d384"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-agentenlauf-chat/SKILL.md",
+      "bytes": 5660,
+      "git_blob_id": "a5c92069a701e3c3ef96f80e2ca830d356b3a1ef505fba89d1f7f44d82cfb323",
+      "sha256": "6c62ee83939ae33e1496680d31b5c810125128c316c5420c6fb0ee4263ad9f77"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-agentenlauf-chat/tests/test_check_run_evidence.py",
+      "bytes": 3535,
+      "git_blob_id": "d5e1e933fc5212dcee10894b1b7ab4d90292fb8982f448d9061100d08790d8e6",
+      "sha256": "7d4e4e293250cf88d126c85a70c1dda21901273adc2adb1633fa23623e9939e0"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-ai-coding-prompts/references/prompt-contract.md",
+      "bytes": 867,
+      "git_blob_id": "1fb791c142c81f058285f96b9536186abbc988d91cf6bd9f0051a41fdb1233ac",
+      "sha256": "880ca29c19238d80b94a9f474601c9c0de8b2e51737a2ef9d96d9188291d3012"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-ai-coding-prompts/SKILL.md",
+      "bytes": 3038,
+      "git_blob_id": "f4177afb56d79aef85fe81d0bf1f265b1d7d0589d0ec9e5503ee9a2b083f1926",
+      "sha256": "4b29afaecc4cc3492e8d9ec0f5d22075e5e34a0bb8dbb1e829a6c365dba8c9a2"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-alembic-migrations/SKILL.md",
+      "bytes": 1239,
+      "git_blob_id": "0720d1b5e147082e5a3437982b9485412487ca06e05266c867ff351411f9b14e",
+      "sha256": "06959542bcb74f68839ecc3fc0ea0fd429e40646528fb74fed68f8467ec1a705"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-algorithms-and-data-structures/SKILL.md",
+      "bytes": 1837,
+      "git_blob_id": "db407695c4aaabb28884e4924fa692d785cc5d3413a3867046716c6185751f19",
+      "sha256": "6770cbe39f5d038baa08168a6c6e6079f00206bf2adce63eafe933d89f53e2a8"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-architecture-and-design-patterns/SKILL.md",
+      "bytes": 3934,
+      "git_blob_id": "582c1df5bcb538c4495b7d696422f57dd692bd3e8a2ffdfcb8abd609c95530ef",
+      "sha256": "e91e89b3b1d11ecf09f3c025cfa90ca981eeb34d47267a4c4ac37de4a4c4291d"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-backend-and-apis/SKILL.md",
+      "bytes": 1853,
+      "git_blob_id": "927d66e22a747921a2f9444d27babafb96dcdf238bd74c391cfab2a8e5e981a2",
+      "sha256": "a0c0be50078625334c956ade668d2c6509f786f93ff079a5b060917f77035927"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-background-jobs-boundaries/SKILL.md",
+      "bytes": 1113,
+      "git_blob_id": "6049b3e1fcbe15ac87ed738c262555aa1ad4fea5f16ea47d26e6a17b77e66173",
+      "sha256": "462e1c91aaf4cc28c45994e5fd4e11a208c314f20df8a28c6d43025c2c406199"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-bildbearbeitung/SKILL.md",
+      "bytes": 821,
+      "git_blob_id": "61a768ae9b6d2f55ff2e4e4931e6c33344a9969544e5ba1af08e32e1c712d971",
+      "sha256": "607817dddf22ad1d912ece63d198df6d69e9750d9530e23ecba2d8a6994c833c"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-brand-identity/SKILL.md",
+      "bytes": 2412,
+      "git_blob_id": "a5308b93eddd67a5ef7293dd898b75efb60ba669807d42f7d1badaf0f31df953",
+      "sha256": "6c01b55b6a47748887ecb2e948b139a6729903a2e0b81e149229c71bbf12fb50"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-c-cpp-engineer/SKILL.md",
+      "bytes": 1039,
+      "git_blob_id": "ea58cea6da6908d99bbdfd1acceed11e6b6a6e1062f13a1a28128fa2a041af6c",
+      "sha256": "1aa12e98c3f09f5d220c402c362aa2ee44f5d937de82a1997b907eda5a13eda7"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-capability-evolution-gate/SKILL.md",
+      "bytes": 7306,
+      "git_blob_id": "4337b867b213bd857c15cb956c14b7c6f2be89eafd519db3a250d40b47d83e10",
+      "sha256": "b11d0942f8795b88dc9745a40893f72d2cbd27f932d3d9a11e393631f623ff07"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-causal/SKILL.md",
+      "bytes": 2206,
+      "git_blob_id": "3b8bb9a077aff3fe461dd170d69584400ea8130771a82acd3e0d3a110453afb5",
+      "sha256": "a88ad29551879dfd57835cbc61d270456c4f67e956d4b30a830a66e06cd940fb"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-character-memory-multicircle/SKILL.md",
+      "bytes": 9497,
+      "git_blob_id": "9e28bda28a3c02980569940446141431ce446c7e3b2ae2908c41a1cccaff5fd7",
+      "sha256": "8f6532ab186077289ac42dcc9ad68090531fe815da56e3a83934489444b703b0"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-click-cli-review/SKILL.md",
+      "bytes": 746,
+      "git_blob_id": "fbb72d286d1fde5daa432a8fd6198d6a9054f0c15157a7e181ce63612f4f4bbc",
+      "sha256": "47d71d80784b5864c50bde5c88a13295f3fdf172bb3261e9aca1b9280cb41362"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-click-cli/SKILL.md",
+      "bytes": 1056,
+      "git_blob_id": "a5345a959f2971d32b89760dff512d937f71f75adc68281f20ff3cebf310649c",
+      "sha256": "b9f8178182883fca793f6e17989e05957f49d06d65cf59fcd7c7a7d15c7b69be"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-code-assistant/SKILL.md",
+      "bytes": 18788,
+      "git_blob_id": "e59a27005eba20968b7a00ce050d9751466f635b7d722a08445d2c4aba1ccec5",
+      "sha256": "48862fa87acbe2a877895615dfb8310c50a192dfe6d5cf5b49129d5c0369bfa1"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-code-converter/scripts/compare_trx.py",
+      "bytes": 3720,
+      "git_blob_id": "07555357c63c65843e9c8c5b241435dd792c00f7c792fb6024047b2a647d7d19",
+      "sha256": "3ea8a5c4170765b2c1b5c73eb0f581371f03c3d0fa5de5b10cd0409b296be69f"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-code-converter/SKILL.md",
+      "bytes": 3162,
+      "git_blob_id": "7e68e048e6e08b020715987891cc289983472a117c66ea9af5aa915fdbb241cb",
+      "sha256": "47662066f3d5575ca3f42adef89e1e2bbbdba0538385fc46f6f354df89ccd394"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-code-converter/tests/test_compare_trx.py",
+      "bytes": 2284,
+      "git_blob_id": "6dbb368faeb53ea0e467046e0803fa80cc7c9f21a2f9758092f5711f295ea5f7",
+      "sha256": "5a7192ce7d6ca3b0bb112534a8c32de8a6fb96889d19d00ebe684f726e670679"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-code-engineering/scripts/engineering_decision.py",
+      "bytes": 2232,
+      "git_blob_id": "52cbda1b9568c2873517acf50d38aca18c3cedccc2072ddabd4075c72eb4a40d",
+      "sha256": "b932a98413c53814446aff246c080ac7a6622ec188427a7a404c0254f3591281"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-code-engineering/SKILL.md",
+      "bytes": 5688,
+      "git_blob_id": "b7896bcb3851d2568be085f56c14eb0b5236f08d4334acf0b9d50d468cef2dba",
+      "sha256": "57534c80766ed07894969f15cf7ca94c257f056c35f330f405a1802e7a826939"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-code-engineering/tests/test_engineering_decision.py",
+      "bytes": 2512,
+      "git_blob_id": "c60122cac5d047c26db9e63e8f68323a0427dcdce7e03a42176608f0be4bb40f",
+      "sha256": "fd37564a8722af3be09c6627b53c3258a676f3e0ede8c614945081ad1f5a733b"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-code-explainer/SKILL.md",
+      "bytes": 1681,
+      "git_blob_id": "7cc0bf76846edc5397c3bb48682d3c3752c4f93780c0c30451e44995a84a517b",
+      "sha256": "dbc4dee7ca439a19852bc0cbf2e266a166da791f1cab190e0dce34c2272a6a2b"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-code-quality/SKILL.md",
+      "bytes": 898,
+      "git_blob_id": "78da89451073fda2f926f89417d31055c113e681f3c2e6f65aaf73a246f7aaef",
+      "sha256": "f8244f058443bda6c638e9ce758ca74415073b237884f272f08931752b9312e9"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-code-review-and-refactor/SKILL.md",
+      "bytes": 6824,
+      "git_blob_id": "3a45c4db14d9ebb3ac0524907a86b9a7a2086c54587f53467e28526d01de1b9c",
+      "sha256": "3fdb3d79baca10cd13d3210e13e8b43eceb48bd8f116cae60f390e0ea3f76e9f"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-code-writer/SKILL.md",
+      "bytes": 3779,
+      "git_blob_id": "60b5d29cc101c70b571b061a9775eebe9fe24a48af424f18564a560ba3eeeeab",
+      "sha256": "870df9a40fbb8c1f35e9e1f0f2ea6ea65335285f1c9bb1b390c0400b6d8bbdd8"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-coding-multisystem-orchestrator/SKILL.md",
+      "bytes": 6211,
+      "git_blob_id": "af7cfc73c34ed1c6f85ff44e49e3c6c856aceaf7c6ea30ed5f76bef8b001c0c3",
+      "sha256": "018f16ddf1acf2ea43f316a15ff607c0a81908b4c1c5fe6bef10daf9059a9a9a"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-coding-profi-chat/SKILL.md",
+      "bytes": 20477,
+      "git_blob_id": "284216ec26d4a9682aca08c80d957a054db13e9dd8d897ccfc67b8c9fa8236e1",
+      "sha256": "983eb2508fcc5fb7c27f4575a1a0c9078aa226fcefc6274688e56515ad00615e"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-coding-profi-livecircle/scripts/checkpoint_review.py",
+      "bytes": 11411,
+      "git_blob_id": "3e27b16f092ba83c3ac353b718ddb4b174a938da6cc5db522d2b0f20a3f053cc",
+      "sha256": "514a3c92a357834cbafe71f780f601ef8dbfae9be96f93978b143de26e224e5a"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-coding-profi-livecircle/SKILL.md",
+      "bytes": 15785,
+      "git_blob_id": "ce5a4c5d30af05d3c6de091b8ee28f7b694288fb54a35600951e414f46fe1421",
+      "sha256": "671f0305b3dafbc224995ef330a82afe5f05450eae1e3cdba4121ad2405a41c4"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-coding-profi-livecircle/tests/test_git_rehydration.py",
+      "bytes": 7922,
+      "git_blob_id": "7f444087b9f7dd576e692b2987e5af93bef1f274ab73c80cee8f90dfe365f856",
+      "sha256": "ad7f68e4f5731e38de97817c76ed45c5a873ec2ea5a0917257a5eede884f1cb5"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-coding-uebung/SKILL.md",
+      "bytes": 3815,
+      "git_blob_id": "70fee5b37cd99c209f3818607b795af26bbc108f3e108e08ad7e4c7833150aa7",
+      "sha256": "fb841becf72d7ca26ab3ae0e213135c0b7a5f5be8af97922c0bf6a2785a38a80"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-continuity/SKILL.md",
+      "bytes": 1048,
+      "git_blob_id": "4a28e764eaeedcdd99e031f83fae14c5d2aac2edae7fd1935b3cb9739bb44467",
+      "sha256": "48d24299595983d4542cf67a20cee1cc0b4dbd509bbd9b59ecb3950658abfc49"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-dart-flutter/SKILL.md",
+      "bytes": 1007,
+      "git_blob_id": "69337041ea744ec4c1239762ee2696e69a92f85c7be838a1eed077109c7a2637",
+      "sha256": "41d17ae13b872779a0295eb3790c8603dc1864a877665dea6c3dd995889c2c30"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-datenanalyse/SKILL.md",
+      "bytes": 1241,
+      "git_blob_id": "76f96f4d990cbac8b570ba28b111e2f367fc04d812d39cecd63b7e21d1453473",
+      "sha256": "8c422614fe947dabb1d58f44a46486a650072702c88ca607bef7ef28301281b5"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-debugger/SKILL.md",
+      "bytes": 2126,
+      "git_blob_id": "ae79cd759072f579e5c1adb79ea1e7bccd62510a16c0676fa00522726d06c031",
+      "sha256": "1b8e8dfc041948e751f2473f8fef9536d9f38ee0dbe060ffba0041aca249bedd"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-developer-productivity/SKILL.md",
+      "bytes": 2288,
+      "git_blob_id": "f95fe9379611a92b2b00514c2894c920a70064d7f1fc0deb190ac92d842ba3a7",
+      "sha256": "88d3c2905ba813928c3bdf71bc5aee272aec5dc09f5d75668d3d13a4fc501aed"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-dockerize-service/SKILL.md",
+      "bytes": 1265,
+      "git_blob_id": "f82fa797b957e4b83699869fbcc0742beeea45439a589e075c7000e64d306a31",
+      "sha256": "d261cbaa08525647860dd585b05e1edd61da665f8ae99d12152cbeffbe920c1b"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-dokumentkonvertierung/SKILL.md",
+      "bytes": 901,
+      "git_blob_id": "8dad1f69bca6c54ee822f27dfdb9c555a1e6b6ca41b289b82dc7f1118789c8e0",
+      "sha256": "0ccdd6a2820d18e01cba3a452bc0ef31b576924cea9f01bf5a40affdfb9000dc"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-dotnet-engineer/SKILL.md",
+      "bytes": 1336,
+      "git_blob_id": "7cb79dbb9e521f9a771deb2cf41972c7d52c14a6bf5bd5823a226bafe74eff7e",
+      "sha256": "a7997460008f37a6ad07e97fef41ff351a48c0ba132c7ad65d4586b0a5b64d52"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-effect-typescript/SKILL.md",
+      "bytes": 782,
+      "git_blob_id": "82600afca94be8f081291fbbdcf9f88c6e4ea0ce3e2edde2ca188ec4dc42dbcf",
+      "sha256": "af345fc5be85d27a91be1bd2564fe00af65210dc2a06da73318ce73951dc6038"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-electron/SKILL.md",
+      "bytes": 2487,
+      "git_blob_id": "065909273fe93f805f194cf1e349d2f4ec4691180fff290f2bc366d5d1f4e842",
+      "sha256": "f0aea11db75cba5e407850baf6cefa347e660015dbfc6f1a1f653805bc235049"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-emergence/SKILL.md",
+      "bytes": 2454,
+      "git_blob_id": "9a4a36a1d0e5e9fa078bcae2a902905e7374b792d4612dce9e3678fbf23a30b5",
+      "sha256": "7464441cdc3a4efa9adffcea76bd2f3da38095a65354783478269af7ba8ee85a"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-evidence-parity/SKILL.md",
+      "bytes": 4328,
+      "git_blob_id": "bbb8c9b74fb104e55c41dbc7d99d41e10f5ad9b031bc48ffe7ccf8f0b24f0a0d",
+      "sha256": "73c2fed443e8230c476aa57298b5e137fa7ce0db32f8173c650828e04e82c832"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-evidence/scripts/acceptance_ledger.py",
+      "bytes": 3394,
+      "git_blob_id": "16fbfff5c3c322e4667b756abd7e32faa6bad203fc5b380b06a2834f3fb37e5f",
+      "sha256": "d0b84b5aeefe8ef38a0422a1ce1bd0a333f016983ac299c2fc8be122189ad20a"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-evidence/SKILL.md",
+      "bytes": 2449,
+      "git_blob_id": "089aecacbda7d0bce69ccbb30936ff84b940c66ec06c8d0d8d7198a3e3dfb365",
+      "sha256": "0ac1edaca2b89dd84a0d6fbc6859514991b4ba9e56a258717dc8901599bba266"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-evidence/tests/test_acceptance_ledger.py",
+      "bytes": 4341,
+      "git_blob_id": "f3dfe995f4262cc445a8b0ad6c6645fbaf1029a046bc59cc51eee10dde286f12",
+      "sha256": "b8dd7a4b271014673debd639c90ce21c923a9424637d70d82122891b63d2a135"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-facetten-entwurf/SKILL.md",
+      "bytes": 1551,
+      "git_blob_id": "466e97797586cb8526adf67522d8d569d8235e6c1cc642883c1ac0c94c3deb00",
+      "sha256": "137b374676e4d04ea4bdfe7145edaddbab5fd3d449eb32c225be09f6af7ac3c7"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-fastapi-errors/SKILL.md",
+      "bytes": 1107,
+      "git_blob_id": "d71a774cb6e14e9ae182eacb1dd0479e25f55ff9596835e9637202897b21cbdb",
+      "sha256": "8e9426ce5512556b50857e52674b1fc717b9d2857ed29aa53cb116de107d58bd"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-fastapi-init/SKILL.md",
+      "bytes": 1185,
+      "git_blob_id": "1b035f5660e5b4f2adfab8ff46dc6d9f6bdc513a1cf77657a8a762008920d29a",
+      "sha256": "80c232e8559980df40cced5b95a63cb67c6410a30f05b683572ed926a86cf8b6"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-ffmpeg/SKILL.md",
+      "bytes": 2185,
+      "git_blob_id": "752d1d9349c0197eb2ff4c903eb0a775cdee96b26c06dcfcdc1592e8ee1a0e08",
+      "sha256": "e66406e81caa45c58104a991b8c5ac4f17f3b907f17e360ab411d6ca0aca03a6"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-finanzmodellierung/SKILL.md",
+      "bytes": 888,
+      "git_blob_id": "6c09d75744306066f061d9958fbb90485f9082e03328a2e6ab165a88246caf5c",
+      "sha256": "44825fb2b4317d8f1a901e88d4a5ee125d2ce9e56190f440fc4a12becbdbfae3"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-geodaten/SKILL.md",
+      "bytes": 776,
+      "git_blob_id": "e3f3df36564829343121eda0444ba95ebaadee5e3b8c8eac40f6bc03056738ca",
+      "sha256": "90128a1ca66adce7dfa4ab8fc22799f31a9f5b3ef91317697a1863110f107174"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-go-engineer/SKILL.md",
+      "bytes": 994,
+      "git_blob_id": "9acaa2dc177c565aba2287848bc109c02de34e9567887fb4b7eff291ee924ef2",
+      "sha256": "70bb6112a160aa20a3dab2b048094c501ce733e9c8ac2d803744a9c5debaa5c4"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-graph-benchmark/SKILL.md",
+      "bytes": 967,
+      "git_blob_id": "f7c97a718b24b5476af57aa4f41e26ec02d6304913e8accd4f5b27371ac2f950",
+      "sha256": "53179bd895b37b1594104858944b4d9e341c348c913a56e828bf44a0a9838658"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-graph-retrieval/SKILL.md",
+      "bytes": 2236,
+      "git_blob_id": "c1d61ee5ca3855991696accd8bc76d5a50ea23ac081875dc5b46395a5984a9db",
+      "sha256": "efe876b6bc0bd9f24844e6719b3151bf1331dc91fa0796672a7beb4283a74cb4"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-http-client-integration/SKILL.md",
+      "bytes": 1120,
+      "git_blob_id": "e89c01ed019df4edd1ac40d95a0e745c28afe56797d6a7744057ae6b4b1ccae9",
+      "sha256": "f28c3bde4664815105e986b2c5d7d9dc7fd57005c19ed93eaea3793d42751d2d"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-incident-response/SKILL.md",
+      "bytes": 1285,
+      "git_blob_id": "704481755801992d511a8b703fb84579b41233f2a01cac1461f24d319801679e",
+      "sha256": "b7325b90fce1843b2163e33cdf51f5ea8f54e30f30c97d79de3ee45d03773157"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-intelligent-charts/SKILL.md",
+      "bytes": 1785,
+      "git_blob_id": "2f955a6ddb42d322ac7a00ef8d50982bccfe6c6fb31d9350002dbe79c97d9f0f",
+      "sha256": "e5efcbedd4e7c9ad7f6b9af16bb79dc5a453c0fd2e78f2182ace539b6d7e1efb"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-intelligent-menus/SKILL.md",
+      "bytes": 1580,
+      "git_blob_id": "0dc78f4c9c78d737b1fc3577973cb857c35a1d3b7c1adb1cd2556c2f8e44c2f2",
+      "sha256": "32a4b78e793bbc32bd7eb2570345bd440c1f9d77760f2cf8cc3581eb37b32599"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-intelligent-ui-template/SKILL.md",
+      "bytes": 2146,
+      "git_blob_id": "c462ca83975ba0cac350e8ec9c71424ff6c6483c3d8c6897b8c1cd6f15f182d1",
+      "sha256": "9791603555b545980b277c692b7b6d8ef1c5c43660609479ae4879cd0fe1fbd6"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-intelligent-visualize/SKILL.md",
+      "bytes": 1550,
+      "git_blob_id": "cbff58d916823a4b674b40fe847a4dfc99c2f2bfe50025e881d20951ebd42574",
+      "sha256": "6cd28f1d9a636ad84c8a6bfb8da02b1b2c67fca3b15d19273d2c5153b7fa3536"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-java-engineer/SKILL.md",
+      "bytes": 1336,
+      "git_blob_id": "415fe971a1ba0c67b5139591897379d255a314d5a4084c77377776e1890f644d",
+      "sha256": "77ebfbb1bb6e3c6b590a1f50c9a96e9da428159dbe6c3727b6672688c252faa3"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-knowledge-layer/SKILL.md",
+      "bytes": 3749,
+      "git_blob_id": "aa91a51a35117d118fa7a67e8a16490faa567b057646a6c52af807185675e88e",
+      "sha256": "1915d1fcee722b7b875f7a986680783c444046b016452d1527f6ea9a94f8e1b1"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-kotlin-engineer/SKILL.md",
+      "bytes": 996,
+      "git_blob_id": "cb3ff4ce3cbfedf3ca2888de959905c288b0b6c1b21db53b210d63a8a7f9fdde",
+      "sha256": "36a7e7392ec354e13e7478fdf40387a6febff62314aef8803472aa695059429b"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-linguistic-programming/SKILL.md",
+      "bytes": 10265,
+      "git_blob_id": "70e25538edecf8f6f863f3c316cd6a28af20ec6715094c4ccd84414add49d953",
+      "sha256": "95a68181a4ed78b4ef04669ade4efdedc7a85435fe6e7fbdefeb1755faacb8cc"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-local-project-independence/SKILL.md",
+      "bytes": 1146,
+      "git_blob_id": "b7807cce36b7a1424e45b51713874b71cb9f761ad92bf2b99b7a9c6e619429c8",
+      "sha256": "060da58bc80f318136b0f72fede8e7e72c49e0e1a2f54404303a671a4b9ba7a8"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-marktindikatoren/SKILL.md",
+      "bytes": 814,
+      "git_blob_id": "70cfe62967a8c2f5d52a71c4d7731306becd60778ea0d0f831c67bb38e1dfff5",
+      "sha256": "4df109a1b1dc25ac53a9b241720954991c30b57ada011a2465f40ea3ba627654"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-mcp-entwurf/SKILL.md",
+      "bytes": 832,
+      "git_blob_id": "8c1935b7cb3fd8dba9c87785930c6d141310cf1c8d856d51c6c3ed43407c7390",
+      "sha256": "3e5d2f24b5b28c8e8b7a12bdc2b80631d7dd3fa02622f3e3240a4742a5ea799a"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-medienbearbeitung/SKILL.md",
+      "bytes": 948,
+      "git_blob_id": "9d08ab19218b365f85957ca5d5c7d478de6622ef4b0bfef4686b79ed8da9e758",
+      "sha256": "25d03b2aa2fac5e7b3834ccd546e32798e6bdee77b777ca394b5d28a4f469bcd"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-native-systemadmin-character/SKILL.md",
+      "bytes": 3141,
+      "git_blob_id": "4176a5238564229c1e698c5d97afbba5122829619464f5b41096b8843a7c7351",
+      "sha256": "5e6799cb195cba539db9a8b52dde4cea72ced47c7ce05c2b26db40928354cdb2"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-nlp-engineering/SKILL.md",
+      "bytes": 5166,
+      "git_blob_id": "428e06206b6a429ce977d191baa828ecbcdac220d12ec05c3496ac343b8aa7f7",
+      "sha256": "08fe71ab788a258e61586627d38a50aa390cf9cc278396951f2ea959e8bbf85c"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-ocr/SKILL.md",
+      "bytes": 747,
+      "git_blob_id": "040b4043cd6435b0aca2b3bf512908a1f88214e5d1ff4a86f92836af0e054dad",
+      "sha256": "95e14bf703ce98eb557463e672178a6a752b7b7a11f7985f9db470f249ce3bef"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-openspec-change-lifecycle/SKILL.md",
+      "bytes": 2129,
+      "git_blob_id": "0bb297038a0d862336f3d063ffd11e0badbd983fabbec35039c8e24bfe43a62e",
+      "sha256": "0e6c02d8aeea95cb479640bff9e410d2bbc4e8242a6b657c915a73366e10b1d4"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-orchestrator/references/workflow.md",
+      "bytes": 767,
+      "git_blob_id": "5307c721f4317d152af0e6af340dc75e259fb0a418bf5a76c59332d33eed57c7",
+      "sha256": "0149172c4c810943878b2aa9919570b6203a1d9c5ebca5d690a74987b294bbcf"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-orchestrator/SKILL.md",
+      "bytes": 4937,
+      "git_blob_id": "3f1e85f7ade9247e7f901d76c7719ebe03f040929d2b612658cb66c51dab0d7c",
+      "sha256": "1fd92e7df70474914c5f9828987a1b6a697d848cc123f69801ddd41f18c3cf93"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-parallel-handoff/SKILL.md",
+      "bytes": 4434,
+      "git_blob_id": "2b341e3f53f128f1a687b786188c80d3975bf68170f751bc62fd075041c21c34",
+      "sha256": "fd38d216fc8a7707438c64d32e0780303e60b5ea8d4685169531d29e77c6cecd"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-patch-first-delivery/SKILL.md",
+      "bytes": 1422,
+      "git_blob_id": "d8d7e6a5c211a69f3855a031f1581b5097bb79f2435acd14cc5c4353049c2c91",
+      "sha256": "1a27671c6917b9628503a445881a67544d2102c032ed97585d9378d7aafdd0f5"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-php-engineer/SKILL.md",
+      "bytes": 1270,
+      "git_blob_id": "26c21d6d120c1f29bfa1e3ad12d414829ee9b6bfc4b3a6e0d3fde0980cd4e418",
+      "sha256": "0d33aada2dc7b29fb1dbab7c4d882fc044799bbb6bb69c477a3ed42fd5e75514"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-powershell-git/assets/Git-Workflow.ps1",
+      "bytes": 9010,
+      "git_blob_id": "74b0536a0fad8b03dcc06e89a4a85c75d81f8ffd0cb49c2ffddb97fa0af9d615",
+      "sha256": "16f2a0c8b4ff39496abaa9990ac48dcd4c247cc772406bfdb96c40fde13b059e"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-powershell-git/assets/STARTEN.bat",
+      "bytes": 659,
+      "git_blob_id": "c7e6bc71055babe92786eef851b024a0846e896c3ecc3826aee27e0d6f7be072",
+      "sha256": "59b28c789a656dd186eaea5e53cde3198b3be4e0dc6d588c969257247465f86e"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-powershell-git/assets/Toolchain.ps1",
+      "bytes": 9703,
+      "git_blob_id": "5af9992163ef8648d3fb43d29e8a80753c66597a0b8d625350a436a8ed90ac6b",
+      "sha256": "e956434e623a3d632954fd811e04ceb842f192f3b4d36cc3c8da6379ec639f5a"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-powershell-git/references/windows-git.md",
+      "bytes": 5408,
+      "git_blob_id": "0501a5be527d039e41b4b8bba33edaebff840904303394c6b5234f8fdf092676",
+      "sha256": "d3324c24912d03ab657e35dc2a05fcb5bf405792680750513a52b8cb190f9dc5"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-powershell-git/SKILL.md",
+      "bytes": 3104,
+      "git_blob_id": "4568c7085e38c53c8638d1fe17e58063fa7298914da6a27af818890136fd6d0a",
+      "sha256": "17c34c52cd6ae9c5bd6a3d798cdda67c6118d11e6d7f6a5ff447878089ccda70"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-powershell-scripting/references/windows-laufzeitprofil.md",
+      "bytes": 2462,
+      "git_blob_id": "813f5b2bffab1a26b99eba31e8d8b551c486f19e80c23c3fd41cacbb17015458",
+      "sha256": "40fafdc4d9ccea8733813ca815e705a8a0b7ac66355a35fdf08b7953053a0800"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-powershell-scripting/SKILL.md",
+      "bytes": 2408,
+      "git_blob_id": "dd7cbd34f151df54bac2fbc37f385edef3e4deb89ea236ef7c55e89f4ce1bd9d",
+      "sha256": "8f789a1bcec5e4a6c052c23ef543159a4298cc4be8fe93bbe0dd4e8e92292451"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-project-workspaces/SKILL.md",
+      "bytes": 2956,
+      "git_blob_id": "d4fb7794203034d9fe8c410834dacf3cae913b81c88ba4637df55c67820ea35e",
+      "sha256": "2f65da95b7a7375abe8ae86cf40575d0220f27141961ea30d8ca98200d268358"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-projektsprachen/SKILL.md",
+      "bytes": 3365,
+      "git_blob_id": "b34fd9ef90a6ae0fd2acc61fdd866c6eb3c54725d5cf9c4296a16a6a9bd12327",
+      "sha256": "ef4dc464aa03619a032119fa54b52292bd5d91f3cf2ad72d21900f0003185277"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-prompt-safety/SKILL.md",
+      "bytes": 2254,
+      "git_blob_id": "0d96d99fae7aec835b299255042cab3e65e69f600cbc4b1a42795636b2de19d9",
+      "sha256": "15e1a26df474ef322b8088c5cf1e822aa0540db497b2e8ab46de6bf7467ffef7"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-provider-integration-acceptance/SKILL.md",
+      "bytes": 943,
+      "git_blob_id": "6317c4e6e0b6aea827b846d6c454f326a13562857b47f6d8cb0cd32e31f68279",
+      "sha256": "6990866c3110a1fe92fbfe7d45bba04fd4ebbd0c60f5b8dc81cbe71f409acbdc"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-pydantic-schemas/SKILL.md",
+      "bytes": 957,
+      "git_blob_id": "ae628bd8f5c3f1f47eca121bf7658ff2b8c2fc26f4fc23872a6133bdfef2a87e",
+      "sha256": "c2c4636249d9e2967a7e696dc750bf8dc0af84952fd9fef5a6e66032523662c6"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-pytest-service/SKILL.md",
+      "bytes": 1013,
+      "git_blob_id": "09a6884f71b36999010f146480ae4f5006f44a892e88842307460101fc682269",
+      "sha256": "f50b213b086ef2e50bf566190c7eed2fdaa7ce2bbce343f6dcd4c36d0902f8c8"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-python-engineer/references/codex-desktop.md",
+      "bytes": 947,
+      "git_blob_id": "4790959d7fbf6c3237a7902a1f130dff7911cf9197770c78046101eb5a85f47e",
+      "sha256": "a2246c102c1fea4f47fd9df0eea8bef603f43224fa4648c3425e1f514a1779fb"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-python-engineer/references/engineering-contract.md",
+      "bytes": 957,
+      "git_blob_id": "4cb3c3ff380056e5d251c6dc80a8dd97dfea4b0011bcd01d30aad811353bc90d",
+      "sha256": "7f08465880ac9ffb4c0d08379ea02f37f55a90e6ddfeefda6694c73754ddae70"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-python-engineer/SKILL.md",
+      "bytes": 4536,
+      "git_blob_id": "f5b33fbd2b2fe696c37f935615c3375789e90dcb65c8c639cc9381157e7136c5",
+      "sha256": "32a72a5d04ae869322f1771fb279714eb4f43af18963ff3a2d3d9c7185743374"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-python-performance/SKILL.md",
+      "bytes": 1992,
+      "git_blob_id": "4c2df1cc1e718a193341892ab7f34207d46337b44f97e72dcc0c31f8378bca41",
+      "sha256": "73523a586dc7edbad25bb5afc6295b3ea63f0f59b8e8d66d79df9a070e4bf5b0"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-python-project-checks/SKILL.md",
+      "bytes": 1848,
+      "git_blob_id": "891cfea6b4c80f4de4231231edf18c71340c48cf74fface34f592c6fafbcaef2",
+      "sha256": "661be933f83457c8ab45156c132991f0a271d84eba3d99952a84b3deb66d16bc"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-python-repair-workflow/SKILL.md",
+      "bytes": 2179,
+      "git_blob_id": "e9f709bf3f3c898564b57452f04ccf82e77984f65435896e56f2f297c5a32053",
+      "sha256": "2ce51cc077a81ad7dcfe2fee8a1221b6dc7b192d276e255ccedc14eb4901588e"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-qr-code/SKILL.md",
+      "bytes": 697,
+      "git_blob_id": "c0feb54f92be3157981e5190ec0ee045fb2cb849f1ff2e61293d3b2f7e6c3b48",
+      "sha256": "20a7a9f7b3a7afbe71531a20bd2e73d20729a875509c24817e2eb556e229029d"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-quality-gates/SKILL.md",
+      "bytes": 1187,
+      "git_blob_id": "d7e08beace00184000814592fb09dd99d6a5b9eb532aff5ccf923369158a5f2b",
+      "sha256": "7ee5785a2fb7c32cd4f0f57f1065cb9fadb12556bdb100fd29c6692452aeb5ea"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-relational/SKILL.md",
+      "bytes": 1744,
+      "git_blob_id": "87878a53bd773e16e0b6a587fb2b50540f7a2f6d6f0af9929360fac9eba5dbe0",
+      "sha256": "0818dd8c85e8ac100f3f1c3aeca4efc107dadb77ce4c53c0ea7253c609752f0a"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-release-readiness/SKILL.md",
+      "bytes": 2014,
+      "git_blob_id": "96e2007391324283cb9b7c9ba862379120c0ca242391db93c64131a20c70e876",
+      "sha256": "78903a2307c81ee8773848780c309a85d86178054ac31fef16bc366854717737"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-repository-intelligence/scripts/cognitive_graph.py",
+      "bytes": 5290,
+      "git_blob_id": "84f1b759436eeac4e1b4313470736eda5ca2af2878799490524291e100e39843",
+      "sha256": "8b42d012314218ebe5e66fd983854596315b22c327da56250664e36938c63de0"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-repository-intelligence/SKILL.md",
+      "bytes": 7091,
+      "git_blob_id": "3d71a261e05354c5a8b05a25b4eb6e306169a782c02b2f73b6dcf198108ce043",
+      "sha256": "537a214b32a4cb0ed5493b12a103848fed5a701a150da03f81cc3094fe8ba56c"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-repository-intelligence/tests/test_cognitive_graph.py",
+      "bytes": 6102,
+      "git_blob_id": "26421ebb822f58c5f1f5ee8a790f2ab7dc1a3b56133a02d4d936a855205c0b57",
+      "sha256": "ae378e69285120abe9ad0697e5a43fc6121728eeaa08595fcce17f86f3e2e83f"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-request-correlation/SKILL.md",
+      "bytes": 973,
+      "git_blob_id": "037ca174103f8c6c3db550181572c25569bbde8ad3aacfa856a9f72b13d51a1e",
+      "sha256": "1afc7eb314d42ee2c23fff1b6194397b899b37b8507867c09419027150551d19"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-research/SKILL.md",
+      "bytes": 8257,
+      "git_blob_id": "44d282a3f3a195a812498a34aa85da32148091080759fd1596e766336878c5fa",
+      "sha256": "64a80772627e3138cf76e9324a8deb4e28ea7b569d52fb5e21f36835ecad0d7a"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-rtl-entwicklung/SKILL.md",
+      "bytes": 684,
+      "git_blob_id": "86a33e05b424819dc09b8edcc4bae2577e2271c1365b1946e15e36f99603ea42",
+      "sha256": "d2a9e935531a52e33b4c5860582faf1bad0fc98a4e8fb2fad7cf7dd11c57068f"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-ruby-engineer/SKILL.md",
+      "bytes": 909,
+      "git_blob_id": "48b46cddc4cc8703c60209dbf20b89e9ed055939f3a0cdc84d342074c6db1aec",
+      "sha256": "587cf424232d1e03f7eca76f26dfcd1e6e44cff6a84cc46d5a3db6dc69bf7ec5"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-rust-engineer/SKILL.md",
+      "bytes": 1012,
+      "git_blob_id": "e27478c4b5c86e7eddf847736760ba6190bf713ca6ac0599af9831e66637b685",
+      "sha256": "933efdd9f52e7970ce1a199131b5d17186311da60e4f35d80cca2979b12a1cbd"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-scevi-visual-intelligence/scripts/audit_summary.py",
+      "bytes": 3442,
+      "git_blob_id": "8e64553708bffb133bf2172ebe34efa9b504ad5027b6a1730bb08f07a5ddbc5d",
+      "sha256": "a1a0a8beb64ef174f5c6b53bf11e58648f158027c3ec4a93b75e7d98b52c1bdb"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-scevi-visual-intelligence/SKILL.md",
+      "bytes": 13189,
+      "git_blob_id": "ae6374bbdde40b0023c9ea04eba614a2894c24b654d942e7fc9dde79c25d758c",
+      "sha256": "f5c29f95988cc5234d4e2d0eda244fe279983c060649a2aff9223c745a44f39e"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-scriptable-ios/references/laufzeitprofil.md",
+      "bytes": 2689,
+      "git_blob_id": "180c1ba4755191b7402e1e4057271b9a0d71e8d14dabb7deab58ab1a505eee04",
+      "sha256": "762ef51de3fd0e47de3fef4668dcaf8614d332fd0aec43c58cdee94b5b39e2f7"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-scriptable-ios/SKILL.md",
+      "bytes": 2027,
+      "git_blob_id": "de3938283aa5b438ef425bc91be0d95e6f2f16bd8de54feca29c7f72faaf5688",
+      "sha256": "286c6924297019568901f81c84565dcb9cb4ed027b0a16097cd0e3b12fe6e914"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-seitencheck/SKILL.md",
+      "bytes": 2035,
+      "git_blob_id": "4637df63d81fb67442229d835493e325bf922c50c2a1fa04671ab16a0bb92f01",
+      "sha256": "4092c57e1608206c13bef8f6e0f547969f1497c5c86337080f08eced91f246ca"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-self-healing/SKILL.md",
+      "bytes": 5536,
+      "git_blob_id": "47e2126cf9d1be99dd55035db5a6119a1d143995c7d7200e0135930d396f94fa",
+      "sha256": "86b7cee0fddce73808e98184dd513c3d92575e6b4df62b6c326a798563a0d209"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-semantic/SKILL.md",
+      "bytes": 1794,
+      "git_blob_id": "25eb0244638ac7b8900bbd1166ec466bbca91cacc311a468544daec017aff837",
+      "sha256": "5f1fffd4d75876a0fc5576116544d05a1bba95efc0d6fcd220c62691b25367a3"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-settings-config/SKILL.md",
+      "bytes": 954,
+      "git_blob_id": "be9bd4ea57faeb36b1b7ebec84d223f48aae768a8a38f1ba45fc977acebf2026",
+      "sha256": "a8fba62617f20cc8e4a8dd7f4d55333f9affd0a68938076ee04461d4a29a2b30"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-shell-scripting/SKILL.md",
+      "bytes": 998,
+      "git_blob_id": "c0a181721c9927a589d7e42c3a3a77b9bb3ab984de013f5ebf8dea5f7bf47fb1",
+      "sha256": "884927bd2a962bbb953212b2d6921756d029a11e690334918c1c5be741562cff"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-sprachassistent/SKILL.md",
+      "bytes": 1549,
+      "git_blob_id": "3f0da62d0da0539c0309febaa6040f521d387958aee7b5383b5772f5712cbe78",
+      "sha256": "0c98b0c20db2a99b8e0cc65e80d925f6c9a1928c329bbec5d0ab5e09c66e539f"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-sprachprofile/SKILL.md",
+      "bytes": 2414,
+      "git_blob_id": "6121f494fd0e8a2fb54232d42ce8777494abfd8d32a03af193da66cdb79c9a4b",
+      "sha256": "9550ce67caecff46291f23313e077197b85d0d3fc418594d4d21f7ae6cb3ae9d"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-sql-engineer/SKILL.md",
+      "bytes": 1053,
+      "git_blob_id": "49f149211c4d49de0825bdc5371d7424497b0b2c41bccfead4b8e08cb34471ff",
+      "sha256": "c20e5e2dff7d738ecb678cf3e952d479b6e44c908a8199a47959256944a5401f"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-sqlalchemy-models/SKILL.md",
+      "bytes": 1014,
+      "git_blob_id": "c7c6d055825f036d091f843034eeed1f576cf4b2aadd9dafbb42a5bf671f349b",
+      "sha256": "af5e090a0a1b51ce3b10809cf4686e835cc0284cb6d8272bbdc0659b5d2ee76d"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-standup/SKILL.md",
+      "bytes": 883,
+      "git_blob_id": "953c4b79ac1968f806f071af13cf86c13441b1c3141b6dce5676a860fa4312a9",
+      "sha256": "70e234aeaf541a8941491a40695a69a0092385542bfc0acb09637b0a8d96cdab"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-svg-praezision/SKILL.md",
+      "bytes": 722,
+      "git_blob_id": "f8f9ff98e9597e70d4491b766e95b20dbeff77892aefc8270859657d205cc1a8",
+      "sha256": "bdab9320d76ef8a9d1295e815f2eb639341803275d47cd6363d2a06c9e032d34"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-swift-engineer/references/xcodegen.md",
+      "bytes": 3289,
+      "git_blob_id": "9a86922ec48c1bc28a5325ed49eb3146e1bbb4f9676b91c802a14ade8c7c24ca",
+      "sha256": "77599d122afd3437d9b585004f60d3a333079127aa945ecee4aa84788b9a00a6"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-swift-engineer/SKILL.md",
+      "bytes": 1509,
+      "git_blob_id": "7578dded4897438dd34d981f985911f9b6c14a483cc39db9295f39d918c757b9",
+      "sha256": "685d9cbc549de4396749e8ba4a6ee2d7fd3509d40a0f34bc3eb53117b42622f9"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-tech-debt/SKILL.md",
+      "bytes": 1040,
+      "git_blob_id": "588d1d728f1953786753e40a68ada5c2e9c02fb03a522bc60d83515fcd335fa5",
+      "sha256": "530b822464fe6286d689c1099cbec10a64c8185e4d94e47ec8ec2d2bcc70e37e"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-technical-documentation/SKILL.md",
+      "bytes": 1751,
+      "git_blob_id": "2355ad164a14c9934358e1f65ebd9c798d1b46b524521b0906524c5885f27b7a",
+      "sha256": "f0d30b88bd70a38f4c69d7816faf05836a3be8a0b563d45ba805fa8d1978d665"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-temporal-semantics/SKILL.md",
+      "bytes": 3322,
+      "git_blob_id": "aba18f958682da70079aa025cbddeb7f26505137a7ec8b4daf2689ab6c57c257",
+      "sha256": "57561ed6e08ca90b95f02e98e55be4973382e6258afa3834649ec56ef0b36ef0"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-testing/SKILL.md",
+      "bytes": 4012,
+      "git_blob_id": "e628ababc2644cefa5f31b5a005850464ff1bf3e6504335070a5579bf4b77cc5",
+      "sha256": "561a3f90de783b2c76ab20a3c5764c5475e4145ecfc5ed7f3bf45462ec159544"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-transmutation/SKILL.md",
+      "bytes": 2296,
+      "git_blob_id": "d639dbf8980a2944f520ac11f1dc763543d97faf228a988c8a2bdebc3409961c",
+      "sha256": "1a56f508d1a03e0244b38811b31378ee53356016719988bb2b9b5f60cf894a03"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-typescript-node/SKILL.md",
+      "bytes": 1135,
+      "git_blob_id": "e8b848c1b3084d0b2a867fa0bf35cffdc1dd6307a8d9828b4dca8e6abb11c788",
+      "sha256": "961c8e5f835d03019312b1d5c565fd86f6dba8d289bdef4062566aad513cb9eb"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-uca-r02-integration/SKILL.md",
+      "bytes": 2018,
+      "git_blob_id": "c6dd65d0309baa7f93facb5ea85a48723c85ca0b6b7c56027fb17dc9b286a44e",
+      "sha256": "84da7958f061556ea9e14f6eb355b64ce5ac81227354754dc9ffb6dc2fd09865"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-ui-test-stabilitaet/SKILL.md",
+      "bytes": 1407,
+      "git_blob_id": "ef470cf18a78398e27ee4c100a8375793b92f83ea01c31e98747299d638e596c",
+      "sha256": "beee9ed7be180184f767d5bc932e5417b483bdc380d952302b71f0883ee33410"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-uv/SKILL.md",
+      "bytes": 969,
+      "git_blob_id": "a34757ed19d4eff48b14eb2c28ff985ba2c3e4d24be57012ee9b295071a13181",
+      "sha256": "957d62141b933f97163e240e0061c7d6b052ef386ecdcf12903cff9c4726fc4c"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-verkaufsdaten/SKILL.md",
+      "bytes": 990,
+      "git_blob_id": "b8fc7ad72d247f951fb00fe979fd068ff3ee2f8b79e7fe3e22aab5c02f644157",
+      "sha256": "6eb4d7c8d3cf0afc08e94a1016163c464bcc4369e06a3492021b61c725404d2c"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-canvas/SKILL.md",
+      "bytes": 2246,
+      "git_blob_id": "7701ce700ba0a3146cec76c909348bf96bdd8e3732adbe8bf2a8a118602fd292",
+      "sha256": "a744541e51e5bd3058fe450c2afa421736f7a3b759da08e03f48f315c86fe98f"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-cycle/SKILL.md",
+      "bytes": 2179,
+      "git_blob_id": "d4b5b281727bf369677c65738184b91d3b737002b48baa45fea9df19e560ebca",
+      "sha256": "821286f6a043930689d904e6d0d13fbd4033cbc7461fcb5681987cc6e723fbb0"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-daemon/SKILL.md",
+      "bytes": 4219,
+      "git_blob_id": "f8b1d1457aab55905a23e7b7a6530e57f09ea14e1613976f7ff6af73f678b933",
+      "sha256": "3c835c2552fe25a0b95a42d60e62838c210bb9a550e0676392490b4e163e8cc4"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-decision-matrix/SKILL.md",
+      "bytes": 2312,
+      "git_blob_id": "a66dc9cc16a7bfbf7e42be67451190700313787df47e007e18c72c3dc334ba69",
+      "sha256": "d8a7f2a41ea8ad6d3b260c51572259c9c10693a6ff940c40d57ccf2d4aa41717"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-diagramm/SKILL.md",
+      "bytes": 2267,
+      "git_blob_id": "071456106e36b19133abba14eb18e879b67d4d1f05fa0bedd807c85b0b117c6a",
+      "sha256": "d83c185fd36575da46ad4901ba2576a6ec4cbec6167b205e99c1e357e4fdd9c9"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-handwritten/SKILL.md",
+      "bytes": 2320,
+      "git_blob_id": "be01507d2c64e4ddd85bbce3067bd8d5b2c25b04c2c5fd55ad5777d9bb9fb069",
+      "sha256": "2137ff9a8745cdd169812b92a4acc6b1cff8156cd900e6eb1760ec7a60de56aa"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-iceberg/SKILL.md",
+      "bytes": 2311,
+      "git_blob_id": "4d7ea6d2a70cc89eadc914a99c8bd2306f6776bf469514cc2be59c2737667a11",
+      "sha256": "b80f0a00f1bdf410afbb9fa19d5b111547ade64c8f145cb8c817c733fa39b74d"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-infographic/SKILL.md",
+      "bytes": 2234,
+      "git_blob_id": "fcf10bfd079296e9ba9fd78e38f09be75cc5f859a0ce3141dcc3d2f9fedf1c98",
+      "sha256": "9fb81d8b966fafb00bb85aa20d107dbabc90bd53e778e8d8d79ac17ca9e08b56"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/assets/charts.html",
+      "bytes": 14567,
+      "git_blob_id": "2477a35dbe6dc4dbbab6cc8853f854ea80e72f21f15d4b188d9b431842a2da72",
+      "sha256": "673cecff5d640a93894ab8ed4b317bb6e569c60e789a375d4c3ca2010ee57b31"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/assets/companion.js",
+      "bytes": 12965,
+      "git_blob_id": "b608accae23e4e3326d1e23f6a057935b4987424770529752698ec30c0b5f3d4",
+      "sha256": "79772b256b2e4c150f2ee751192561c4dac54089d6479943478486c1799391b9"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/assets/ui-template.html",
+      "bytes": 9730,
+      "git_blob_id": "1e1d5ae4bd0afc83fc32231282db5387e935381b265bf27176ad0c89742628b6",
+      "sha256": "2a3adb23ac89f3080e6efb9fb27881f7b02d8f65dc36f05976091571118939f4"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/assets/visual-daemon.html",
+      "bytes": 3807,
+      "git_blob_id": "06f4a73a745d16ed4adbd1cdf9ff8e376b1989fa780f609a10fb35f10a45af45",
+      "sha256": "e915390ef6a1b22087ae9006c3e28787899cbfc83c6d9afefcd09437b751ec83"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/assets/visualform-menu.html",
+      "bytes": 24672,
+      "git_blob_id": "abed56cf33592a7d01497c01fbed80b79bb00a4a6695e230b420b353d34e79ca",
+      "sha256": "8decf1988ae32c031e8ebd489f51d53d00d93d9528e0c01b11a99bd0065666bc"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/references/ui-contract.md",
+      "bytes": 5531,
+      "git_blob_id": "65932c7090bca2082836b28046f046c3ad217e790da19afcbd96f46b2b28eaff",
+      "sha256": "4b41ce9c85cb4c435d83b6b86dfa996eb32fbae4d0f9bacb2673d1d3b6420975"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/references/visual-companion.md",
+      "bytes": 2697,
+      "git_blob_id": "917ab8f78d49deb10a36924f6c2adcf49cf95b721bebf2800bc9fd67d01d8540",
+      "sha256": "7b40854f755f8a1fe05c902a118ee72a8a79a74b7e5274dcabb77132bbfd9c62"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/references/visualform-menu.md",
+      "bytes": 2806,
+      "git_blob_id": "76e10659b3016e3e01e080b43964ce4e436da4a6c7835a80594e307e6a904603",
+      "sha256": "6c0a9dd528a83b75e6226a34b12a5b13ac566255a6079858502059628076dc46"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/scripts/export_template.py",
+      "bytes": 1551,
+      "git_blob_id": "22f77a8dda0dfbebeea15b162030fb421506b282a6bfdfafa57858c1d6045776",
+      "sha256": "7ce9c10028442d16a36cfe4f82913b6d572973ee39065b4a14492d84d6a79f28"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/scripts/render_ui.py",
+      "bytes": 13047,
+      "git_blob_id": "7e81ac38ccb91277b62f8305f5727b9384443997edd545164a49f529bf90536d",
+      "sha256": "8b110e2ec9ad29bb8384e40e123324161c23f6ca6a7a965e7c0543a7f0e8d7b4"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/SKILL.md",
+      "bytes": 7228,
+      "git_blob_id": "394fd7d7560121c8b30f8342da270d11b70a0a1ad45fa273d16264bfaea848e6",
+      "sha256": "6c9845620908ae0540103944dace16f8dce47a1993d35b4c3a40d1b403ea8c7d"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/template/README.md",
+      "bytes": 5211,
+      "git_blob_id": "8bc2100afec4187be48bb90178133dd46a6dd8373d8c36fe195124ba81d79a8f",
+      "sha256": "2be7fb9e5763df1c6555464bb1ca0066ab367a73cf203e70260ccc2d746e0455"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/template/view.example.json",
+      "bytes": 1613,
+      "git_blob_id": "6d8528ca0c0a79dca802e9dd386d9046c915fba43ebd2bc02f77cdbebebe115e",
+      "sha256": "de8177157799c936ada7673533308d96734b4aff0211ba77aee35025a0ff9bb7"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-intelligent-ui/tests/test_render_ui.py",
+      "bytes": 9090,
+      "git_blob_id": "40f65859b3835402aea3aaf25a5a7c7dd6f7170254e7139c1301e614e31c0d9d",
+      "sha256": "280095966f280fcc38eada845d1cfcb7157ea862e359aa9aaa315ca2d2098e5b"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-layers/SKILL.md",
+      "bytes": 2207,
+      "git_blob_id": "41116ef2e0fc81fcf94b78dafce9adfffbb43bdc0e195f590f2a81c0d0dad039",
+      "sha256": "a6b5d6930368dfcbb176dc9b84a8f0a265852991cb07aa53f09be69dda8f5766"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-roadmap/SKILL.md",
+      "bytes": 2285,
+      "git_blob_id": "01c637d5a00950b0ffaceef13d0e88b845bbf0978fd79554073585635ac0f94f",
+      "sha256": "314ed70f2d1166d19d12f8a6639948a5244d03dbe340dce3464def25be422116"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-visual-sketch-notes/SKILL.md",
+      "bytes": 2200,
+      "git_blob_id": "2ec9f99911ad29ab71c0702768306c0c3095c2db9c63427ddacf69a49854718d",
+      "sha256": "e8fb627ea3f9d0215644061df55c64a9ee264f96a7c5af91f9a3f922be31b9df"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-web-engineer/SKILL.md",
+      "bytes": 1173,
+      "git_blob_id": "2f6d9758e012146a09d8f699b251403463136e650b43f16466f3a7b4c08b3efc",
+      "sha256": "18476adab69526333af61cb1f699eac0f06c8068ed303592fee83441ed62654b"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-webprojekt-briefing/SKILL.md",
+      "bytes": 2248,
+      "git_blob_id": "ceaa7e518dd099e0bcbac9133a0f3886a20cdaf5bd553ecfbba79bdcf789938b",
+      "sha256": "6aed5bfae6f675898cd36cd257107283052acdaf837c9ed2b6af7c027b671c24"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-webtexte-launch/SKILL.md",
+      "bytes": 1974,
+      "git_blob_id": "2fc35122cd1d200efc0f386feb73f7128ba3237df4e2bbfca6acb8a1d1af5fd6",
+      "sha256": "727e119b0860736c2b3e1a045859c69a3955a0ec4932870286b5c3bddc2b04b7"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-windows-batch-build/SKILL.md",
+      "bytes": 2334,
+      "git_blob_id": "8b5df731db7d3d63a6be0da732d48afb8f993480f0fb9359e7d57e9a32109b0d",
+      "sha256": "021060c76cc9e99081af6ae84e340ddf858d1a4272d630fbfbecf70274d1eacc"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-windows-projektstarter/SKILL.md",
+      "bytes": 3957,
+      "git_blob_id": "6672cde8c07cd7c0d1b26885e60ecd6870e5d6797382a62c3fbf4e11faef6908",
+      "sha256": "783c27c3db526ba757e001301847ae53125b94fd89ae4564a10e54311f3c23f7"
+    },
+    {
+      "path": "plugin_source/skills/sceeri-workbench-host-acceptance/SKILL.md",
+      "bytes": 2112,
+      "git_blob_id": "7588c01c37418815a1925b335c244fd2e45cf692fb16192b96de1f25391fc826",
+      "sha256": "3ea3d79fa3d9eb4d9504d8da728cccdec605d4c5c8e44e1ec93c3860700d49fe"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/agents/openai.yaml",
+      "bytes": 326,
+      "git_blob_id": "2f2fa8dcf84ae7e6be8f40c5e27c7ffba08926b25fa79efb87c06b415fafb711",
+      "sha256": "24dfc7d4411bc03e95c219cfdd0efabdbe726d52c436e6aebb0eec863911e84b"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/assets/icon.svg",
+      "bytes": 1738,
+      "git_blob_id": "fda6fd364da49f7529cb98bb42974c572f28bfc1f8877da59fb2245e7800e5ff",
+      "sha256": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/assets/toolstarter/examples/audio.example.json",
+      "bytes": 162,
+      "git_blob_id": "2f0f0f07f4db6a9470a1775385b82c24e3f5f39931ad65948ffec6044ed2148c",
+      "sha256": "b289a2195b98e7c62bbd00760ef43437717927446ba6483b5d90c7d403a746b8"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/assets/toolstarter/examples/electron.example.json",
+      "bytes": 359,
+      "git_blob_id": "39cf9116311f45c443b0cd213d428968cda1a538df6a22f77af84d461435a15c",
+      "sha256": "c1f6ee4355d43cce6d71e72ee680d1e18e38e8af878dbe5683d86cdc9fdf10c6"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/assets/toolstarter/examples/package.example.json",
+      "bytes": 997,
+      "git_blob_id": "a2a9f689a39775ceeb26835bd1e26a1ce954ea3bdd21087a7206314550b99168",
+      "sha256": "b09a5bf87e2f6362777a6fd6508b5cc9d0315be8c8d5529059cbe0a877a6243b"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/assets/toolstarter/HANDOFF.md",
+      "bytes": 8393,
+      "git_blob_id": "885faf7e0f5bf8625e6f0f8ac557b65b411ae6ee5b47292a55ab3173caf03b58",
+      "sha256": "9da214e8e0e6956164b3bca05436acd34e126049cd56fa092463b748a5d6e6cc"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/assets/toolstarter/packaging_tools.py",
+      "bytes": 20544,
+      "git_blob_id": "dc5f28e8146fa432cb1818d32a8bcd28c98e65d59e9b5384023e957dea64acef",
+      "sha256": "527a989bf4cbd745c8c2da56a25485e02e1023d05e611d6e871a62afea1ee83e"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/assets/toolstarter/README.md",
+      "bytes": 9046,
+      "git_blob_id": "73424644683d774a58d56bb351d197a2016d1260bf1ec68edc06bcf326a928ef",
+      "sha256": "03ee48bda39d3b56d2cc75e6952ee24bb489078bbf54ae9d003acfba24e9719f"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/assets/toolstarter/STARTEN.bat",
+      "bytes": 245,
+      "git_blob_id": "926ace1e37f3d66b177258a463a1af89806f8090c86ab0c882906a8461caaab2",
+      "sha256": "5eb1156a55a68709841d70c0b971bdc0d10973aba48fe782e07cd681c9362be4"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/assets/toolstarter/STARTEN.ps1",
+      "bytes": 8677,
+      "git_blob_id": "1bfa2b280f2b2a4fa5c28fea8d4b4c5c85216a5199ef3fbaabc57e74e4a2674b",
+      "sha256": "cb2aeff4eaa20739f8dbb66e6a6fc7eb3591e6d8c1cd228e46c5d035d02a57e5"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/assets/toolstarter/tools.json",
+      "bytes": 101,
+      "git_blob_id": "1f8e1a7819e063c0ea02778a7eb62b89f46899d84aed85c4a5c721e2695c7a04",
+      "sha256": "d341d67e290f5aa6417f8a32df3eba2ab7a1ada1934d002281a9717b44bea689"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/assets/toolstarter/toolstarter.py",
+      "bytes": 33687,
+      "git_blob_id": "bb177e2a102645e60c2bcfc213c05299f70d77dd1b58bb389d212a505f6c0a21",
+      "sha256": "df8a89d53ebb8e1c31537a7a2f3554346f68c67dc16977c7d9c137f9deeec3a0"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/audio-video.json",
+      "bytes": 934,
+      "git_blob_id": "3c63794cc3520a273b86ed55fa732568b14377722055b249960eb141bfdbbc9a",
+      "sha256": "1ab0d35635ee4d32621e8f7625a9b99eda6ccecf102fad52c068c2a97a8385fd"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/containers.json",
+      "bytes": 681,
+      "git_blob_id": "5b56dc92db60edbe109fe9ce4fa9641a4b40403e8ef236e5e4e9779d3f5e51ce",
+      "sha256": "10026ebdecbed7ce39d3b9e96acdc12e1f7c07a42d277f1acff0e7a36778460f"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/data-tools.json",
+      "bytes": 751,
+      "git_blob_id": "ac43437f1053eb78526f3e80e48b8a26c45241c46ee67a558a8c8ac40251538f",
+      "sha256": "da8930bcd9ebce7275a3b46aaca89764b698a5f0f0cf4fe4bc04259414c67f4b"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/dotnet.json",
+      "bytes": 712,
+      "git_blob_id": "a069b76674bc32322f23276d871d45feb5947bc616007490e078be4328f9edde",
+      "sha256": "ce5e936e4f27b50aaa4559c5af6b0f4fc8e55ff6202a32ca52404b34297aeb6b"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/electron.json",
+      "bytes": 894,
+      "git_blob_id": "31777a3f2971f9ebcd1742de44ad61795c8c1b57a10e27b1ab01bae85b0a83a4",
+      "sha256": "4e617d6dce5bed9d394f769b58a26091f79e88355a1054b654a9ddfbdd7ea6c1"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/git.json",
+      "bytes": 692,
+      "git_blob_id": "3a1034d38433adb26d75289876fe673d25a16fe7e86f28bab6a0cdd711326c7f",
+      "sha256": "8fa8095da0c5b005c69e20b8362f570d9a4055002e406ce930e18209e401a246"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/graphics.json",
+      "bytes": 877,
+      "git_blob_id": "1df74c07b71a8580bb2ff6d5b55f19952cc20d25d5df4f6b7901a312da790075",
+      "sha256": "b4af9b2e6ff344995b4e79b7ca86c68fe0eff3aada18e6741b6d34052e0f7e48"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/gui.json",
+      "bytes": 882,
+      "git_blob_id": "ddabff298c44cce24eedbe04cc34913ecf267dd344948db9adbbdee247b91d8e",
+      "sha256": "4839804a6b22920c6c99e5b1ee28c3c5dd44772e4826534affe23c0e63fb0bd6"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/java.json",
+      "bytes": 698,
+      "git_blob_id": "ce12fb940c0c964bc853c9a0571a619396263d8e73a442638a7af383e13849ed",
+      "sha256": "d922eb823bdffac27b5cef2759f755f9c5de16debc98e8a5f5e879d5e8a7b17a"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/native-build.json",
+      "bytes": 714,
+      "git_blob_id": "745e6da9035c6827101eb70fee73ec417e6c1a103f5500e1a1046f5792892a19",
+      "sha256": "736053893ff7c5361171e297137e2e4aef5946fbd8214021ba5084008676325f"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/node-npm.json",
+      "bytes": 859,
+      "git_blob_id": "fdbda88414a3c33e5c0308b4bd6d08768616b37e47fe1a985c6c2e3c58da6dbb",
+      "sha256": "e3212380011450083d7f5ac7881faad8319c8d4c93c7685fa44f8356003a660c"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/packaging.json",
+      "bytes": 777,
+      "git_blob_id": "1bad7741255ca1cd04f2b151b8041442543b83f12e4fe176210128aca768021d",
+      "sha256": "fad4199cd92c4a0e711a97ea6b976088a8d6918d6ea5809e33d8610496719579"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/python.json",
+      "bytes": 919,
+      "git_blob_id": "9100f930c7c74fce43a275c17ae3a5d0fb2c33626614169a4817f9b58dd71ab0",
+      "sha256": "1861712d35db70d2237852d402be90ea6b1313a0e8ea8de50df9ce64432ef3aa"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/quality.json",
+      "bytes": 708,
+      "git_blob_id": "58be2ce26c03e6c4ff5953a0740873b514e354e1fe2b86ada83124024bab0a95",
+      "sha256": "58761ab895b000a69602cdedeb49807fee5d57da0fdd3e029680d3974187c85d"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/rust-go.json",
+      "bytes": 653,
+      "git_blob_id": "5d7dbb96fd78da4ef19b9f233e9cf472e8decf6f8308de551955668ad1c67cf4",
+      "sha256": "249ec1bc5031cd00d2875c3bd3ae0b1e32c0235ee755b56af09b8b1163200a8f"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/toolstarter.json",
+      "bytes": 680,
+      "git_blob_id": "7c8de941c995de5c87aa6ee135ac6a8814d92c0c78b4865fe51d6731d80a77e0",
+      "sha256": "47ca5a7a47f922739a53bf0477ee900b77859b6309c0ade9d95191b941178f57"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/cards/windows-tools.json",
+      "bytes": 745,
+      "git_blob_id": "5723509219aeca041f7cf79ff4b3412b0c1b07b40be3247d821c9804b7bf49bb",
+      "sha256": "7974d5a1d7ed090c0c9dbd20f6d3431dc451a324927d48b49e4ce11b2eaf048a"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/catalog.md",
+      "bytes": 2945,
+      "git_blob_id": "7f08bab34c5919c388d95f0fd006a3b7070d78d9c1d30c13f2999d103c141681",
+      "sha256": "9f4b2c71d02f11fdf4dfcf0cfcddd64fabcb3db1046b5c2b7ccd72a05ead583f"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/references/integration.md",
+      "bytes": 6402,
+      "git_blob_id": "f3e4b277fceefd84b121c6874f8a0562a969e06697470c2de68ebad371508943",
+      "sha256": "0cf711b063889527e08b1d14e274d2b9e6a13466bd93714d938125a024a3e931"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/SKILL.md",
+      "bytes": 6183,
+      "git_blob_id": "ec530a8484fe03ca90b62b72799976c3096844e02999d3373f42afdc995245e1",
+      "sha256": "308f36b61de3a7fc937df9a5512d8d4d5c3948d96b2349fe2f9f8ae248ed7ad2"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/tests/test_packaging_publication.py",
+      "bytes": 5119,
+      "git_blob_id": "f6e6fededb832bc96de6c8c9a6fb0f7c3b46d8dbb157d2168f35be140576304d",
+      "sha256": "3186b4d689d9e9d5b87b5cba799ea2b43ac406c3f84ed7af5bf26ec3641d2d97"
+    },
+    {
+      "path": "plugin_source/skills/toolstarter-coding/tests/test_windows_starter_contract.py",
+      "bytes": 2506,
+      "git_blob_id": "aef7b492e91e6461cb587ff11d362cb139cf08636c6901519206e3961b1c9d28",
+      "sha256": "dd44ab38b26ee85ebe832a4de8dd5f32edd8bfa4fbecda66e95cd6ddc7949a0e"
+    }
+  ],
+  "production": "HOLD"
+}

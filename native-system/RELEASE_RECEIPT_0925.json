@@ -1,0 +1,79 @@
+{
+  "schema": "coding-profi-release-receipt-v1",
+  "version": "0.92.5",
+  "prior_version": "0.92.4",
+  "source_commit": "ed1403f840f5779d6a12f953fe699fbb3c56e1585f99fd10e5f724bda99f1ba6",
+  "archive": {
+    "sha256": "40880b7a7c2db4e68cecaec6426269cc33283e209c86ba277a23c18e341cca83",
+    "files": 5,
+    "zip_integrity": "PASS"
+  },
+  "source_archive_sha256": "96b2ed7f4a2989af0d4256174a4fa46612e55c35bbf1ab2a940776dc0e827ea0",
+  "installation": {
+    "status": "VERIFIED_INSTALLATION",
+    "scope": "private personal",
+    "files": 293,
+    "skills": 142,
+    "added": 0,
+    "removed": 0,
+    "updated_overlay_files": 5,
+    "unexpected_non_overlay_changes": 0,
+    "unchanged_public_safe": 287,
+    "manifest_versions": [
+      "0.92.5",
+      "0.92.5"
+    ],
+    "host_behavior": "OPEN",
+    "private_raw_archive": "OPEN"
+  },
+  "static_checks": [
+    [
+      "overlay exactly 5 existing paths",
+      "PASS"
+    ],
+    [
+      "preserve skills/sceeri-adaptive-system-administrator/SKILL.md",
+      "PASS"
+    ],
+    [
+      "preserve references/unified-system-engineering.md",
+      "PASS"
+    ],
+    [
+      "preserve references/nlp-koordination.md",
+      "PASS"
+    ],
+    [
+      "metadata plugin.json",
+      "PASS"
+    ],
+    [
+      "metadata .codex-plugin/plugin.json",
+      "PASS"
+    ],
+    [
+      "actual latest persona boundary",
+      "PASS"
+    ],
+    [
+      "actual oversized overlay",
+      "PASS"
+    ],
+    [
+      "same status count not same meaning",
+      "PASS"
+    ],
+    [
+      "original metric includes non-defect counterevidence",
+      "PASS"
+    ],
+    [
+      "explicit target case safeguards present",
+      "PASS"
+    ]
+  ],
+  "source_readbacks": "3/3",
+  "mirror": "native-system/PLUGIN_SOURCE_RECEIPT_0925.json",
+  "production": "HOLD",
+  "public_release": false
+}

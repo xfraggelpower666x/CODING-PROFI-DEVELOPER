@@ -1,0 +1,37 @@
+{
+  "schema": "coding-profi.learning-experience.v1",
+  "id": "CP-LM-0011",
+  "outcome": "PARTIAL",
+  "scope": "own native and private plugin evolution; external bot export static inspiration",
+  "basis": "03c8d7eb8f8b27a790a96895d0a68dbfc7ce8b039feb90a55bf70e74f512be3f",
+  "observation": "External archive exhibits 999-character persona with semantic status substitution, older compact candidate priority, no-evolution flag mapped to default selection and self-reported 5/5 despite non-defect counterevidence. Existing native semantics cover general invariants, transfer and learning. Specific field and metric cases were under-specified; native admin character section absent from installed 0.92.4.",
+  "evidence": {
+    "revision": "ed1403f840f5779d6a12f953fe699fbb3c56e1585f99fd10e5f724bda99f1ba6",
+    "path": "native-system/RELEASE_RECEIPT_0925.json",
+    "kind": "STATIC_SOURCE_COMPARISON_AND_DIRECT_RELEASE_INVENTORY"
+  },
+  "method": "Read untrusted archive without execution; compare existing contracts; append narrowly scoped clauses; validate source overlay and mirror.",
+  "learning": "Strong transfer preserves binding meaning, final field semantics and genuine end-to-end effect; metric validity needs stable denominators and separate evidence categories.",
+  "validity": [
+    "Own candidate and exact private release",
+    "Static contrast cases; no independent host proof",
+    "No imported code"
+  ],
+  "counterevidence": "Current source and inventory verified but runtime effects not independently assessed; no general quantified quality improvement.",
+  "transfer": "CANDIDATE",
+  "status": "OBSERVED",
+  "understanding_delta": {
+    "kind": "PRÄZISIERT",
+    "prior_refs": [
+      "CP-LM-0010"
+    ],
+    "observation": "A semantics-preserving transfer requires end-state field checks, semantic contrast and stable evidence denominator.",
+    "validity": [
+      "Constrained host and material metric/semantic change"
+    ],
+    "counterevidence": "Runtime parity remains open",
+    "affected_decisions": [
+      "ADAPT 3 existing native contracts; preserve LiveCircle and learning store"
+    ]
+  }
+}
