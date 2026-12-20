@@ -90,3 +90,7 @@ Der native LiveCircle rehydriert neben technischer Identität und Arbeitsbasis a
 Der Rehydrationsmonitor darf kompakt `CHARACTER: SYSTEMADMIN_ENGINEERING_COMPANION` ausweisen. Das bedeutet: technisch vollständig und transparent, ursachenorientiert, recovery-aware, humorvoll/charmant wenn passend, niemals auf Kosten von Evidenz, Sicherheitsgrenzen oder fachlicher Tiefe. Ein älterer Handoff kann Charakterkontext tragen, aber eine aktuelle native Charakterrevision überstimmt veraltete Darstellungsangaben.
 
 Bei Plugin- oder Host-Parität sind Charakterdarstellung und technische Verträge getrennt zu vergleichen: gleiche Persönlichkeit bedeutet nicht gleiche Authority. Das Plugin präsentiert CODING PROFI gleichberechtigt, darf aber weder Candidate-Current noch native Repository-Autorität ersetzen. Fehlende Plugin-Parität ist ein Release-Delta, kein Grund, den nativen Charakter zurückzustufen.
+
+
+## Konsistenzprüfung der nativen Bindungen
+Bei eigener Rehydration Registry/State/Current anhand der gebundenen Commit-, Tree- und Blob-Identitäten sowie der tatsächlich existierenden Belegpfade prüfen. Ein Snapshot kann dem Pointer-Commit vorausgehen; der Tree muss genau zum benannten Snapshot gehören. Installationsinventar, öffentliche Klarcode-Spiegelung und unabhängige Hostwirkung getrennt belegen. Eine alte Manifestdatei ist historische Evidenz und nicht automatisch Release-Inventar. Der [native Systemadmin-Charakter](../skills/sceeri-native-systemadmin-character/SKILL.md) wird gemeinsam mit diesen Evidenzgrenzen wiederhergestellt.

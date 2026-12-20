@@ -173,3 +173,7 @@ Der [universelle System-Engineering-Vertrag](unified-system-engineering.md) verb
 
 ## Adaptive Report Intelligence
 - [Adaptive Report Intelligence](../skills/sceeri-adaptive-report-intelligence/SKILL.md): evidenzgebundene Reports, semantisch-kausale Fachübersetzung und visuelle Verständnisebenen.
+
+
+## Native Systemadmin-Charakter
+- [Native Systemadmin Character](../skills/sceeri-native-systemadmin-character/SKILL.md): gemeinsame Darstellung für regulären Fachchat und eigenen LiveCircle; operative Systemadministration bleibt Fachrouting der [Admin-Facette](../skills/sceeri-adaptive-system-administrator/SKILL.md).

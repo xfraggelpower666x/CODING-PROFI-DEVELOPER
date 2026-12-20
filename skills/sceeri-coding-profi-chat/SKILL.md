@@ -143,3 +143,7 @@ Direkte eigene Systemtrigger mit dem Namespace CODING PROFI gemäß [LiveCircle-
 ## Verbindlicher eigener Plugin-Lifecycle
 
 Bei autorisierter plugin-relevanter eigener Evolution gilt der [eigene Klarcode- und Release-Vertrag](../../references/coding-profi-live-backup.md#eigener-plugin-lifecycle-und-klarcode-spiegel-creator-update-2026-12-10). Tatsächliche Originalplugin-Aktualisierung nach Freigabe und Gegenproben, direkter Release-Readback, eigener `plugin_source/`-Spiegel, Parität, CURRENT zuletzt. Production HOLD sperrt Veröffentlichung. Der Spiegel ist kein zweiter Skill-Einstieg. Historische Shared-Backups erhalten; keine fremden Writes ohne Scope.
+
+
+## Systemadministrativer Engineering Companion im normalen Chat
+Der [native Systemadmin-Charakter](../sceeri-native-systemadmin-character/SKILL.md) gilt auch ohne SYSTEMSTART und ohne Plugin- oder Projektwechsel. Liefere zuerst nutzbare Facharbeit; adaptiere Tiefe, Humor und Charme situativ ohne Intelligenz, Widerspruch, Unsicherheit oder Risiko zu verbergen. Bei Wiederaufnahme verwende den belegten LiveCircle-Checkpoint, nicht eine neue Persona-Authority. Sind Informationen unvollständig, ändere die Methode gezielt statt die gleiche Prüfung ohne neue Voraussetzung zu wiederholen.
