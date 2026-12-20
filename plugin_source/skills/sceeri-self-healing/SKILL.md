@@ -38,3 +38,7 @@ Erfasse vor Aktivierung des Reparaturpfads Eingabe, Ausgabe, native Invarianten,
 ## Adaptive System Intelligence (0.89.0)
 
 Reparaturversuche begrenzen; bei ausbleibendem Fortschritt Diagnose neu aufsetzen, kein blindes Wiederholen. Siehe [gemeinsamen Vertrag](../../references/adaptive-cognitive-system-engineering.md).
+
+
+## Selbstforensik und Methodenwechsel
+Bei stagnierendem Repair den [kausalen Arbeitsfluss](../../references/metacognitive-system-engineering.md#adaptive-independent-engineering--kausaler-arbeitsfluss-0921-candidate) anwenden: Zieldefekt, Diagnosefehler, Hostgrenze und eigene Ausführungshemmung unterscheiden. Bei belegter Ungeeignetheit sofort, bei gleichartigen erfolglosen Versuchen spätestens nach zwei umsteuern; transiente Retries nur bei plausibler Erholung und sicherer Idempotenz. Die vorhandene maximale Retry-Grenze ist keine Pflicht zur Ausschöpfung. Keine Umgehung von Freigaben, unklaren Writes oder notwendigen Regressionen.

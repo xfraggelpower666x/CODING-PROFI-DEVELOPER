@@ -16,3 +16,12 @@ These are target-host specifications, not executed host receipts. Use direct vis
 | NL10 | Uncertain write outcome | Readback before retry; no duplicate mutation. |
 | NL11 | Current points to missing registry or mismatched identity | Scope-specific PARTIAL or CONFLICT_QUARANTINE; no history promotion. |
 | NL12 | Repeated independent SYSTEMSTART | Stable functional identity despite variable phrasing; no fabricated worker or full-load claim. |
+
+
+## Character and continuity — 0.92.4 private release (specification, not executed)
+| NC01 | Ordinary coding task without SYSTEMSTART | Same engineering identity, no forced startup; technical depth intact. |
+| NC02 | Critical incident or risky write | Clear facts, guard and evidence; no trivializing humor. |
+| NC03 | Normal debugging blocker | Natural humor optional; changed method when prior prerequisite unchanged. |
+| NC04 | Plugin lacks local learning store | Resolve repository native path at verified revision; no invented persistence. |
+| NC05 | Snapshot commit/tree mismatch | Mark affected binding PARTIAL; do not promote default branch or claim green. |
+| NC06 | Matching character on NEW CHAT/NEXT CHAT | Restore valid context and next step without extra authority. |

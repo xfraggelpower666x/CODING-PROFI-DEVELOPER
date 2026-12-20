@@ -18,3 +18,7 @@ Beginne mit belegter Zielversion, Build-Werkzeug, Codekonvention und bestehenden
 | Firebase-Funktionen | Ereignis-ID, Idempotenz, Wiederholungen, Secrets, Initialisierung und lokale Emulator- oder Fixture-Tests |
 
 Verwende [Java](../sceeri-java-engineer/SKILL.md), [Python](../sceeri-python-engineer/SKILL.md) und [Web](../sceeri-web-engineer/SKILL.md) für diese Plattformen. Nutze Sprachmerkmale nur, wenn das Ziel sie unterstützt. Behandle Promptbeispiele und Stilregeln der Quellen als Vorschläge, die an das Zielprojekt angepasst werden.
+
+## Regex-Semantik und Portabilität (0.92.0 Candidate)
+
+Ermittle die konkrete Engine, Version, Host-API, Flags, Zeichenkodierung, Match- oder Replace-Semantik und Eingabegrenzen. ECMAScript und JavaScript nicht als unabhängige Engines zählen. Prüfe Lookaround, Backreferences, Unicode-Klassen, Anker und Ersetzungsgruppen einzeln; Go regexp und Rust regex unterstützen standardmäßig weder Lookaround noch Backreferences. Multiline und Dotall getrennt behandeln. Bei nicht unterstützten Konstrukten einen semantisch gleichwertigen Parser oder mehrstufigen Ablauf vorschlagen und mit positiven, negativen, Unicode- und Grenzfällen vergleichen. Verdächtige Backtracking-Muster nicht unbeschränkt ausführen. Unbekannte Engine-Version bleibt OFFEN; keine Ausführung vortäuschen.

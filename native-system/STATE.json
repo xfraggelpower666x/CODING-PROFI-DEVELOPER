@@ -6,12 +6,12 @@
   "production": "HOLD",
   "base_before_evolution": "00795e19ed064143eed5d44a1df602b68a61b1be1af88cfcc3414381f30bca64",
   "production_head": "6de4049eb26135116893b18b6db24016f9f0c1c46e43d0717e20f4c9622e4655",
-  "plugin_release": "splugrel_6b27e61c344c8191b19b07ee88cb0ad2",
+  "plugin_release": "splugrel_6b27ebab4cc8819187fd6cf467122d90",
   "creator_synthesis": "retained",
   "own_line": "native-live-evolution",
   "project_line": null,
   "host_acceptance": "PARTIAL",
-  "next_open": "Full remote byte parity / plugin_source mirror reconciliation, remaining independent host behavior, MI-06 primary source availability, targeted SCEVI repair",
+  "next_open": "Independent 0.92.4 host behavior; default-branch bootstrap discovery still stale under Production HOLD; private raw archive; MI-06 and targeted SCEVI repair",
   "handoff": {
     "goal": "Native live system evolution",
     "scope": "Candidate only",
@@ -19,22 +19,22 @@
     "backup": "backup/coding-profi-0.92.0-pre-native-live",
     "pending": [
       "remaining independent host behavior beyond verified SYSTEMSTART rehydration",
-      "full plugin 0.92.3 remote-byte/mirror parity",
       "CG/CS/WB behavioral acceptance",
       "remaining Uncle Bob source audit",
-      "private .app.json exact backup and raw archive byte verification"
+      "private .app.json exact backup and raw archive byte verification",
+      "0.92.4 independent host behavioral cases; default-branch bootstrap remains 0.92.0 under HOLD"
     ]
   },
   "cost_policy": "ZERO-ZERO-ZERO",
   "plugin_source": {
-    "release": "pluginrel_6b19f17a7d1c8191ab7e30dc0b7afdd4",
-    "status": "PARTIAL",
-    "mirror_files": 279,
-    "original_files": 280,
+    "release": "splugrel_6b27ebab4cc8819187fd6cf467122d90",
+    "status": "PUBLIC_SAFE_TREE_PARITY_VERIFIED; PRIVATE_RAW_ARCHIVE_OPEN",
+    "mirror_files": 292,
+    "original_files": 293,
     "excluded": [
       ".app.json"
     ],
-    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT.json"
+    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0924.json"
   },
   "adaptive_causal_continuity": {
     "base": "18d9838c57ce92c536b134faa6f4f56400deb05e5924297d74c8747443d7e346",
@@ -212,7 +212,7 @@
     "previous_version": "1.0.0",
     "integrity": "candidate-integrity-0921-source-r02-20261216.json"
   },
-  "release_receipt": "native-system/RELEASE_RECEIPT_0921.json",
+  "release_receipt": "native-system/RELEASE_RECEIPT_0924.json",
   "mi06": {
     "decision": "COMPOSE existing native template, semantic preservation and delivery capabilities; no new skill or runtime",
     "status": "PARTIAL_PRIMARY_REFERENCE_UNAVAILABLE",
@@ -254,6 +254,18 @@
     "systemstart_rehydration": "OBSERVED",
     "full_remote_byte_parity": "OPEN",
     "historical_mirror": "PARTIAL_STALE",
+    "production": "HOLD"
+  },
+  "adaptive_character_continuity": {
+    "source_commit": "0e3d926bbceea212deb279b1e3560c9cd91c5c6c8240c6cc9f1f6f96c372e97c",
+    "base": "d17c473131b4f042f7231389b92c52a051083976f76f6d14429aa522af6d055d",
+    "backup": "backup/coding-profi-pre-plugin-mirror-0923-20261220",
+    "plugin_version": "0.92.4",
+    "plugin_release": "splugrel_6b27ebab4cc8819187fd6cf467122d90",
+    "receipt": "native-system/RELEASE_RECEIPT_0924.json",
+    "mirror": "native-system/PLUGIN_SOURCE_RECEIPT_0924.json",
+    "character": "SYSTEMADMIN_ENGINEERING_COMPANION",
+    "host_behavioral_acceptance": "OPEN",
     "production": "HOLD"
   }
 }

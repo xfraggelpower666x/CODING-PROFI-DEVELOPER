@@ -17,3 +17,7 @@ Prüfe Pfade, Anker und Beispiele gegen die Quelle. Gib bei Kommandos an, welche
 ## Projektmanifest und zweisprachige Übergabe
 
 Verwende bei einem entsprechenden Auftrag die [Projektkarten](../../references/projektkarten.md). Prüfe dabei die Übereinstimmung technischer Werte und Referenzen über beide Sprachfassungen.
+
+
+## Evidenzgebundene Reports
+Für System-, Analysis-, Audit-, Repair-, Development-, Evolution-, Error-, Handoff- und Executive-Reports verwende [Adaptive Report Intelligence](../sceeri-adaptive-report-intelligence/SKILL.md). Technische Dokumentation und vollständige Artefakte bleiben unverändert zuständig; die Report-Facette übersetzt denselben belegten Sachstand zielgruppengerecht.

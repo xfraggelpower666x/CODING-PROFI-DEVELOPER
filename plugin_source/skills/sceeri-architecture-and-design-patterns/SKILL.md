@@ -26,3 +26,7 @@ Für einen Systementwurf oder eine Architekturprüfung vertiefe Datenfluss, Vert
 ## Gegenprobe für Architekturänderungen
 
 Prüfe bei Änderungen über eine Komponentengrenze die betroffenen Aufrufer und ihren Kompatibilitätsvertrag, die Reihenfolge von Migration und Umschaltung sowie einen durchführbaren Rückkehrweg. Führe je betroffenem Pfad die erwartete Gegenprobe und das tatsächlich beobachtete Ergebnis. Wenn eine Migration nicht rückwärtskompatibel ist, benenne die Wiederherstellung oder den vorgesehenen Roll-forward und die benötigte Evidenz. Entwurfsentscheidungen erhalten erst nach beobachteter Abnahme den entsprechenden Projektstatus.
+
+## Adaptive Lösungsmuster (0.92.0 Candidate)
+
+Extrahiere aus geprüften Beispielen die Relation Ereignis -> Zustand -> Seiteneffekt -> Beobachtung, nicht die konkrete Fremdimplementierung. Dokumentiere Voraussetzungen, Invarianten, Gegenbeispiele und Zielvertrag. Bei asynchronen Ereignissen bewusst zwischen sequential, concurrent, restartable und droppable entscheiden; Verlust zulässiger Ereignisse und verspätete Ergebnisse prüfen. Formularvalidierung von tatsächlicher Speicherung trennen; ein Timer belegt keinen Erfolg. Teste mit kontrollierten lokalen Fixtures: doppelte Ereignisse, Fehler, Abbruch, veraltete Antwort und Wiederaufnahme. Nur bei beobachteter Wirkung das Muster als geeignet bestätigen.

@@ -176,3 +176,7 @@ Für personalisierte Anweisungen zur Python-Arbeit in Codex Desktop route direkt
 ## Scriptable und PowerShell
 
 Ein Scriptable-iOS-Skript, Kurzbefehl oder Widget geht an [Scriptable](../sceeri-scriptable-ios/SKILL.md). Ein PowerShell-Skript oder ein belegter Aufruf von `powershell.exe` oder `pwsh.exe` geht an [PowerShell](../sceeri-powershell-scripting/SKILL.md). Wenn eine Batch PowerShell aufruft, prüfe die Schnittstelle gemeinsam mit [Windows Batch](../sceeri-windows-batch-build/SKILL.md). Bei Git oder GitHub in Verbindung mit Windows, Batch, PowerShell, Bundle oder lokalem Checkout verwende [PowerShell Git](../sceeri-powershell-git/SKILL.md). Browser- und Node-Zuordnung folgt der belegten Toolchain.
+
+
+## Adaptive Fachkompetenz
+Die bestehende NLP-Koordination nutzt bei unklarer oder unvollständiger Kompetenzdeckung den [Meta Skill Creator](../sceeri-adaptive-meta-skill-creator/SKILL.md). Dies gilt für Analyse ebenso wie direkten Codebau, NLP und hybride Projekte. Bestehende Fachrouten und Toolchains bleiben zuständig. Kein zusätzlicher Startbefehl oder Pflichtbericht.

@@ -45,3 +45,15 @@ Fähigkeitslücken durch konkrete Fehlersignatur und Gegenprobe begründen; vorh
 ## Metakognitive Vertiefung (0.90.0)
 
 Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../references/metacognitive-system-engineering.md) bedarfsgerecht anwenden: Problemrahmung prüfen, unterscheidende Gegenproben wählen, Wirkung und Bestandsinvarianten verifizieren. Bestehende Zuständigkeiten und Freigabegrenzen bleiben maßgeblich.
+
+
+## NLP-first fachliche Quellensynthese
+Bei Inspirationsquellen für die eigene Entwicklung führt der [NLP-Primat](../../references/nlp-koordination.md#nlp-primat-bei-eigener-kompetenzentwicklung) die fachliche Auswahl und Adaption. Die vorhandenen Sicherheits-, Herkunfts-, Lizenz-, Scope-, Backup-, Readback- und Release-Gates bleiben verbindlich; sie sind keine alternative Denkautorität. Die per-candidate Felder dokumentieren bei relevantem Update die bereits erschlossene Entscheidung, nicht eine Pflicht, jede Idee mechanisch zu modellieren. Nutze vorhandene, belegte externe Quellen im auftragsrelevanten Umfang; keine fremde Aktivierung oder unautorisierte Ausführung. Ist eine vorhandene native Kombination ausreichend, verwende sie statt zusätzlichem Code oder redundantem Skill. Eine echte deterministische Funktionslücke kann weiterhin eine geeignete optionale mechanische Verbesserung begründen. Belege beobachtbare Kompetenzwirkung getrennt von Quellintegration und Toolfunktion.
+
+
+## Adaptive Abstraktionsentscheidung
+Unterscheide eine projektspezifische Lösung, ein unter bestimmten Bedingungen wiederverwendbares Muster und eine belegte allgemeine native Kompetenzlücke. Abstrahiere den Mechanismus und seine Grenzen statt die Fremdarchitektur. Prüfe zunächst vorhandene Fähigkeiten und Kombinationen; bestätige Transferwirkung durch geeignete Gegenprobe, nicht durch neue Skill-Namen oder bloße Testerfüllung. Keine Pflichtformalisation, keine neue Persistenzautorität; bestehende Sicherheits- und Release-Gates bleiben bindend.
+
+
+## Situative Kompetenzentwicklung
+Der [Meta Skill Creator](../sceeri-adaptive-meta-skill-creator/SKILL.md) darf innerhalb des autorisierten Auftrags eine neue linguistische Arbeitsmethode entwerfen, gegen positive und negative Fälle prüfen und kontextuell anwenden. Dies ist weder Installation noch persistente Registrierung. Wiederverwendbare Kandidaten benötigen belegte Wirkung, Abgrenzung zu bestehenden Fähigkeiten, Herkunft, Gültigkeitsbedingungen und autorisiertes eigenes UPDATE mit den vorhandenen Release-Gates. Keine Selbstfreigabe, keine Änderung fremder Systeme.

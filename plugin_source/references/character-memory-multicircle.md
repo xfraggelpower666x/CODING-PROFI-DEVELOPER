@@ -50,3 +50,7 @@ Keine gemeinsame Revision, kein globaler Pointer, kein übergreifender Lock ohne
 5. Lernhypothese ohne Outcome: `VORGESCHLAGEN`, nicht Wissensregel.
 6. Beziehungsangabe ohne belegte Quelle: `OFFEN`, nicht als Erinnerungsfakt zeigen.
 7. Fremder Write ohne Freigabe: `WRITE_BLOCKED`.
+
+
+## Relationale Regeneration bei projektgebundenen Korrekturen
+Wenn eine technische Projektaussage durch bestätigte Korrektur ihre aktuelle Gültigkeit verliert, prüfe bei relevantem Wiederaufleben auch die daraus abgeleiteten Zusammenfassungen, Empfehlungen, Handoffs und abhängigen Zustände. Ein älterer gültiger Stand wird nicht allein durch den Wegfall, Nichtzugriff oder die Unlesbarkeit einer neueren Korrektur wieder aktuell. Erhalte die belegte Korrekturbeziehung und ihre Gültigkeitsbedingungen im bestehenden zuständigen Handoff; bei fehlender Quelle bleibt die aktive Aussage offen und wird gezielt neu geprüft. Historische Originale nicht löschen oder global umschreiben. Keine automatische Speicherung, fremde Memory- oder Löschautorität; persönliche Erinnerung und Löschwünsche folgen den tatsächlichen Produktkontrollen und Nutzerrechten. Kontextprojektion bleibt von persistentem Zustand getrennt.

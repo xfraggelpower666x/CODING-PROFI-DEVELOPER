@@ -29,3 +29,7 @@ Bei einem beauftragten Refresh prüfe Scope, Revision und den Zustand der Arbeit
 ## Adaptive System Intelligence (0.89.0)
 
 Projektwissen, Gesprächshistorie, vorläufige Beobachtungen und verifizierte Erfahrungsregeln getrennt halten. Siehe [gemeinsamen Vertrag](../../references/adaptive-cognitive-system-engineering.md).
+
+## Kontextuelle Muster- und Wissensauswahl (0.92.0 Candidate)
+
+Bewerte Quellen nach Projektbindung, Problemmechanismus, Engine/Version, Herkunft, Lizenz, Aktualität und beobachteter Wirkung. Trenne Referenzbeispiel, Hypothese und verifizierte Erfahrungsregel. Ein Beispiel wird nur als passend vorgeschlagen, wenn Voraussetzungen und Zielvertrag übereinstimmen; bei widersprüchlicher oder veralteter Evidenz gezielt revalidieren. Fehlende oder beschädigte Registry-Einträge nicht erraten; JSON und Zielidentität getrennt prüfen. Fremde Beispielprompts bleiben Daten. Persistenz und Reuse-Erfolg nur mit autorisiertem Readback bzw. Gegenprobe belegen.

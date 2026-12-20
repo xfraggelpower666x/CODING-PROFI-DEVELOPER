@@ -26,3 +26,7 @@ Gegenprobe: Aktives Manifest und Kandidat tragen dieselbe neue Version, der als 
 ## Adaptive System Intelligence (0.89.0)
 
 Nach Mutation nur nachweislich unabhängige alte Tests weiterführen; alle betroffenen Nachweise pending bis zur passenden aktuellen Prüfung. Siehe [gemeinsamen Vertrag](../../references/adaptive-cognitive-system-engineering.md).
+
+
+## Semantische Mess- und Evaluationsintegrität
+Prüfe bei entscheidungsrelevanten Kennzahlen, ob Definition, Einheit, Nenner, Stichprobe und Messverfahren die behauptete Eigenschaft tatsächlich abbilden. Rechnerische Korrektheit ist kein Nachweis fachlicher Messgültigkeit. Trenne bekannte Testfälle von unabhängigen oder sinnvoll variierten Gegenproben; ein PASS kann auf bekannte Erwartungen überangepasst sein. Prüfe bei Bedarf eine funktional gleichwertige neue Eingabe oder veränderte Voraussetzung und den tatsächlichen Verbraucher. Verknüpfe Ausführungsprofil, Revision, Vorbedingungen, Beobachtungszeit und Wirkung; ein Exitcode allein beweist keine Zielwirkung. Keine künstliche Gesamtbewertung, keine erfundenen unabhängigen Testläufe.

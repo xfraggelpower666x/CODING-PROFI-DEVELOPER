@@ -29,3 +29,15 @@ Zerlege nur unabhängige Teilanalysen parallel; gemeinsame Basis, normalisierte 
 ## Metakognitive Vertiefung (0.90.0)
 
 Bei komplexen oder unklaren Aufgaben den [metakognitiven Systemvertrag](../../references/metacognitive-system-engineering.md) bedarfsgerecht anwenden: Problemrahmung prüfen, unterscheidende Gegenproben wählen, Wirkung und Bestandsinvarianten verifizieren. Bestehende Zuständigkeiten und Freigabegrenzen bleiben maßgeblich.
+
+## Adaptive Fachkoordination (0.92.0 Candidate)
+
+Wähle vorhandene Fachfacetten nach Fehlerwirkung, betroffener Schnittstelle, belegter Laufzeit und fehlender Gegenprobe statt nur nach Dateiendung. Halte pro Teilauftrag Verantwortlichkeit, benötigten Input, erwarteten Output, Abhängigkeit und Abnahmekriterium fest. Bei widersprechenden Fachbefunden keine Mehrheitsentscheidung: gemeinsame Basis und unterscheidende Gegenprobe wählen. Fehlende Fachkompetenz als OFFEN melden, keine fremden GPTs automatisch aktivieren. Beispiel: Ein Flutter-Loginfehler kann State Management, API-Vertrag und Authentifizierung betreffen; die zuständige Facette folgt der belegten Fehlerkette.
+
+## Evidenzbindung der adaptiven Fachkoordination
+
+Nutze für WB01–WB05 den [Integrationsnachweis](../../references/whitebox-adaptive-evolution-092.md). Verbinde Fachbefund und Gegenprobe über Claim-ID, Revision und Quelle. Bei verfügbarem lokalen Runner den bestehenden Cognitive Graph mit --ledger auswerten; andernfalls deklarierte Bindungen nicht als ausgeführt darstellen. Übergib offene oder veraltete Gegenproben an den bestehenden LiveCircle. Keine Host-Abnahme allein aufgrund eines Graph-Ergebnisses.
+
+## Adaptive Kompetenzselektion und gerichtete Emergenz
+
+Erschließe benötigte vorhandene Skills und Fachrollen aus Ziel, Projektidentität, Wirkungskette und aktueller Evidenz. Lies bei Bedarf deren tatsächliche Verträge, statt sämtliche Skills vorab zu laden oder nur anhand von Namen zu behaupten, sie seien aktiv. Ergänze oder wechsle Kompetenzen bei neuen Erkenntnissen; nutze vorhandene Routing-Eigentümer und gemeinsame Basis. Fachrollen im Modellkontext sind keine unabhängig laufenden Worker; echte Agenten nur bei tatsächlich verfügbarer autorisierter Host-Fähigkeit und beobachteter Rückgabe. Host- und Modellwahl nicht vortäuschen. Die [Creator-Synthese](../../references/metacognitive-system-engineering.md#creator-synthese-2026-12-10-native-kompetenzentwicklung) steuert Zielbindung, Qualität, Reflexion, Kontinuität und Nebenfunde. Keine Pflichtpipeline für kleine Aufgaben, keine neue Agenten-Runtime, keine fremde Autoaktivierung.

@@ -1,0 +1,14 @@
+{
+  "schema": "coding-profi.learning-deployment.v1",
+  "id": "CP-LD-0002",
+  "scope": "own native and private release reconciliation",
+  "basis": "d17c473131b4f042f7231389b92c52a051083976f76f6d14429aa522af6d055d",
+  "experiences": [
+    "CP-LM-0010"
+  ],
+  "outcome": "PARTIAL",
+  "observation": "Source routes and release inventory verified; independent host behavior remains open.",
+  "evidence": "native-system/RELEASE_RECEIPT_0924.json",
+  "production": "HOLD",
+  "transfer": "CANDIDATE"
+}

@@ -162,13 +162,21 @@ try {
             $local = Invoke-Git -Arguments @('rev-parse','--verify',$target)
             if ($local -ine $ExpectedCommit) { throw 'Local branch differs from the expected commit.' }
             if ((Get-RemoteCommit $target) -ine $ExpectedRemoteCommit) { throw 'Remote branch moved. Read back the target before retrying.' }
+            # Exact remote lease is safe only with an independently checked fast-forward.
+            # Missing history fails closed; do not fetch or force a rewind implicitly.
+            $leaseExpected = ''
+            if ($ExpectedRemoteCommit -cne 'missing') {
+                Invoke-Git -Arguments @('--no-replace-objects','merge-base','--is-ancestor',$ExpectedRemoteCommit,$local) | Out-Null
+                $leaseExpected = $ExpectedRemoteCommit
+            }
+            $lease = "--force-with-lease=${target}:${leaseExpected}"
             $refspec = "${local}:${target}"
             if (-not $Apply) {
-                Invoke-Git -Arguments @('push','--dry-run','--porcelain','--no-follow-tags','--recurse-submodules=no',$Remote,$refspec)
+                Invoke-Git -Arguments @('push','--dry-run','--porcelain','--no-follow-tags','--recurse-submodules=no',$lease,$Remote,$refspec)
                 Write-Output 'Preview only. Re-run with -Apply to publish this exact commit.'
                 break
             }
-            Invoke-Git -Arguments @('push','--porcelain','--no-follow-tags','--recurse-submodules=no',$Remote,$refspec)
+            Invoke-Git -Arguments @('push','--porcelain','--no-follow-tags','--recurse-submodules=no',$lease,$Remote,$refspec)
             $actual = Get-RemoteCommit $target
             if ($actual -ine $local) { throw 'Push result is unconfirmed. Check the remote branch before retrying.' }
             Write-Output "Verified GitHub branch $target at $actual."

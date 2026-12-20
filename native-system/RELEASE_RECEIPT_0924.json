@@ -1,0 +1,32 @@
+{
+  "schema": "coding-profi-release-receipt-v1",
+  "version": "0.92.4",
+  "prior_version": "0.92.3",
+  "source_commit": "0e3d926bbceea212deb279b1e3560c9cd91c5c6c8240c6cc9f1f6f96c372e97c",
+  "installation": {
+    "status": "VERIFIED_INSTALLATION",
+    "scope": "private personal",
+    "files": 293,
+    "skills": 142,
+    "added": 0,
+    "removed": 0,
+    "updated_overlay_files": 8,
+    "unexpected_non_overlay_text_changes": 0,
+    "manifest_versions": [
+      "0.92.4",
+      "0.92.4"
+    ],
+    "app_path_present": true,
+    "host_behavior": "OPEN",
+    "private_raw_archive": "OPEN"
+  },
+  "archive": {
+    "sha256": "7140ac23c6be9a82fb55731c30ecdeff7bdef772cc9ca5953b11f945ebc13307",
+    "files": 8,
+    "layout": "root overlay; ZIP integrity passed"
+  },
+  "mirror": "native-system/PLUGIN_SOURCE_RECEIPT_0924.json",
+  "source_readbacks": "6/6 exact",
+  "production": "HOLD",
+  "public_release": false
+}

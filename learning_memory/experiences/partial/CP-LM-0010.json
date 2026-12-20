@@ -1,0 +1,37 @@
+{
+  "schema": "coding-profi.learning-experience.v1",
+  "id": "CP-LM-0010",
+  "outcome": "PARTIAL",
+  "scope": "own native and private plugin source reconciliation",
+  "basis": "d17c473131b4f042f7231389b92c52a051083976f76f6d14429aa522af6d055d",
+  "observation": "A declared 141-skill candidate lacked the installed character facet; the plugin had 142 skills, a disconnected character entrypoint and unresolved local learning reference. A snapshot tree mismatch was directly observed. Guarded source-first update installed 0.92.4 with 293 paths retained; public-safe mirror tree matched 292 computed Git blob IDs.",
+  "evidence": {
+    "revision": "0e3d926bbceea212deb279b1e3560c9cd91c5c6c8240c6cc9f1f6f96c372e97c",
+    "path": "native-system/RELEASE_RECEIPT_0924.json",
+    "kind": "DIRECT_SOURCE_AND_RELEASE_TEXT_INVENTORY_READBACK"
+  },
+  "method": "Compare ref/commit/tree/blob, skill lists and explicit routes; retain pre-change backup; validate overlay; reconcile generated manifest and normalized CRLF separately.",
+  "learning": "Inventory count and release version do not establish routability or byte identity; distinguish semantic metadata equivalence, normalized text reconstruction, exact blob parity and host behavior.",
+  "validity": [
+    "Own candidate and exact private release",
+    "Direct readback and matching scope",
+    "No private app payload written to public repository"
+  ],
+  "counterevidence": "Independent host behavior and raw archive BYTE parity remain open. Two CRLF files are reconstructed from matching previous files, not raw post-update transfer.",
+  "transfer": "CANDIDATE",
+  "status": "OBSERVED",
+  "understanding_delta": {
+    "kind": "PRÄZISIERT",
+    "prior_refs": [
+      "CP-LM-0009"
+    ],
+    "observation": "File inventory preservation observed separately from root manifest generation and normalized line ending representation.",
+    "validity": [
+      "Direct release text and size inventory plus prior cached content"
+    ],
+    "counterevidence": "Raw bytes and independent host acceptance not observed",
+    "affected_decisions": [
+      "Release receipt must report evidence kind, not infer complete parity from file count."
+    ]
+  }
+}
