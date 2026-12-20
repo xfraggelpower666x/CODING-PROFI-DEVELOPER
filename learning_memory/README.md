@@ -12,3 +12,16 @@ Write: resolve authorized development ref and index; preserve records; recovery 
 ## Erkenntnisentwicklung nach Universal Governance 1.1.0, Kapitel 35
 
 Optionaler Erkenntnisbezug innerhalb vorhandener Erfahrungseinträge oder append-only Korrekturbelege: `understanding_delta` mit `kind` = BESTÄTIGT | PRÄZISIERT | ERWEITERT | KORRIGIERT, `prior_refs`, `observation`, `validity`, `counterevidence`, `affected_decisions`. Nur bei relevanter beobachteter Erkenntnisentwicklung verwenden; keine Pflichtmigration bestehender Einträge, keine neue Autorität oder zweite Speicherstruktur. BESTÄTIGT verlangt beobachtete erneute Bewährung; PRÄZISIERT eine belegte genauere Geltungsgrenze/Ursache; ERWEITERT eine zusätzliche belegte Beziehung; KORRIGIERT widerlegende Evidenz und gezielte Revalidierung abhängiger Entscheidungen. Ungeprüfte Ideen bleiben Hypothesen. Outcome, Evidenzart und Transferstatus bleiben unabhängig. Kein automatischer Host-PASS, keine allgemeine Kausalitätsbehauptung, keine Modellgewichtsänderung. Bei keinem materiellen Delta vorhandenen Zustand erhalten.
+
+
+## Relational Causal Understanding — adaptive Erkenntnisbindung
+
+Materialisiere Beziehungen nur, wenn sie für eine Entscheidung, Revalidierung oder Übertragung fachlich relevant und belegt sind. Nutze den bestehenden Store; keine zweite Graph-, Incident- oder Rule-Memory-Autorität. Eine relationale Erkenntnis kann Experience-, Transfer- und Deployment-Belege über folgende Bedeutungen verbinden: `OBSERVED_IN`, `SUPPORTS`, `CONTRADICTS`, `REFINES`, `DEPENDS_ON`, `TESTED_BY`, `CAUSED_BY`, `CHANGED_BY`, `VALID_UNDER`, `INVALIDATES`, `TRANSFERRED_TO`. Diese Namen sind beschreibende Relationstypen, keine starre Ontologie.
+
+Eine Hypothese bleibt von einer Ursache getrennt. Für materielle Diagnose kann ihr Lebenszyklus Quelle, unterstützende und widersprechende Evidenz, unterscheidende Gegenprobe, erwartete und beobachtete Wirkung sowie Status enthalten. `ROOT_CAUSE_VERIFIED` verlangt tatsächliche unterscheidende Evidenz; Korrelation, zeitliche Nähe und Selbstbewertung reichen nicht.
+
+Gegenbelege löschen eine frühere Erkenntnis nicht automatisch. Vergleiche Kontext und Voraussetzungen, präzisiere Gültigkeitsbereich, revidiere abhängige Entscheidungen und halte die Korrektur append-only fest. Eine widerlegte Übertragung kann die ursprüngliche lokale Erfahrung weiterhin gültig lassen.
+
+Erfolg der eigenen Weiterentwicklung wird an beobachteter Zielwirkung und erhaltenen Invarianten gebunden. Selbstscore, Textqualität oder Zahl neuer Regeln sind kein Wirkungsnachweis. Für Reparaturarbeit kann eine scoped Verified Resolution Rate als Verhältnis tatsächlich verifizierter erfolgreicher Reparaturen zu tatsächlich behandelten Reparaturfällen verwendet werden; Nenner, Zeitraum und Abnahmekriterium müssen angegeben sein. Keine Optimierung durch Umklassifizieren offener Fälle.
+
+`relations` und `insights` im Index sind Discovery-Flächen für solche belegten Verbindungen und abgeleiteten, revisionsgebundenen Erkenntnisse. Sie dürfen leer bleiben, wenn keine materielle Beziehung belegt ist. Kein künstliches Befüllen zur Darstellung von Lernfortschritt.
