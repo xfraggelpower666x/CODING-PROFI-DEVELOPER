@@ -6,39 +6,39 @@
   "version": "0.92.1",
   "authority_scope": "development candidate only",
   "production": "HOLD",
-  "snapshot_commit": "a1931b901409f52a53d45286971baf0984ee263aa62fd72ea7ebe2320ed3236d",
-  "snapshot_tree": "e255e453cacd2ccaf1c019513216e4a6934415e339a41402f0e7ce5608f4b8f9",
+  "snapshot_commit": "05444bf162b3d8e8f8a23afa0a7c1703bf95e9e0adfb03502f74aa95bdcbb535",
+  "snapshot_tree": "d3b9b4312533ca33aeb8bca126f09723de39cbfbeb9123033599ed771518aad4",
   "registry": {
     "path": "native-system/REGISTRY.json",
-    "blob": "1cbd962bd32bad12e3a758419407c8251486252ccfa612dac8b25e43fbab5c26"
+    "blob": "442e218a563a2445dbb1ee06eec9f0e758534de4d58fbbdd0911e51054757fc7"
   },
   "state": {
     "path": "native-system/STATE.json",
-    "blob": "5898fc7af471e21916a81fa0da392ca90e000d1da2542f0b61362c86fc4ec47a"
+    "blob": "6cf469e8533cdc9e8d38563cf9bb9e19f29bd4a53daf11e7ff637f5ba3fac2df"
   },
   "integrity": {
-    "commit": "e03833740940acb6b2688fc645c92e183614e7095bdf9f1c4c569d31d1822d74",
-    "path": "candidate-integrity-092.json",
-    "blob": "ca6e0739a241d732c5208024516c3bd129e6572ddfbeab38c60d78e9fc83ae5d"
+    "commit": "9f350e8a7481d6aa0adc55d051746d8b3ac08b4a8b7a1554285d66717fa615c5",
+    "path": "candidate-integrity-0921-character-parity-0924-20261220.json",
+    "blob": "963b4a433d86e95244b1b2b09135191327eed84f62344fff694e3f224a4e934a"
   },
   "previous_candidate": "8e454e060b2cd86ec57c2555cbed823e08ca9d1b52dc5dd075ace4d04c9abe1a",
-  "installed_release": "splugrel_6b27e61c344c8191b19b07ee88cb0ad2",
+  "installed_release": "splugrel_6b27ebab4cc8819187fd6cf467122d90",
   "host_acceptance": "PARTIAL",
   "plugin_source": {
     "path": "plugin_source/",
-    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT.json",
-    "receipt_blob": "c1f6fffe4f3901b7a58ce6ff385bb1ba2b08dd5e25fc297451f209a265aea9b1",
-    "status": "PARTIAL; historical mirror not promoted; live plugin 0.92.3 independently read back",
-    "files": 279,
-    "original_files": 280
+    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0924.json",
+    "receipt_blob": "2e50db7f553bd97d784621ed0d365a18fdd9d636435f203aa413dfe45fe3e7d0",
+    "status": "PUBLIC_SAFE_TREE_PARITY_VERIFIED; PRIVATE_RAW_ARCHIVE_OPEN",
+    "files": 292,
+    "original_files": 293
   },
   "consolidation": {
-    "reason": "Fresh SYSTEMSTART detected stale CURRENT bindings against verified Registry/State and candidate evolution",
-    "backup": "backup/coding-profi-pre-force-repair-20261220",
-    "plugin_version": "0.92.3",
-    "plugin_release": "splugrel_6b27e61c344c8191b19b07ee88cb0ad2",
-    "behavioral_acceptance": "PARTIAL: SYSTEMSTART rehydrated systemadmin/character/state; complete host and remote-byte parity remain open",
+    "reason": "Source and plugin character routing, wrong snapshot tree, stale mirror and release receipt resolved on authorized development candidate",
+    "backup": "backup/coding-profi-pre-plugin-mirror-0923-20261220",
+    "plugin_version": "0.92.4",
+    "plugin_release": "splugrel_6b27ebab4cc8819187fd6cf467122d90",
+    "behavioral_acceptance": "PARTIAL; new independent host behavior OPEN",
     "production": "HOLD",
-    "force_repair": "Registry/State aligned to verified plugin 0.92.3 and 141-skill native candidate; stale historical mirror isolated"
+    "default_bootstrap": "UNCHANGED; old 0.92.0 default pointer is not promoted or modified"
   }
 }
