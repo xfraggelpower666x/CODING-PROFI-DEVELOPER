@@ -6,37 +6,37 @@
   "version": "0.92.1",
   "authority_scope": "development candidate only",
   "production": "HOLD",
-  "snapshot_commit": "05444bf162b3d8e8f8a23afa0a7c1703bf95e9e0adfb03502f74aa95bdcbb535",
-  "snapshot_tree": "d3b9b4312533ca33aeb8bca126f09723de39cbfbeb9123033599ed771518aad4",
+  "snapshot_commit": "5f7a700f6251843fe283b8c666e5e86ca37228553b938d1d861b1ec7e53fd1c6",
+  "snapshot_tree": "4ede12f663b02c08b81e3aab8bfa50c230b5bf4441a1ce907f523d8e56d4824e",
   "registry": {
     "path": "native-system/REGISTRY.json",
-    "blob": "442e218a563a2445dbb1ee06eec9f0e758534de4d58fbbdd0911e51054757fc7"
+    "blob": "fb188f4b01ab4e8ad1cb0676830c8da5f1ff17adc6a1cb003e2bb60fff89970a"
   },
   "state": {
     "path": "native-system/STATE.json",
-    "blob": "6cf469e8533cdc9e8d38563cf9bb9e19f29bd4a53daf11e7ff637f5ba3fac2df"
+    "blob": "dfc07f6d6c0130711f89930165efeb11e5d7c374e2aed8c29c65c7c2a3a2670d"
   },
   "integrity": {
-    "commit": "9f350e8a7481d6aa0adc55d051746d8b3ac08b4a8b7a1554285d66717fa615c5",
-    "path": "candidate-integrity-0921-character-parity-0924-20261220.json",
-    "blob": "963b4a433d86e95244b1b2b09135191327eed84f62344fff694e3f224a4e934a"
+    "commit": "64acc8bb2f8d8c1b4838e69dfa309d33b079daf5d733dbc13944a69259b0ec3e",
+    "path": "candidate-integrity-0921-semantic-transfer-0925-20261220.json",
+    "blob": "051d7e25ab9631be47dddf19acd69252e43b5da4bf14212956c21487103c298d"
   },
   "previous_candidate": "8e454e060b2cd86ec57c2555cbed823e08ca9d1b52dc5dd075ace4d04c9abe1a",
-  "installed_release": "splugrel_6b27ebab4cc8819187fd6cf467122d90",
+  "installed_release": "splugrel_6b27f7a0b3188191b61fa1f93309f5a5",
   "host_acceptance": "PARTIAL",
   "plugin_source": {
     "path": "plugin_source/",
-    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0924.json",
-    "receipt_blob": "2e50db7f553bd97d784621ed0d365a18fdd9d636435f203aa413dfe45fe3e7d0",
+    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0925.json",
+    "receipt_blob": "e4f7f0ab7f32dc3da21d74a1feaa25bffe16e79015a90644137265fbb84e52b2",
     "status": "PUBLIC_SAFE_TREE_PARITY_VERIFIED; PRIVATE_RAW_ARCHIVE_OPEN",
     "files": 292,
     "original_files": 293
   },
   "consolidation": {
-    "reason": "Source and plugin character routing, wrong snapshot tree, stale mirror and release receipt resolved on authorized development candidate",
-    "backup": "backup/coding-profi-pre-plugin-mirror-0923-20261220",
-    "plugin_version": "0.92.4",
-    "plugin_release": "splugrel_6b27ebab4cc8819187fd6cf467122d90",
+    "reason": "Bot-export differential evolution, semantic compression and transfer, stable metric semantics, source/admin parity; prepared interrupted transaction directly revalidated",
+    "backup": "backup/coding-profi-pre-bot-export-evolution-20261220",
+    "plugin_version": "0.92.5",
+    "plugin_release": "splugrel_6b27f7a0b3188191b61fa1f93309f5a5",
     "behavioral_acceptance": "PARTIAL; new independent host behavior OPEN",
     "production": "HOLD",
     "default_bootstrap": "UNCHANGED; old 0.92.0 default pointer is not promoted or modified"
