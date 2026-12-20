@@ -6,20 +6,20 @@
   "production": "HOLD",
   "base_before_evolution": "00795e19ed064143eed5d44a1df602b68a61b1be1af88cfcc3414381f30bca64",
   "production_head": "6de4049eb26135116893b18b6db24016f9f0c1c46e43d0717e20f4c9622e4655",
-  "plugin_release": "splugrel_6b229141fe608191aa301e792ddb1124",
+  "plugin_release": "splugrel_6b27e61c344c8191b19b07ee88cb0ad2",
   "creator_synthesis": "retained",
   "own_line": "native-live-evolution",
   "project_line": null,
-  "host_acceptance": "OPEN",
-  "next_open": "Independent host acceptance, full remote byte parity, historical mirror reconciliation, MI-06 primary source availability, targeted SCEVI repair; CURRENT unchanged",
+  "host_acceptance": "PARTIAL",
+  "next_open": "Full remote byte parity / plugin_source mirror reconciliation, remaining independent host behavior, MI-06 primary source availability, targeted SCEVI repair",
   "handoff": {
     "goal": "Native live system evolution",
     "scope": "Candidate only",
     "previous": "00795e19ed064143eed5d44a1df602b68a61b1be1af88cfcc3414381f30bca64",
     "backup": "backup/coding-profi-0.92.0-pre-native-live",
     "pending": [
-      "independent host trigger and rehydration cases",
-      "full plugin candidate parity",
+      "remaining independent host behavior beyond verified SYSTEMSTART rehydration",
+      "full plugin 0.92.3 remote-byte/mirror parity",
       "CG/CS/WB behavioral acceptance",
       "remaining Uncle Bob source audit",
       "private .app.json exact backup and raw archive byte verification"
@@ -244,6 +244,16 @@
     },
     "host_behavioral_acceptance": "OPEN",
     "current": "unchanged",
+    "production": "HOLD"
+  },
+  "force_repair_20261220": {
+    "status": "SOURCE_AUTHORITY_REPAIRED",
+    "backup": "backup/coding-profi-pre-force-repair-20261220",
+    "plugin_version": "0.92.3",
+    "plugin_release": "splugrel_6b27e61c344c8191b19b07ee88cb0ad2",
+    "systemstart_rehydration": "OBSERVED",
+    "full_remote_byte_parity": "OPEN",
+    "historical_mirror": "PARTIAL_STALE",
     "production": "HOLD"
   }
 }
