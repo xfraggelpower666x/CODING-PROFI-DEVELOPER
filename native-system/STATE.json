@@ -224,5 +224,26 @@
     ],
     "gap": "General cross-reference abstraction and target-context transfer warrant explicit composition only if primary reference comparison confirms a material gap.",
     "next": "Obtain original template source; do not claim exhaustive source audit or behavioral improvement."
+  },
+  "relational_causal_understanding": {
+    "status": "SOURCE_INTEGRATED",
+    "backup": "backup/coding-profi-pre-relational-learning-20261220",
+    "contracts": [
+      "learning_memory/README.md",
+      "references/metacognitive-system-engineering.md",
+      "skills/sceeri-character-memory-multicircle/SKILL.md",
+      "references/coding-profi-livecircle.md",
+      "skills/sceeri-adaptive-system-administrator/SKILL.md"
+    ],
+    "decision": "COMPOSE existing RU/ARCI/AIE/Self-Application/Learning Memory; adaptive system administration retained as specialist facet; no second runtime or memory authority",
+    "character": "SYSTEMADMIN_ENGINEERING_COMPANION",
+    "plugin_parity": {
+      "version": "0.92.3",
+      "release": "splugrel_6b27e61c344c8191b19b07ee88cb0ad2",
+      "status": "DIRECT_READBACK_VERIFIED"
+    },
+    "host_behavioral_acceptance": "OPEN",
+    "current": "unchanged",
+    "production": "HOLD"
   }
 }
