@@ -6,15 +6,15 @@
   "version": "0.92.1",
   "authority_scope": "development candidate only",
   "production": "HOLD",
-  "snapshot_commit": "772a472d103c8e73cfcb6936ee225def2a87606169d228d08381e6024102faae",
+  "snapshot_commit": "a1931b901409f52a53d45286971baf0984ee263aa62fd72ea7ebe2320ed3236d",
   "snapshot_tree": "e255e453cacd2ccaf1c019513216e4a6934415e339a41402f0e7ce5608f4b8f9",
   "registry": {
     "path": "native-system/REGISTRY.json",
-    "blob": "13fc37be07c481f7552036a7a5fc0235df49241ebb170e8bac65becd0692ad00"
+    "blob": "1cbd962bd32bad12e3a758419407c8251486252ccfa612dac8b25e43fbab5c26"
   },
   "state": {
     "path": "native-system/STATE.json",
-    "blob": "9a67c19575e7da0f1efa9a47f30c836b0401cc2d08b89530590221da1d1f1d2a"
+    "blob": "5898fc7af471e21916a81fa0da392ca90e000d1da2542f0b61362c86fc4ec47a"
   },
   "integrity": {
     "commit": "e03833740940acb6b2688fc645c92e183614e7095bdf9f1c4c569d31d1822d74",
@@ -34,10 +34,11 @@
   },
   "consolidation": {
     "reason": "Fresh SYSTEMSTART detected stale CURRENT bindings against verified Registry/State and candidate evolution",
-    "backup": "backup/coding-profi-pre-current-consolidation-20261220",
+    "backup": "backup/coding-profi-pre-force-repair-20261220",
     "plugin_version": "0.92.3",
     "plugin_release": "splugrel_6b27e61c344c8191b19b07ee88cb0ad2",
     "behavioral_acceptance": "PARTIAL: SYSTEMSTART rehydrated systemadmin/character/state; complete host and remote-byte parity remain open",
-    "production": "HOLD"
+    "production": "HOLD",
+    "force_repair": "Registry/State aligned to verified plugin 0.92.3 and 141-skill native candidate; stale historical mirror isolated"
   }
 }
