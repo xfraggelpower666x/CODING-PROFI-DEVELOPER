@@ -6,38 +6,38 @@
   "version": "0.92.1",
   "authority_scope": "development candidate only",
   "production": "HOLD",
-  "snapshot_commit": "5f7a700f6251843fe283b8c666e5e86ca37228553b938d1d861b1ec7e53fd1c6",
-  "snapshot_tree": "4ede12f663b02c08b81e3aab8bfa50c230b5bf4441a1ce907f523d8e56d4824e",
+  "snapshot_commit": "4a7aaa382a38338b9c5adae52681b9ec35c94ba6754d21f3c72f8b3fe04c8f37",
+  "snapshot_tree": "d6aa4aa5961dc592f6b0e7eef67a66fdc6b2a120e3c7ffec8ba0614697ac8bd3",
   "registry": {
     "path": "native-system/REGISTRY.json",
-    "blob": "fb188f4b01ab4e8ad1cb0676830c8da5f1ff17adc6a1cb003e2bb60fff89970a"
+    "blob": "8fe8cfc4de27806b961bd57e777e0a5a6695887a4f799b45ef002a4a74c2879d"
   },
   "state": {
     "path": "native-system/STATE.json",
-    "blob": "dfc07f6d6c0130711f89930165efeb11e5d7c374e2aed8c29c65c7c2a3a2670d"
+    "blob": "33b0d66116f015cbd8f6421d583e872472fbe7ee3be5d76fec4466cb7bcd7f75"
   },
   "integrity": {
-    "commit": "64acc8bb2f8d8c1b4838e69dfa309d33b079daf5d733dbc13944a69259b0ec3e",
-    "path": "candidate-integrity-0921-semantic-transfer-0925-20261220.json",
-    "blob": "051d7e25ab9631be47dddf19acd69252e43b5da4bf14212956c21487103c298d"
+    "commit": "da59b9656631078393ba231020117729189f0d085ec23aab12fbc943c6cdd79c",
+    "path": "candidate-integrity-0921-freakcommander-0926-20261222.json",
+    "blob": "1b6bb7ab89ccb434b096c82c90e2cc7e3983dbe0290d0c132a60eafb6802f25d"
   },
-  "previous_candidate": "8e454e060b2cd86ec57c2555cbed823e08ca9d1b52dc5dd075ace4d04c9abe1a",
-  "installed_release": "splugrel_6b27f7a0b3188191b61fa1f93309f5a5",
+  "previous_candidate": "7e6efc412df72206c24a0a8adfcfdec8c57aa4532f1dd826c920b5bd25862778",
+  "installed_release": "splugrel_6b2aa65ae8008191bae7287025195883",
   "host_acceptance": "PARTIAL",
   "plugin_source": {
     "path": "plugin_source/",
-    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0925.json",
-    "receipt_blob": "e4f7f0ab7f32dc3da21d74a1feaa25bffe16e79015a90644137265fbb84e52b2",
+    "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0926.json",
+    "receipt_blob": "8ae39d3e5fcb9eac231c7af92f09f0d9c937bce990966de6b7502bfb19edcdbb",
     "status": "PUBLIC_SAFE_TREE_PARITY_VERIFIED; PRIVATE_RAW_ARCHIVE_OPEN",
     "files": 292,
     "original_files": 293
   },
   "consolidation": {
-    "reason": "Bot-export differential evolution, semantic compression and transfer, stable metric semantics, source/admin parity; prepared interrupted transaction directly revalidated",
-    "backup": "backup/coding-profi-pre-bot-export-evolution-20261220",
-    "plugin_version": "0.92.5",
-    "plugin_release": "splugrel_6b27f7a0b3188191b61fa1f93309f5a5",
-    "behavioral_acceptance": "PARTIAL; new independent host behavior OPEN",
+    "reason": "FreakCommander character and SCEVI intelligence relational evolution",
+    "backup": "backup/coding-profi-pre-freakcommander-20261222",
+    "plugin_version": "0.92.6",
+    "plugin_release": "splugrel_6b2aa65ae8008191bae7287025195883",
+    "behavioral_acceptance": "PARTIAL; new independent FC01–FC06 host behavior OPEN",
     "production": "HOLD",
     "default_bootstrap": "UNCHANGED; old 0.92.0 default pointer is not promoted or modified"
   }
