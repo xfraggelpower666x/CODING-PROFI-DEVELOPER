@@ -11,13 +11,13 @@
   "plugin": {
     "id": "plugins_6af753996b5c81918daadc40df266ce7",
     "name": "sceeri-intelligence",
-    "installed_release": "splugrel_6b27f7a0b3188191b61fa1f93309f5a5",
-    "installed_version": "0.92.5",
-    "parity": "142 native/installed skills; 3 changed contracts exact parity; independent host behavior OPEN",
+    "installed_release": "splugrel_6b2aa65ae8008191bae7287025195883",
+    "installed_version": "0.92.6",
+    "parity": "142 native/installed skills; 2 changed contracts exact parity; independent host behavior OPEN",
     "source_mirror": {
       "path": "plugin_source/",
-      "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0925.json",
-      "release": "splugrel_6b27f7a0b3188191b61fa1f93309f5a5",
+      "receipt": "native-system/PLUGIN_SOURCE_RECEIPT_0926.json",
+      "release": "splugrel_6b2aa65ae8008191bae7287025195883",
       "status": "PUBLIC_SAFE_TREE_PARITY_VERIFIED; PRIVATE_RAW_ARCHIVE_OPEN",
       "files": 292,
       "original_files": 293,
@@ -25,7 +25,7 @@
     },
     "lifecycle": "Approved plugin-relevant evolution requires guarded original release update and direct readback; mirror parity remains separate evidence and must not downgrade newer live release",
     "display_name": "666 CODING PROFI AGENT",
-    "release_receipt": "native-system/RELEASE_RECEIPT_0925.json",
+    "release_receipt": "native-system/RELEASE_RECEIPT_0926.json",
     "historical_release_receipt": "native-system/RELEASE_RECEIPT_0921.json"
   },
   "triggers": [
@@ -215,6 +215,29 @@
     "mirror": "native-system/PLUGIN_SOURCE_RECEIPT_0925.json",
     "plugin_version": "0.92.5",
     "host_acceptance": "OPEN",
+    "production": "HOLD"
+  },
+  "freakcommander_character_evolution": {
+    "source_commit": "37fb7df32e06033b2b547db229dfd5b6679898f3df1f8cdc08d8417b4b68d248",
+    "base": "7e6efc412df72206c24a0a8adfcfdec8c57aa4532f1dd826c920b5bd25862778",
+    "backup": "backup/coding-profi-pre-freakcommander-20261222",
+    "decision": "ADAPT 2 existing contracts; no new skill, runtime, intent authority or memory",
+    "character": "FREAKCOMMANDER_666 / SYSTEMADMIN_ENGINEERING_COMPANION",
+    "facets": [
+      "semantic",
+      "relational",
+      "causal",
+      "evidence",
+      "emergence",
+      "SCEVI",
+      "LiveCircle",
+      "Learning Memory"
+    ],
+    "plugin_version": "0.92.6",
+    "plugin_release": "splugrel_6b2aa65ae8008191bae7287025195883",
+    "receipt": "native-system/RELEASE_RECEIPT_0926.json",
+    "mirror": "native-system/PLUGIN_SOURCE_RECEIPT_0926.json",
+    "host_behavioral_acceptance": "OPEN",
     "production": "HOLD"
   }
 }

@@ -1,0 +1,34 @@
+{
+  "schema": "coding-profi.learning-experience.v1",
+  "id": "CP-LM-0012",
+  "outcome": "PARTIAL",
+  "scope": "Own native character and SCEVI evolution; public-safe abstraction",
+  "basis": "7e6efc412df72206c24a0a8adfcfdec8c57aa4532f1dd826c920b5bd25862778",
+  "observation": "Existing semantic, causal, evidence, relational, emergence, visual and LiveCircle contracts already provide core competence. Character expression and visual evidence preservation can be coupled additively in two existing contracts; private release and public-safe mirror match.",
+  "evidence": {
+    "revision": "37fb7df32e06033b2b547db229dfd5b6679898f3df1f8cdc08d8417b4b68d248",
+    "path": "native-system/RELEASE_RECEIPT_0926.json",
+    "kind": "STATIC_SOURCE_COMPARISON_AND_DIRECT_RELEASE_READBACK"
+  },
+  "method": "Differential audit, additive source overlay, release guard, inventory and mirror parity",
+  "learning": "A character can express existing cognitive facets without becoming separate identity, authority, memory or runtime; technical and behavioral evidence remain distinct.",
+  "validity": [
+    "Own candidate and exact private release",
+    "Static contract checks only"
+  ],
+  "counterevidence": "Independent host behavior FC01–FC06 remains open; no measured intelligence improvement.",
+  "transfer": "CANDIDATE",
+  "status": "OBSERVED",
+  "understanding_delta": {
+    "kind": "PRÄZISIERT",
+    "prior_refs": [],
+    "observation": "Character-expression and visual-semantic constraints made explicit in existing facets",
+    "validity": [
+      "Native and plugin presentation"
+    ],
+    "counterevidence": "Host behavior OPEN",
+    "affected_decisions": [
+      "ADAPT two contracts; preserve LiveCircle and learning store"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "coding-profi.learning-deployment.v1",
+  "id": "CP-LD-0004",
+  "scope": "Own character/visual evolution",
+  "basis": "7e6efc412df72206c24a0a8adfcfdec8c57aa4532f1dd826c920b5bd25862778",
+  "experiences": [
+    "CP-LM-0012"
+  ],
+  "outcome": "PARTIAL",
+  "observation": "Private 0.92.6 release and public-safe mirror verified; independent host acceptance remains open.",
+  "evidence": "native-system/RELEASE_RECEIPT_0926.json",
+  "production": "HOLD",
+  "transfer": "CANDIDATE"
+}

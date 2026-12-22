@@ -1,0 +1,91 @@
+{
+  "schema": "coding-profi-release-receipt-v1",
+  "version": "0.92.6",
+  "prior_version": "0.92.5",
+  "source_commit": "37fb7df32e06033b2b547db229dfd5b6679898f3df1f8cdc08d8417b4b68d248",
+  "base": "7e6efc412df72206c24a0a8adfcfdec8c57aa4532f1dd826c920b5bd25862778",
+  "backup": "backup/coding-profi-pre-freakcommander-20261222",
+  "archive": {
+    "sha256": "c35ee5548fd55a881beb5adc5c5cefe2f20368e5a0bda25fc7196581c253b8d9",
+    "files": 4,
+    "zip_integrity": "PASS"
+  },
+  "installation": {
+    "status": "VERIFIED_INSTALLATION",
+    "scope": "private personal",
+    "release": "splugrel_6b2aa65ae8008191bae7287025195883",
+    "files": 293,
+    "skills": 142,
+    "added": 0,
+    "removed": 0,
+    "updated_overlay_files": 4,
+    "unexpected_non_overlay_changes": 0,
+    "unchanged_public_safe": 288,
+    "manifest_versions": [
+      "0.92.6",
+      "0.92.6"
+    ],
+    "host_behavior": "OPEN",
+    "private_raw_archive": "OPEN"
+  },
+  "static_checks": [
+    [
+      "four existing paths",
+      "PASS"
+    ],
+    [
+      "additive skills/sceeri-native-systemadmin-character/SKILL.md",
+      "PASS"
+    ],
+    [
+      "additive skills/sceeri-scevi-visual-intelligence/SKILL.md",
+      "PASS"
+    ],
+    [
+      "manifest metadata plugin.json",
+      "PASS"
+    ],
+    [
+      "manifest metadata .codex-plugin/plugin.json",
+      "PASS"
+    ],
+    [
+      "six acceptance targets",
+      "PASS"
+    ],
+    [
+      "all referenced facet paths exist",
+      "PASS"
+    ],
+    [
+      "no new authority or runtime",
+      "PASS"
+    ],
+    [
+      "critical and unauthorized constraints",
+      "PASS"
+    ],
+    [
+      "zip verified",
+      "PASS"
+    ],
+    [
+      "staged readback skills/sceeri-native-systemadmin-character/SKILL.md",
+      "PASS"
+    ],
+    [
+      "staged readback skills/sceeri-scevi-visual-intelligence/SKILL.md",
+      "PASS"
+    ]
+  ],
+  "source_readbacks": [
+    "skills/sceeri-native-systemadmin-character/SKILL.md",
+    "skills/sceeri-scevi-visual-intelligence/SKILL.md",
+    "plugin.json",
+    ".codex-plugin/plugin.json"
+  ],
+  "mirror": "native-system/PLUGIN_SOURCE_RECEIPT_0926.json",
+  "external_capability_delta": "Creator fictional character inspiration; no external provider or foreign system activation",
+  "production": "HOLD",
+  "public_release": false
+}
